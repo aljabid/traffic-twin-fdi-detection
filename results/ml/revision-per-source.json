@@ -1,0 +1,1446 @@
+{
+ "table2_per_source": {
+  "hybrid_plus": {
+   "known": {
+    "pooled": {
+     "mean": 0.542,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.522,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.52,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.586,
+     "n": 10
+    }
+   },
+   "novel_a": {
+    "pooled": {
+     "mean": 0.4,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.444,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.283,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.474,
+     "n": 10
+    }
+   },
+   "novel_b": {
+    "pooled": {
+     "mean": 0.47,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.491,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.409,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.51,
+     "n": 10
+    }
+   },
+   "all_ten": {
+    "pooled": {
+     "mean": 0.478,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.489,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.416,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.53,
+     "n": 10
+    }
+   }
+  },
+  "hybrid": {
+   "known": {
+    "pooled": {
+     "mean": 0.506,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.483,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.497,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.539,
+     "n": 10
+    }
+   },
+   "novel_a": {
+    "pooled": {
+     "mean": 0.37,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.405,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.241,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.463,
+     "n": 10
+    }
+   },
+   "novel_b": {
+    "pooled": {
+     "mean": 0.461,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.487,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.403,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.494,
+     "n": 10
+    }
+   },
+   "all_ten": {
+    "pooled": {
+     "mean": 0.452,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.46,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.392,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.503,
+     "n": 10
+    }
+   }
+  },
+  "gradient_boosting": {
+   "known": {
+    "pooled": {
+     "mean": 0.506,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.494,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.491,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.534,
+     "n": 10
+    }
+   },
+   "novel_a": {
+    "pooled": {
+     "mean": 0.359,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.399,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.22,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.457,
+     "n": 10
+    }
+   },
+   "novel_b": {
+    "pooled": {
+     "mean": 0.391,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.467,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.211,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.495,
+     "n": 10
+    }
+   },
+   "all_ten": {
+    "pooled": {
+     "mean": 0.427,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.457,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.326,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.499,
+     "n": 10
+    }
+   }
+  },
+  "forest": {
+   "known": {
+    "pooled": {
+     "mean": 0.493,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.47,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.485,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.522,
+     "n": 10
+    }
+   },
+   "novel_a": {
+    "pooled": {
+     "mean": 0.347,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.355,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.246,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.439,
+     "n": 10
+    }
+   },
+   "novel_b": {
+    "pooled": {
+     "mean": 0.397,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.452,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.257,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.481,
+     "n": 10
+    }
+   },
+   "all_ten": {
+    "pooled": {
+     "mean": 0.42,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.43,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.345,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.485,
+     "n": 10
+    }
+   }
+  },
+  "plausibility_knn": {
+   "known": {
+    "pooled": {
+     "mean": 0.544,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.552,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.493,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.587,
+     "n": 10
+    }
+   },
+   "novel_a": {
+    "pooled": {
+     "mean": 0.322,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.436,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.199,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.331,
+     "n": 10
+    }
+   },
+   "novel_b": {
+    "pooled": {
+     "mean": 0.35,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.587,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.133,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.329,
+     "n": 10
+    }
+   },
+   "all_ten": {
+    "pooled": {
+     "mean": 0.419,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.528,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.297,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.433,
+     "n": 10
+    }
+   }
+  },
+  "lof": {
+   "known": {
+    "pooled": {
+     "mean": 0.273,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.449,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.058,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.312,
+     "n": 10
+    }
+   },
+   "novel_a": {
+    "pooled": {
+     "mean": 0.37,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.435,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.251,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.424,
+     "n": 10
+    }
+   },
+   "novel_b": {
+    "pooled": {
+     "mean": 0.397,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.48,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.282,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.429,
+     "n": 10
+    }
+   },
+   "all_ten": {
+    "pooled": {
+     "mean": 0.339,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.454,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.183,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.381,
+     "n": 10
+    }
+   }
+  },
+  "kalman_chi2": {
+   "known": {
+    "pooled": {
+     "mean": 0.185,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.413,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.076,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.065,
+     "n": 10
+    }
+   },
+   "novel_a": {
+    "pooled": {
+     "mean": 0.117,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.202,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.071,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.078,
+     "n": 10
+    }
+   },
+   "novel_b": {
+    "pooled": {
+     "mean": 0.177,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.375,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.07,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.087,
+     "n": 10
+    }
+   },
+   "all_ten": {
+    "pooled": {
+     "mean": 0.162,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.338,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.073,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.075,
+     "n": 10
+    }
+   }
+  }
+ },
+ "table3_per_source": {
+  "hybrid": {
+   "known": {
+    "pooled": {
+     "mean": 0.503,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.485,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.489,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.536,
+     "n": 10
+    }
+   },
+   "novel_a": {
+    "pooled": {
+     "mean": 0.367,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.399,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.241,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.461,
+     "n": 10
+    }
+   },
+   "novel_b": {
+    "pooled": {
+     "mean": 0.46,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.487,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.399,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.495,
+     "n": 10
+    }
+   },
+   "all_ten": {
+    "pooled": {
+     "mean": 0.449,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.46,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.388,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.501,
+     "n": 10
+    }
+   }
+  },
+  "forest_plus": {
+   "known": {
+    "pooled": {
+     "mean": 0.527,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.542,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.473,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.568,
+     "n": 10
+    }
+   },
+   "novel_a": {
+    "pooled": {
+     "mean": 0.4,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.435,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.311,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.455,
+     "n": 10
+    }
+   },
+   "novel_b": {
+    "pooled": {
+     "mean": 0.428,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.5,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.286,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.497,
+     "n": 10
+    }
+   },
+   "all_ten": {
+    "pooled": {
+     "mean": 0.459,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.497,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.368,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.513,
+     "n": 10
+    }
+   }
+  },
+  "hybrid_plus": {
+   "known": {
+    "pooled": {
+     "mean": 0.537,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.522,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.51,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.579,
+     "n": 10
+    }
+   },
+   "novel_a": {
+    "pooled": {
+     "mean": 0.398,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.438,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.283,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.472,
+     "n": 10
+    }
+   },
+   "novel_b": {
+    "pooled": {
+     "mean": 0.467,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.49,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.402,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.509,
+     "n": 10
+    }
+   },
+   "all_ten": {
+    "pooled": {
+     "mean": 0.474,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.487,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.409,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.526,
+     "n": 10
+    }
+   }
+  },
+  "plausibility_knn": {
+   "known": {
+    "pooled": {
+     "mean": 0.544,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.555,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.489,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.588,
+     "n": 10
+    }
+   },
+   "novel_a": {
+    "pooled": {
+     "mean": 0.3,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.432,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.197,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.27,
+     "n": 10
+    }
+   },
+   "novel_b": {
+    "pooled": {
+     "mean": 0.354,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.588,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.136,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.338,
+     "n": 10
+    }
+   },
+   "all_ten": {
+    "pooled": {
+     "mean": 0.414,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.528,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.296,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.417,
+     "n": 10
+    }
+   }
+  }
+ },
+ "table1_per_source": {
+  "forest": {
+   "seen": {
+    "pooled": {
+     "mean": 0.426,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.363,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.428,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.486,
+     "n": 10
+    }
+   },
+   "unseen": {
+    "pooled": {
+     "mean": 0.406,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.369,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.381,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.468,
+     "n": 10
+    }
+   },
+   "category": {
+    "pooled": {
+     "mean": 0.366,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.335,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.327,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.436,
+     "n": 10
+    }
+   }
+  },
+  "forest_plus": {
+   "seen": {
+    "pooled": {
+     "mean": 0.449,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.413,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.431,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.504,
+     "n": 10
+    }
+   },
+   "unseen": {
+    "pooled": {
+     "mean": 0.435,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.423,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.394,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.489,
+     "n": 10
+    }
+   },
+   "category": {
+    "pooled": {
+     "mean": 0.398,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.391,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.341,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.463,
+     "n": 10
+    }
+   }
+  },
+  "hybrid": {
+   "seen": {
+    "pooled": {
+     "mean": 0.437,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.387,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.43,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.494,
+     "n": 10
+    }
+   },
+   "unseen": {
+    "pooled": {
+     "mean": 0.42,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.397,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.378,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.485,
+     "n": 10
+    }
+   },
+   "category": {
+    "pooled": {
+     "mean": 0.388,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.373,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.325,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.466,
+     "n": 10
+    }
+   }
+  },
+  "hybrid_plus": {
+   "seen": {
+    "pooled": {
+     "mean": 0.459,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.423,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.436,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.517,
+     "n": 10
+    }
+   },
+   "unseen": {
+    "pooled": {
+     "mean": 0.446,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.431,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.394,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.512,
+     "n": 10
+    }
+   },
+   "category": {
+    "pooled": {
+     "mean": 0.418,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.425,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.334,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.493,
+     "n": 10
+    }
+   }
+  },
+  "lof": {
+   "seen": {
+    "pooled": {
+     "mean": 0.339,
+     "n": 30
+    },
+    "sumo": {
+     "mean": 0.454,
+     "n": 10
+    },
+    "ngsim": {
+     "mean": 0.183,
+     "n": 10
+    },
+    "pneuma": {
+     "mean": 0.381,
+     "n": 10
+    }
+   }
+  }
+ },
+ "paired_effects": {
+  "hybrid_minus_forest_known": {
+   "pooled": {
+    "mean_diff": 0.0135,
+    "ci95": [
+     0.0096,
+     0.0173
+    ],
+    "cohen_dz": 1.24,
+    "units_better": "27/30",
+    "wilcoxon_p": 4.7124922275543213e-07
+   },
+   "sumo": {
+    "mean_diff": 0.0123,
+    "ci95": [
+     0.0075,
+     0.0174
+    ],
+    "cohen_dz": 1.48,
+    "units_better": "9/10",
+    "wilcoxon_p": 0.00390625
+   },
+   "ngsim": {
+    "mean_diff": 0.0117,
+    "ci95": [
+     0.0048,
+     0.0178
+    ],
+    "cohen_dz": 1.05,
+    "units_better": "8/10",
+    "wilcoxon_p": 0.013671875
+   },
+   "pneuma": {
+    "mean_diff": 0.0163,
+    "ci95": [
+     0.0087,
+     0.024
+    ],
+    "cohen_dz": 1.24,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   }
+  },
+  "hybrid_minus_forest_novel_a": {
+   "pooled": {
+    "mean_diff": 0.023,
+    "ci95": [
+     0.0147,
+     0.0314
+    ],
+    "cohen_dz": 0.97,
+    "units_better": "22/30",
+    "wilcoxon_p": 5.5925920605659485e-05
+   },
+   "sumo": {
+    "mean_diff": 0.0502,
+    "ci95": [
+     0.0445,
+     0.0554
+    ],
+    "cohen_dz": 5.4,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   },
+   "ngsim": {
+    "mean_diff": -0.0051,
+    "ci95": [
+     -0.0082,
+     -0.0018
+    ],
+    "cohen_dz": -0.94,
+    "units_better": "2/10",
+    "wilcoxon_p": 0.01953125
+   },
+   "pneuma": {
+    "mean_diff": 0.024,
+    "ci95": [
+     0.0216,
+     0.0268
+    ],
+    "cohen_dz": 5.43,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   }
+  },
+  "hybrid_minus_forest_novel_b": {
+   "pooled": {
+    "mean_diff": 0.0642,
+    "ci95": [
+     0.0437,
+     0.0858
+    ],
+    "cohen_dz": 1.08,
+    "units_better": "30/30",
+    "wilcoxon_p": 1.862645149230957e-09
+   },
+   "sumo": {
+    "mean_diff": 0.0345,
+    "ci95": [
+     0.0298,
+     0.0394
+    ],
+    "cohen_dz": 4.13,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   },
+   "ngsim": {
+    "mean_diff": 0.1454,
+    "ci95": [
+     0.1404,
+     0.151
+    ],
+    "cohen_dz": 16.13,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   },
+   "pneuma": {
+    "mean_diff": 0.0125,
+    "ci95": [
+     0.0101,
+     0.0151
+    ],
+    "cohen_dz": 2.91,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   }
+  },
+  "hybridplus_minus_forest_all_ten": {
+   "pooled": {
+    "mean_diff": 0.0579,
+    "ci95": [
+     0.0529,
+     0.0631
+    ],
+    "cohen_dz": 3.99,
+    "units_better": "30/30",
+    "wilcoxon_p": 1.862645149230957e-09
+   },
+   "sumo": {
+    "mean_diff": 0.059,
+    "ci95": [
+     0.0542,
+     0.0644
+    ],
+    "cohen_dz": 6.75,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   },
+   "ngsim": {
+    "mean_diff": 0.0703,
+    "ci95": [
+     0.0622,
+     0.0787
+    ],
+    "cohen_dz": 5.03,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   },
+   "pneuma": {
+    "mean_diff": 0.0445,
+    "ci95": [
+     0.041,
+     0.0475
+    ],
+    "cohen_dz": 7.91,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   }
+  },
+  "hybridplus_minus_plausknn_all_ten": {
+   "pooled": {
+    "mean_diff": 0.0588,
+    "ci95": [
+     0.0325,
+     0.0845
+    ],
+    "cohen_dz": 0.78,
+    "units_better": "20/30",
+    "wilcoxon_p": 0.0003800932317972183
+   },
+   "sumo": {
+    "mean_diff": -0.0388,
+    "ci95": [
+     -0.0413,
+     -0.0364
+    ],
+    "cohen_dz": -9.24,
+    "units_better": "0/10",
+    "wilcoxon_p": 0.001953125
+   },
+   "ngsim": {
+    "mean_diff": 0.1188,
+    "ci95": [
+     0.1138,
+     0.1231
+    ],
+    "cohen_dz": 14.84,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   },
+   "pneuma": {
+    "mean_diff": 0.0965,
+    "ci95": [
+     0.069,
+     0.1196
+    ],
+    "cohen_dz": 2.21,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   }
+  },
+  "confirm_hybridplus_minus_hybrid_all_ten": {
+   "pooled": {
+    "mean_diff": 0.0248,
+    "ci95": [
+     0.0218,
+     0.0277
+    ],
+    "cohen_dz": 2.91,
+    "units_better": "30/30",
+    "wilcoxon_p": 1.862645149230957e-09
+   },
+   "sumo": {
+    "mean_diff": 0.0278,
+    "ci95": [
+     0.0235,
+     0.0322
+    ],
+    "cohen_dz": 3.73,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   },
+   "ngsim": {
+    "mean_diff": 0.0219,
+    "ci95": [
+     0.0151,
+     0.0284
+    ],
+    "cohen_dz": 1.94,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   },
+   "pneuma": {
+    "mean_diff": 0.0248,
+    "ci95": [
+     0.0216,
+     0.0284
+    ],
+    "cohen_dz": 4.35,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   }
+  },
+  "confirm_hybridplus_minus_plausknn_all_ten": {
+   "pooled": {
+    "mean_diff": 0.0605,
+    "ci95": [
+     0.0337,
+     0.086
+    ],
+    "cohen_dz": 0.81,
+    "units_better": "20/30",
+    "wilcoxon_p": 9.90256667137146e-05
+   },
+   "sumo": {
+    "mean_diff": -0.0408,
+    "ci95": [
+     -0.0448,
+     -0.0371
+    ],
+    "cohen_dz": -6.16,
+    "units_better": "0/10",
+    "wilcoxon_p": 0.001953125
+   },
+   "ngsim": {
+    "mean_diff": 0.1139,
+    "ci95": [
+     0.1039,
+     0.1239
+    ],
+    "cohen_dz": 6.69,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   },
+   "pneuma": {
+    "mean_diff": 0.1086,
+    "ci95": [
+     0.0939,
+     0.1218
+    ],
+    "cohen_dz": 4.6,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   }
+  },
+  "confirm_hybridplus_minus_plausforest_all_ten": {
+   "pooled": {
+    "mean_diff": 0.0149,
+    "ci95": [
+     0.0069,
+     0.0229
+    ],
+    "cohen_dz": 0.65,
+    "units_better": "19/30",
+    "wilcoxon_p": 0.003475155681371689
+   },
+   "sumo": {
+    "mean_diff": -0.0099,
+    "ci95": [
+     -0.0137,
+     -0.0064
+    ],
+    "cohen_dz": -1.6,
+    "units_better": "0/10",
+    "wilcoxon_p": 0.001953125
+   },
+   "ngsim": {
+    "mean_diff": 0.0413,
+    "ci95": [
+     0.0352,
+     0.0468
+    ],
+    "cohen_dz": 4.14,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   },
+   "pneuma": {
+    "mean_diff": 0.0133,
+    "ci95": [
+     0.0081,
+     0.0186
+    ],
+    "cohen_dz": 1.45,
+    "units_better": "9/10",
+    "wilcoxon_p": 0.00390625
+   }
+  },
+  "category_hybridplus_minus_forest": {
+   "pooled": {
+    "mean_diff": 0.0515,
+    "ci95": [
+     0.039,
+     0.0639
+    ],
+    "cohen_dz": 1.43,
+    "units_better": "27/30",
+    "wilcoxon_p": 3.5390257835388184e-08
+   },
+   "sumo": {
+    "mean_diff": 0.0898,
+    "ci95": [
+     0.0816,
+     0.0976
+    ],
+    "cohen_dz": 6.62,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   },
+   "ngsim": {
+    "mean_diff": 0.007,
+    "ci95": [
+     0.0025,
+     0.0114
+    ],
+    "cohen_dz": 0.91,
+    "units_better": "7/10",
+    "wilcoxon_p": 0.037109375
+   },
+   "pneuma": {
+    "mean_diff": 0.0576,
+    "ci95": [
+     0.0541,
+     0.0609
+    ],
+    "cohen_dz": 9.74,
+    "units_better": "10/10",
+    "wilcoxon_p": 0.001953125
+   }
+  }
+ }
+}

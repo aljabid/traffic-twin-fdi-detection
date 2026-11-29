@@ -1,0 +1,180 @@
+{
+ "sizes": {
+  "sumo": {
+   "full": {
+    "messages": 39629,
+    "devices": 733,
+    "duration_min": 40.0,
+    "intersections_or_zones": 9
+   },
+   "used": {
+    "messages": 39629,
+    "devices": 733,
+    "duration_min": 40.0,
+    "intersections_or_zones": 9
+   }
+  },
+  "ngsim": {
+   "full": {
+    "messages": 248083,
+    "devices": 3048,
+    "duration_min": 18629578.8,
+    "intersections_or_zones": 22
+   },
+   "used": {
+    "messages": 40000,
+    "devices": 716,
+    "duration_min": 7.6,
+    "intersections_or_zones": 12
+   }
+  },
+  "pneuma": {
+   "full": {
+    "messages": 49037,
+    "devices": 852,
+    "duration_min": 15.2,
+    "intersections_or_zones": 24
+   },
+   "used": {
+    "messages": 40000,
+    "devices": 755,
+    "duration_min": 12.1,
+    "intersections_or_zones": 24
+   }
+  },
+  "bench": {
+   "used": {
+    "messages": 3088,
+    "devices": 1,
+    "duration_min": 6.0,
+    "intersections_or_zones": 1
+   }
+  }
+ },
+ "features": {
+  "sumo": {
+   "movement_m": {
+    "benign": {
+     "q50": 0.0006,
+     "q90": 13.8465,
+     "q95": 14.6332,
+     "q99": 15.7645
+    },
+    "congestion_spoof": {
+     "q50": 3.6667,
+     "q90": 10.144,
+     "q95": 10.9018,
+     "q99": 11.9792
+    }
+   },
+   "accel_kmh_per_s": {
+    "benign": {
+     "q50": 1.1855,
+     "q90": 6.4583,
+     "q95": 8.8292,
+     "q99": 15.8905
+    },
+    "congestion_spoof": {
+     "q50": 10.5997,
+     "q90": 15.7083,
+     "q95": 16.9739,
+     "q99": 28.5471
+    }
+   },
+   "dt_s_median": 1.0
+  },
+  "ngsim": {
+   "movement_m": {
+    "benign": {
+     "q50": 0.1716,
+     "q90": 97.4264,
+     "q95": 254.5876,
+     "q99": 490.0888
+    },
+    "congestion_spoof": {
+     "q50": 2.7296,
+     "q90": 91.7297,
+     "q95": 251.9003,
+     "q99": 503.2898
+    }
+   },
+   "accel_kmh_per_s": {
+    "benign": {
+     "q50": 0.5267,
+     "q90": 17.1508,
+     "q95": 45.0551,
+     "q99": 112.6177
+    },
+    "congestion_spoof": {
+     "q50": 4.1476,
+     "q90": 20.9161,
+     "q95": 41.3867,
+     "q99": 97.9162
+    }
+   },
+   "dt_s_median": 1.0
+  },
+  "pneuma": {
+   "movement_m": {
+    "benign": {
+     "q50": 0.2753,
+     "q90": 2.5807,
+     "q95": 4.1568,
+     "q99": 8.509
+    },
+    "congestion_spoof": {
+     "q50": 2.712,
+     "q90": 4.0182,
+     "q95": 4.2959,
+     "q99": 5.5616
+    }
+   },
+   "accel_kmh_per_s": {
+    "benign": {
+     "q50": 1.1396,
+     "q90": 4.9798,
+     "q95": 6.6579,
+     "q99": 11.4497
+    },
+    "congestion_spoof": {
+     "q50": 10.0476,
+     "q90": 15.6924,
+     "q95": 17.3669,
+     "q99": 21.604
+    }
+   },
+   "dt_s_median": 1.0
+  },
+  "bench": {
+   "movement_m": {
+    "benign": {
+     "q50": 0.0002,
+     "q90": 0.0006,
+     "q95": 0.0007,
+     "q99": 0.0009
+    },
+    "congestion_spoof": {
+     "q50": 0.004,
+     "q90": 0.2216,
+     "q95": 0.3225,
+     "q99": 0.4247
+    }
+   },
+   "accel_kmh_per_s": {
+    "benign": {
+     "q50": 1.7749,
+     "q90": 68.1396,
+     "q95": 89.0289,
+     "q99": 379.6496
+    },
+    "congestion_spoof": {
+     "q50": 0.952,
+     "q90": 58.1061,
+     "q95": 85.9317,
+     "q99": 387.0065
+    }
+   },
+   "dt_s_median": 0.115
+  }
+ }
+}

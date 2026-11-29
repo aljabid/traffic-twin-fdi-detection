@@ -1,0 +1,198 @@
+{
+ "live_runs": {
+  "live_2": {
+   "benign": {
+    "messages": 802,
+    "rate": 0.0474,
+    "ci95": [
+     0.0312,
+     0.0655
+    ]
+   },
+   "congestion_spoof": {
+    "messages": 259,
+    "rate": 0.8301,
+    "ci95": [
+     0.7915,
+     0.8692
+    ]
+   },
+   "clear_road_spoof": {
+    "messages": 258,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "identity_spoof": {
+    "messages": 261,
+    "rate": 0.0651,
+    "ci95": [
+     0.0407,
+     0.092
+    ]
+   },
+   "benign_3_of_5": 0.0013
+  },
+  "live_3": {
+   "benign": {
+    "messages": 794,
+    "rate": 0.0315,
+    "ci95": [
+     0.0206,
+     0.0428
+    ]
+   },
+   "congestion_spoof": {
+    "messages": 258,
+    "rate": 0.8798,
+    "ci95": [
+     0.8372,
+     0.9219
+    ]
+   },
+   "clear_road_spoof": {
+    "messages": 258,
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "identity_spoof": {
+    "messages": 260,
+    "rate": 0.0577,
+    "ci95": [
+     0.0308,
+     0.0885
+    ]
+   },
+   "benign_3_of_5": 0.0
+  }
+ },
+ "replay": {
+  "train_session_3_test_session_4": {
+   "repeats": 25,
+   "summary": {
+    "benign": {
+     "mean": 0.0384,
+     "range95": [
+      0.0317,
+      0.0505
+     ]
+    },
+    "congestion_spoof": {
+     "mean": 0.6997,
+     "range95": [
+      0.5667,
+      0.8213
+     ]
+    },
+    "clear_road_spoof": {
+     "mean": 0.9931,
+     "range95": [
+      0.9493,
+      1.0
+     ]
+    },
+    "identity_spoof": {
+     "mean": 0.0541,
+     "range95": [
+      0.0213,
+      0.0733
+     ]
+    },
+    "benign_3_of_5": {
+     "mean": 0.002,
+     "range95": [
+      0.0009,
+      0.0101
+     ]
+    },
+    "congestion_spoof_first_flagged": {
+     "mean": 0.24,
+     "range95": [
+      0.0,
+      1.0
+     ]
+    },
+    "clear_road_spoof_first_flagged": {
+     "mean": 1.0,
+     "range95": [
+      1.0,
+      1.0
+     ]
+    },
+    "identity_spoof_first_flagged": {
+     "mean": 0.64,
+     "range95": [
+      0.0,
+      1.0
+     ]
+    }
+   }
+  },
+  "train_session_4_test_session_3": {
+   "repeats": 25,
+   "summary": {
+    "benign": {
+     "mean": 0.0505,
+     "range95": [
+      0.0324,
+      0.0784
+     ]
+    },
+    "congestion_spoof": {
+     "mean": 0.7235,
+     "range95": [
+      0.5853,
+      0.9293
+     ]
+    },
+    "clear_road_spoof": {
+     "mean": 1.0,
+     "range95": [
+      1.0,
+      1.0
+     ]
+    },
+    "identity_spoof": {
+     "mean": 0.036,
+     "range95": [
+      0.0133,
+      0.0853
+     ]
+    },
+    "benign_3_of_5": {
+     "mean": 0.0112,
+     "range95": [
+      0.0006,
+      0.0415
+     ]
+    },
+    "congestion_spoof_first_flagged": {
+     "mean": 0.88,
+     "range95": [
+      0.0,
+      1.0
+     ]
+    },
+    "clear_road_spoof_first_flagged": {
+     "mean": 1.0,
+     "range95": [
+      1.0,
+      1.0
+     ]
+    },
+    "identity_spoof_first_flagged": {
+     "mean": 0.8,
+     "range95": [
+      0.0,
+      1.0
+     ]
+    }
+   }
+  }
+ }
+}

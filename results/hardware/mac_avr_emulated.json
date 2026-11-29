@@ -1,0 +1,18 @@
+{
+ "note": "ATmega2560 at 16 MHz, cycle-accurate avr8js 0.20.1 emulator; one 64-byte message; 50 runs each. Validation against the board measurements in crypto_mega.txt: SHA-256 21.36 vs 21.5 ms, HMAC-SHA256 53.39 vs 53.7 ms.",
+ "toolchain": "arduino-cli, arduino:avr 1.8.8, avr-gcc 7.3.0-atmel3.6.1-arduino7, rweather Crypto 0.4.0, ascon-c (crypto_aead/asconaead128 avr and ref, version 1.3.0)",
+ "results_ms": {
+  "sha256_64B": 21.364,
+  "hmac_sha256_64B": 53.394,
+  "blake2s_keyed_mac_64B": 7.040,
+  "aes128_cmac_64B_incl_key_setup": 3.269,
+  "ascon_aead128_mac_64B_avr_asm": 2.921,
+  "ascon_aead128_mac_64B_ref_c": 10.782
+ },
+ "results_cycles": {
+  "sha256_64B": 341831, "hmac_sha256_64B": 854303, "blake2s_keyed_mac_64B": 112638,
+  "aes128_cmac_64B_incl_key_setup": 52306, "ascon_aead128_mac_64B_avr_asm": 46734,
+  "ascon_aead128_mac_64B_ref_c": 172511
+ },
+ "ascon_footprint_avr": {"flash_bytes_sketch_total": 2050, "ram_bytes_globals": 121}
+}

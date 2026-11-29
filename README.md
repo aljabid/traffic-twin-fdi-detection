@@ -4,7 +4,7 @@ Code, firmware, raw results and figures !
 
 > Low-Cost Electronic Prototype and Hybrid Detection Method for Traffic
 > Digital Twins: Engineering Design, Implementation and Hardware Validation
-> 
+>
 
 A traffic digital twin acts on telemetry from vehicles and roadside devices.
 A compromised device keeps valid credentials, so its falsified readings pass
@@ -13,6 +13,9 @@ an adaptive attacker and against attacks never seen in training, runs the
 pipeline on a bench hardware prototype, and measures the cost of
 post-quantum protection on two microcontrollers. This repository contains the
 code, firmware, raw results and figures behind every number in the Showcase.
+
+Version 1.1.0 adds new experiments and their results; section 4 lists them
+under "Results added in version 1.1.0".
 
 ## Contents
 
@@ -33,11 +36,16 @@ code, firmware, raw results and figures behind every number in the Showcase.
 |---|---|---|
 | Hybrid+ worst-case F1, all ten attack families, seeds 4 to 13 | 0.478 | results/ml/hybrid-plus-\*.json |
 | Hybrid+ on held-out seeds 14 to 23 | 0.474; beats the plain hybrid in 30 of 30 units (+0.025) | results/ml/hybrid-plus-confirm-\*.json |
-| Loss when a whole attack category is withheld | forest 14%, Hybrid+ 9% | results/ml/leave-category-out-\*.json |
+| Loss when a whole attack category is withheld | forest 14%, forest with plausibility features 11%, Hybrid+ 9% | results/ml/leave-category-out-\*.json |
 | VeReMi Extension F1 (seen, unseen type, unseen category) | Hybrid+ 0.796, 0.767, 0.756 | results/ml/veremi-benchmark.json |
 | Kalman chi-squared test under adaptive attack | 0.162 | results/ml/sota-\*.json |
 | Live bench runs: rehearsed attacks detected | congestion spoof 83% and 88%, clear-road spoof 100% | results/hardware/live_2.csv, live_3.csv |
 | Live bench runs: benign false alarms per message | 4.7% and 3.1% | results/hardware/live_2.csv, live_3.csv |
+| VeReMi Extension F1 at equal false-alarm rates (seen, unseen type, unseen category) | Hybrid+ 0.817, 0.777, 0.762; forest with plausibility features 0.817, 0.777, 0.755 | results/ml/veremi-equal-fpr.json |
+| Attacks from the VeReMi Extension/F2MD catalogue, never trained on | forest with plausibility features 0.475, Hybrid+ 0.416 | results/ml/f2md-heldout.json |
+| Twin one-step speed error (window twin; Kalman twin) | 10.1 to 10.6 km/h; 2.0 to 4.6 km/h | results/ml/revision-twin-accuracy.json |
+| Replayed bench runs (25 in each direction): benign false alarms per message | 3.8% and 5.1% | results/hardware/revision-bench-replay.json |
+| Ascon-AEAD128 as a MAC on the ATmega2560 (emulator), 64-byte message | 2.9 ms | results/hardware/mac_avr_emulated.json |
 | ECDSA-P256 signing on the ATmega2560 | 4.69 s | results/hardware/crypto_mega.txt |
 | ESP32: HMAC-SHA256, ML-KEM-768 keygen/encaps/decaps | 0.14 ms; 8.9, 10.3, 12.3 ms | results/hardware/crypto_esp32.txt |
 | ESP32: ML-DSA-65 signing | mean 86 ms; 26.7% of 1,000 signatures exceed 100 ms | results/hardware/crypto_esp32.txt |
@@ -48,8 +56,8 @@ code, firmware, raw results and figures behind every number in the Showcase.
 |---|---|
 | src/smart_city_security/ | Python package: twin, detectors, attacks, evaluation, hardware bridge |
 | tests/ | Unit and integration tests (236) |
-| scripts/ | One script per experiment (run_*.sh), result checks, live-run analysis, figure scripts |
-| firmware/ | sensor_node (bench node), crypto_bench (ATmega2560), crypto_bench_esp32 (ESP32, PQClean), module_check |
+| scripts/ | One script per experiment (run_*.sh), version 1.1.0 analyses (revision_*.py, veremi_equal_fpr.py), result checks, live-run analysis, figure scripts |
+| firmware/ | sensor_node (bench node), crypto_bench (ATmega2560), crypto_bench_esp32 (ESP32, PQClean), mac_bench_emulated (lightweight MACs in the avr8js emulator), module_check |
 | results/ml/ | Raw JSON output of every experiment in the Showcase |
 | results/hardware/ | Bench recordings, live-run logs, crypto timings |
 | docs/ | Full experiment log (experiment6_avds.md), hardware results (hardware_testbed.md), wiring, figures and bench photos |
@@ -116,6 +124,29 @@ SCS_DATA_DIR/logs, and runs on JOBS parallel workers (default 4). All runs
 use seeds 4 to 13 (confirmation runs: 14 to 23) and are deterministic for a
 given seed.
 
+### Results added in version 1.1.0
+
+| Result | Command | Output |
+|---|---|---|
+| Results per source and paired effect sizes | python scripts/revision_tables.py | results/ml/revision-per-source.json |
+| Bench confidence intervals and 50 replayed runs | python scripts/revision_bench_replay.py | results/hardware/revision-bench-replay.json |
+| One-step prediction error of the window and Kalman twins | python scripts/revision_twin_accuracy.py | results/ml/revision-twin-accuracy.json |
+| Data sizes, plausibility features on the bench and on the roads | python scripts/revision_bench_features.py | results/ml/revision-bench-features.json |
+| VeReMi Extension at equal false-alarm rates | python scripts/veremi_equal_fpr.py | results/ml/veremi-equal-fpr.json |
+| Attacks from the VeReMi Extension/F2MD catalogue | python -m smart_city_security.integration.hybrid_plus (command below) | results/ml/f2md-heldout.json |
+| Lightweight MACs on the ATmega2560 | see level 4 | results/hardware/mac_avr_emulated.json |
+| System flow chart, revised | python scripts/make_system_figure_v2.py | docs/figures/fig1_system_v2.png |
+
+The first two need no downloads; the others need SCS_DATA_DIR as in level 3.
+The catalogue attacks are run with:
+
+    python -m smart_city_security.integration.hybrid_plus --datasets sumo ngsim pneuma --detectors hybrid_plus hybrid forest forest_plus lof plausibility_knn --attacks const_speed random_speed const_pos random_pos_offset eventual_stop --jobs 4 --output results/ml/f2md-heldout.json
+
+revision_tables.py and revision_twin_accuracy.py run in under a minute;
+revision_bench_replay.py trains and scores the bench detector 50 times and
+takes about 35 minutes on a 4-core laptop. All three reproduce the committed
+files exactly.
+
 ### Level 4: hardware
 
 All parts come from a standard Arduino starter kit. Single-unit retail
@@ -163,6 +194,24 @@ results/hardware/recording_occ.csv instead of a new recording.
 Crypto benchmarks. Upload firmware/crypto_bench (ATmega2560) or
 firmware/crypto_bench_esp32 (ESP32) and read the serial output at 115200
 baud. The ESP32 prints CPU cycles: milliseconds = cycles / 240000.
+
+Lightweight MACs on the ATmega2560, in the cycle-accurate avr8js emulator
+(no board needed). firmware/mac_bench_emulated/macs uses the rweather Crypto
+library 0.4.0 (operation ids 1 SHA-256, 2 HMAC-SHA256, 3 keyed BLAKE2s,
+4 AES-128-CMAC). For firmware/mac_bench_emulated/ascon_mac (id 5) copy the
+source files of crypto_aead/asconaead128/avr (or ref) from ascon-c 1.3.0
+(https://github.com/ascon/ascon-c) into that folder. Then compile with Arduino
+AVR core 1.8.8 and run each hex in the emulator; it prints cycles and
+milliseconds per operation, averaged over 50 runs:
+
+    npm install avr8js@0.20.1
+    arduino-cli compile --fqbn arduino:avr:mega --output-dir build/macs firmware/mac_bench_emulated/macs
+    node firmware/mac_bench_emulated/run_avr8js.js build/macs/macs.ino.hex 50
+    arduino-cli compile --fqbn arduino:avr:mega --output-dir build/ascon firmware/mac_bench_emulated/ascon_mac
+    node firmware/mac_bench_emulated/run_avr8js.js build/ascon/ascon_mac.ino.hex 50
+
+The emulator reproduces the board's SHA-256 and HMAC-SHA256 times within
+0.6% (results/hardware/crypto_mega.txt).
 
 ## 5. Showcase tables and figures mapped to files
 
@@ -234,11 +283,18 @@ docs/experiment6_avds.md gives the full tables per source and seed.
   pNEUMA.
 - The bench prototype is one node with a hand-moved object; it shows that the
   pipeline runs on real sensors and timing, not a field evaluation.
-- On VeReMi Extension the realised benign false-positive rate on test
-  (0.09 to 0.12 for the forest-based detectors) exceeds the 5% set on
-  training data.
+- On VeReMi Extension, thresholds set on training data give realised benign
+  false-positive rates of 0.09 to 0.12 for the forest-based detectors on
+  test; veremi_equal_fpr.py re-sets every threshold on an unused slice, which
+  brings all detectors to 0.043 to 0.052.
 - The ten attack families were designed by the authors; the withholding
-  protocols and the VeReMi benchmark reduce but do not remove this concern.
+  protocols, the VeReMi benchmark and the catalogue attacks reduce but do not
+  remove this concern. The catalogue attacks take their mechanisms from an
+  external catalogue, but their magnitudes were set by the authors.
+- The adaptive attacker scales a fixed manipulation; it does not move
+  position and speed together to keep the plausibility features small.
+- The lightweight MAC timings on the ATmega2560 come from the emulator, not
+  from the board.
 - Energy per operation was not measured, and the post-quantum code is the
   portable PQClean reference C, not optimised for the ESP32.
 
@@ -261,4 +317,6 @@ See CITATION.cff. Please cite this repo when you use any of this repo's material
 
 Code and firmware: Apache License 2.0 (LICENSE).
 firmware/crypto_bench_esp32/src/ contains PQClean code under its own licences
-(see the LICENSE files there). The datasets keep their own licences.
+(see the LICENSE files there). The rweather Crypto library and ascon-c used by
+firmware/mac_bench_emulated are not included and keep their own licences. The
+datasets keep their own licences.

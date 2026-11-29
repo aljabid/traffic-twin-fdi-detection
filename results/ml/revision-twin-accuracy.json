@@ -1,0 +1,47 @@
+{
+ "sumo": {
+  "window": {
+   "speed_mae_kmh": 10.57,
+   "occupancy_mae": 0.021
+  },
+  "kalman": {
+   "speed_mae_kmh": 2.4,
+   "occupancy_mae": 0.023
+  },
+  "last_value_same_vehicle": {
+   "speed_mae_kmh": 2.37,
+   "occupancy_mae": 0.02
+  },
+  "speed_mean_kmh": 32.1
+ },
+ "ngsim": {
+  "window": {
+   "speed_mae_kmh": 10.13,
+   "occupancy_mae": 0.228
+  },
+  "kalman": {
+   "speed_mae_kmh": 4.55,
+   "occupancy_mae": 0.222
+  },
+  "last_value_same_vehicle": {
+   "speed_mae_kmh": 4.78,
+   "occupancy_mae": 0.092
+  },
+  "speed_mean_kmh": 16.6
+ },
+ "pneuma": {
+  "window": {
+   "speed_mae_kmh": 10.22,
+   "occupancy_mae": 0.203
+  },
+  "kalman": {
+   "speed_mae_kmh": 1.97,
+   "occupancy_mae": 0.23
+  },
+  "last_value_same_vehicle": {
+   "speed_mae_kmh": 1.89,
+   "occupancy_mae": 0.037
+  },
+  "speed_mean_kmh": 18.7
+ }
+}

@@ -32,7 +32,7 @@ from smart_city_security.iot_sim.adversary import (
 from smart_city_security.ml_detection import AnomalyDetector
 from smart_city_security.schemas import Telemetry
 
-DETECTORS = ("hybrid", "hybrid_plus", "forest_plus", "plausibility_knn")
+DETECTORS = ("hybrid", "hybrid_plus", "forest_plus", "plausibility_knn", "forest", "lof")
 
 
 class PlausibleForest:
@@ -75,6 +75,10 @@ def run_unit(stream: Sequence[Telemetry], *, seed: int, attacks: Sequence[str], 
     lof, _ = fit_detector(inner, model="lof", include_divergence=False, contamination=TARGET_FPR,
                           seed=seed, calibrate=True)
     built: dict[str, AnomalyDetector] = {}
+    if "lof" in detectors:
+        built["lof"] = lof
+    if "forest" in detectors:
+        built["forest"] = SupervisedDetector(benign, attack_rows, seed)
     if "hybrid" in detectors:
         built["hybrid"] = HybridDetector(SupervisedDetector(benign, attack_rows, seed), lof, benign, base_dims)
     if {"hybrid_plus", "forest_plus"} & set(detectors):
@@ -89,10 +93,10 @@ def run_unit(stream: Sequence[Telemetry], *, seed: int, attacks: Sequence[str], 
             make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=15, weights="distance")),
             plausibility, benign, attack_rows)
 
-    def score(detector: AnomalyDetector, attack: str) -> dict[str, float]:
+    def score(detector: AnomalyDetector, attack: str, divergence: bool = True) -> dict[str, float]:
         def f1(adaptive: bool, search: str) -> float:
             return float(evaluate_once(
-                train, test, model=detector.name, include_divergence=True, contamination=TARGET_FPR,
+                train, test, model=detector.name, include_divergence=divergence, contamination=TARGET_FPR,
                 attack_name=attack, strength=strength, adaptive=adaptive, seed=seed, calibrate=True,
                 fitted=(detector, TARGET_FPR), attack_mode="replace", attacker_search=search,
             )["f1"])
@@ -101,7 +105,8 @@ def run_unit(stream: Sequence[Telemetry], *, seed: int, attacks: Sequence[str], 
         out["worst_case"] = min(out[m] for m in MODES)
         return out
 
-    return {"seed": seed, "scores": {name: {a: score(det, a) for a in attacks} for name, det in built.items()}}
+    return {"seed": seed, "scores": {name: {a: score(det, a, name != "lof") for a in attacks}
+                                     for name, det in built.items()}}
 
 
 def _task(args: tuple[list[Telemetry], dict[str, Any]]) -> dict[str, Any]:

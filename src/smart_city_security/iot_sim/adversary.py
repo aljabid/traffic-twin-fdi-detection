@@ -21,6 +21,12 @@ TIME_SHIFT_MAX_S = 10.0
 POSITION_SPOOF_MAX_M = 150.0
 NOISE_SPEED_KMH = 25.0
 NOISE_OCCUPANCY = 0.4
+CONST_POS_RANGE_M = 1000.0
+RANDOM_POS_OFFSET_M = 70.0
+
+
+def _unit(key: str) -> float:
+    return zlib.crc32(key.encode()) / 0x100000000
 
 
 def _clip(value: float, low: float, high: float) -> float:
@@ -69,6 +75,25 @@ class Attack:
                                timestamp=message.timestamp + ss * TIME_SHIFT_MAX_S)
             return replace(message, message_id=message_id,
                            position=round(message.position + ss * POSITION_SPOOF_MAX_M, 4))
+        if self.kind in ("const_speed", "random_speed"):
+            key = f"cs:{message.device_id}" if self.kind == "const_speed" else f"rs:{message.message_id}"
+            target_speed = _unit(key) * _SPEED_MAX
+            return replace(message, message_id=message_id,
+                           speed=round(_clip(message.speed + ss * (target_speed - message.speed),
+                                             _SPEED_MIN, _SPEED_MAX), 4))
+        if self.kind == "const_pos":
+            fixed = _unit(f"cp:{message.device_id}") * CONST_POS_RANGE_M
+            return replace(message, message_id=message_id,
+                           position=round(message.position + ss * (fixed - message.position), 4))
+        if self.kind == "random_pos_offset":
+            offset = (_unit(f"rp:{message.message_id}") * 2.0 - 1.0) * RANDOM_POS_OFFSET_M
+            return replace(message, message_id=message_id, position=round(message.position + ss * offset, 4))
+        if self.kind == "eventual_stop":
+            if reference is None:
+                raise ValueError("eventual_stop attack needs the stop reading")
+            return replace(message, message_id=message_id,
+                           position=round(message.position + ss * (reference.position - message.position), 4),
+                           speed=round(_clip(message.speed * (1.0 - ss), _SPEED_MIN, _SPEED_MAX), 4))
         if self.kind == "coupled":
             speed = _clip(message.speed + self.speed_bias_kmh * ss, _SPEED_MIN, _SPEED_MAX)
             occupancy = 1.0 - speed / COUPLED_FREE_FLOW_KMH
@@ -115,6 +140,14 @@ CONGESTION_COUPLED = Attack("congestion_coupled", speed_bias_kmh=-22.0, occupanc
 CLEAR_ROAD_COUPLED = Attack("clear_road_coupled", speed_bias_kmh=+18.0, occupancy_bias=0.0, kind="coupled")
 ATTACKS.update({a.name: a for a in (CONGESTION_COUPLED, CLEAR_ROAD_COUPLED)})
 COUPLED_ATTACKS = ("congestion_coupled", "clear_road_coupled")
+
+CONST_SPEED = Attack("const_speed", speed_bias_kmh=0.0, occupancy_bias=0.0, kind="const_speed")
+RANDOM_SPEED = Attack("random_speed", speed_bias_kmh=0.0, occupancy_bias=0.0, kind="random_speed")
+CONST_POS = Attack("const_pos", speed_bias_kmh=0.0, occupancy_bias=0.0, kind="const_pos")
+RANDOM_POS_OFFSET = Attack("random_pos_offset", speed_bias_kmh=0.0, occupancy_bias=0.0, kind="random_pos_offset")
+EVENTUAL_STOP = Attack("eventual_stop", speed_bias_kmh=0.0, occupancy_bias=0.0, kind="eventual_stop")
+ATTACKS.update({a.name: a for a in (CONST_SPEED, RANDOM_SPEED, CONST_POS, RANDOM_POS_OFFSET, EVENTUAL_STOP)})
+F2MD_ATTACKS = ("const_speed", "random_speed", "const_pos", "random_pos_offset", "eventual_stop")
 
 
 @dataclass(frozen=True, slots=True)
@@ -189,6 +222,12 @@ class AdversarialCampaign:
                 first.setdefault(m.device_id, m)
             for i, target in enumerate(targets):
                 references[i] = first.get(target.device_id, target)
+        if attack.kind == "eventual_stop":
+            stop: dict[str, Telemetry] = {}
+            for m in sorted(targets, key=lambda m: (m.timestamp, m.message_id)):
+                stop.setdefault(m.device_id, m)
+            for i, target in enumerate(targets):
+                references[i] = stop[target.device_id]
         return list(zip(references, progress, strict=True))
 
     def _gradient_evasion(

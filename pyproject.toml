@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "traffic-twin-fdi-detection"
-version = "1.0.0"
+version = "1.1.0"
 description = "Falsified-telemetry detection for traffic digital twins: hybrid detector under adaptive attack, hardware prototype and post-quantum device costs"
 readme = "README.md"
 requires-python = ">=3.11"
