@@ -1,10 +1,12 @@
 # Traffic Digital Twin: Falsified-Data Detection and Hardware Prototype
 
-Code, firmware, raw results and figures !
+Code, firmware, raw results and figures for
 
-> Low-Cost Electronic Prototype and Hybrid Detection Method for Traffic
-> Digital Twins: Engineering Design, Implementation and Hardware Validation
->
+> Physical-Plausibility Features for Detecting Falsified Telemetry in Traffic
+> Digital Twins: Adversarial Evaluation and a Low-Cost Hardware Testbed
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.23576814 (all versions);
+version 1.1.0: https://doi.org/10.5281/zenodo.24665320.
 
 A traffic digital twin acts on telemetry from vehicles and roadside devices.
 A compromised device keeps valid credentials, so its falsified readings pass
@@ -37,7 +39,7 @@ under "Results added in version 1.1.0".
 | Hybrid+ worst-case F1, all ten attack families, seeds 4 to 13 | 0.478 | results/ml/hybrid-plus-\*.json |
 | Hybrid+ on held-out seeds 14 to 23 | 0.474; beats the plain hybrid in 30 of 30 units (+0.025) | results/ml/hybrid-plus-confirm-\*.json |
 | Loss when a whole attack category is withheld | forest 14%, forest with plausibility features 11%, Hybrid+ 9% | results/ml/leave-category-out-\*.json |
-| VeReMi Extension F1 (seen, unseen type, unseen category) | Hybrid+ 0.796, 0.767, 0.756 | results/ml/veremi-benchmark.json |
+| VeReMi Extension F1, thresholds set on training data (seen, unseen type, unseen category) | Hybrid+ 0.796, 0.767, 0.756 | results/ml/veremi-benchmark.json |
 | Kalman chi-squared test under adaptive attack | 0.162 | results/ml/sota-\*.json |
 | Live bench runs: rehearsed attacks detected | congestion spoof 83% and 88%, clear-road spoof 100% | results/hardware/live_2.csv, live_3.csv |
 | Live bench runs: benign false alarms per message | 4.7% and 3.1% | results/hardware/live_2.csv, live_3.csv |
@@ -59,7 +61,7 @@ under "Results added in version 1.1.0".
 | scripts/ | One script per experiment (run_*.sh), version 1.1.0 analyses (revision_*.py, veremi_equal_fpr.py), result checks, live-run analysis, figure scripts |
 | firmware/ | sensor_node (bench node), crypto_bench (ATmega2560), crypto_bench_esp32 (ESP32, PQClean), mac_bench_emulated (lightweight MACs in the avr8js emulator), module_check |
 | results/ml/ | Raw JSON output of every experiment in the Showcase |
-| results/hardware/ | Bench recordings, live-run logs, crypto timings |
+| results/hardware/ | Bench recordings, live-run logs, bench replays, crypto timings (boards and emulator) |
 | docs/ | Full experiment log (experiment6_avds.md), hardware results (hardware_testbed.md), wiring, figures and bench photos |
 | data/processed/ | Small samples of each dataset in the project's telemetry schema |
 
@@ -313,7 +315,9 @@ data/raw/README.md.
 
 ## 10. Citation and licence
 
-See CITATION.cff. Please cite this repo when you use any of this repo's materials.
+See CITATION.cff. Please cite this repository when you use any of its
+materials, preferably through its Zenodo DOI: 10.5281/zenodo.23576814 for
+all versions, or 10.5281/zenodo.24665320 for version 1.1.0.
 
 Code and firmware: Apache License 2.0 (LICENSE).
 firmware/crypto_bench_esp32/src/ contains PQClean code under its own licences

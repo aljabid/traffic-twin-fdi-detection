@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Traffic Digital Twin: Falsified-Data Detection and Hardware Prototype"
+title: "Physical-Plausibility Features for Detecting Falsified Telemetry in Traffic Digital Twins: Adversarial Evaluation and a Low-Cost Hardware Testbed"
 type: software
+doi: 10.5281/zenodo.23576814
 version: 1.1.0
 date-released: 2026-11-30
 license: Apache-2.0
@@ -9,10 +10,18 @@ repository-code: "https://github.com/aljabid/traffic-twin-fdi-detection"
 authors:
   - family-names: "Jabid"
     given-names: "Al"
+    affiliation: "Al-Farabi Kazakh National University"
+  - family-names: "Islam"
+    given-names: "Md. Mahbubul"
+    affiliation: "Al-Farabi Kazakh National University"
+  - family-names: "Makilenov"
+    given-names: "Shakirt"
+    affiliation: "Al-Farabi Kazakh National University"
 abstract: "Code, firmware and data for detecting falsified telemetry in traffic digital twins: detectors with physical-plausibility features evaluated under adaptive attack on real trajectories, a microsimulation, the VeReMi Extension benchmark and attacks from the VeReMi Extension/F2MD catalogue, a bench hardware testbed, and post-quantum cryptography costs on 8-bit and ESP32 microcontrollers."
 keywords:
   - digital twin
   - false data injection
   - anomaly detection
-  - hardware prototype
+  - hardware testbed
+  - physical plausibility
   - post-quantum cryptography
