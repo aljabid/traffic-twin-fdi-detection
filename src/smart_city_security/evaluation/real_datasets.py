@@ -5,6 +5,7 @@ import math
 import os
 from collections.abc import Iterable, Iterator
 from pathlib import Path
+from typing import Any
 
 from smart_city_security.schemas import Telemetry
 
@@ -68,7 +69,7 @@ def ngsim_rows_to_telemetry(
         )
 
 
-def read_ngsim_csv(path: str | Path, **kwargs: object) -> Iterator[Telemetry]:
+def read_ngsim_csv(path: str | Path, **kwargs: Any) -> Iterator[Telemetry]:
     with open(path, newline="", encoding="utf-8") as handle:
         yield from ngsim_rows_to_telemetry(csv.DictReader(handle), **kwargs)
 
@@ -119,7 +120,7 @@ def pneuma_lines_to_telemetry(
             )
 
 
-def read_pneuma_csv(path: str | Path, **kwargs: object) -> Iterator[Telemetry]:
+def read_pneuma_csv(path: str | Path, **kwargs: Any) -> Iterator[Telemetry]:
     with open(path, encoding="utf-8") as handle:
         yield from pneuma_lines_to_telemetry(handle, **kwargs)
 

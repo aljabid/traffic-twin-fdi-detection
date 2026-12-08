@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from concurrent.futures import ProcessPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 from sklearn.neighbors import KNeighborsClassifier
@@ -58,7 +58,7 @@ class HybridPlus(HybridDetector):
     name = "hybrid_plus"
 
     def predict(self, features: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        forest: PlausibleForest = self.forest
+        forest = cast(PlausibleForest, self.forest)
         p_forest = _percentile(self._ref_forest, forest.proba(features))
         p_lof = _percentile(self._ref_lof, self._lof_scores(features[:, : self.base_dims]))
         fused = np.maximum(p_forest, p_lof)

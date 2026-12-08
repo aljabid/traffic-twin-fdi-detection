@@ -37,9 +37,8 @@ class LOFDetector:
     def predict(self, features: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         if not self._fitted:
             raise RuntimeError("Detector has not been fitted")
-        labels = self.pipeline.predict(features)
         scores = -self.pipeline.decision_function(features)
-        return labels == -1, scores
+        return scores > 0, scores
 
 
 class MahalanobisDetector:

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, replace
+from typing import Any
 
 from smart_city_security.schemas import Telemetry
 
@@ -23,7 +24,7 @@ def perturb_clock(message: Telemetry, delta_seconds: float) -> Telemetry:
 
 
 def drop_sensor_value(message: Telemetry, field: str) -> Telemetry:
-    defaults: dict[str, float | str] = {"speed": 0.0, "occupancy": 0.0, "signal_state": "unknown"}
+    defaults: dict[str, Any] = {"speed": 0.0, "occupancy": 0.0, "signal_state": "unknown"}
     if field not in defaults:
         raise ValueError(f"Unsupported sensor field: {field}")
     return replace(message, **{field: defaults[field]}, message_id=f"drop-{message.message_id}")

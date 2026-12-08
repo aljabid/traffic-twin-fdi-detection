@@ -9,6 +9,7 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
+from typing import IO
 
 from smart_city_security.evaluation.real_datasets import _clamp_speed, occupancy_from_headway
 from smart_city_security.schemas import Telemetry
@@ -86,7 +87,7 @@ def to_telemetry(messages: Iterable[RawMessage], *, prefix: str, grid_m: float =
     return stream, attacked
 
 
-def _veremi_traces(archive: zipfile.ZipFile) -> Iterator[tuple[str, io.BufferedIOBase]]:
+def _veremi_traces(archive: zipfile.ZipFile) -> Iterator[tuple[str, IO[bytes]]]:
     for name in archive.namelist():
         if name.endswith(".zip"):
             with archive.open(name) as inner, zipfile.ZipFile(io.BytesIO(inner.read())) as nested:

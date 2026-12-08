@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import hashlib
+import hmac
+import io
 from pathlib import Path
 from typing import cast
 
@@ -54,8 +57,13 @@ def save_detector(detector: AnomalyDetector, path: str | Path) -> Path:
     return path
 
 
-def load_detector(path: str | Path) -> AnomalyDetector:
-    return cast(AnomalyDetector, joblib.load(path))
+def load_detector(path: str | Path, *, expected_sha256: str | None = None) -> AnomalyDetector:
+    content = Path(path).read_bytes()
+    if expected_sha256 is not None:
+        digest = hashlib.sha256(content).hexdigest()
+        if not hmac.compare_digest(digest, expected_sha256):
+            raise ValueError(f"Model artifact does not match its registered SHA-256: {path}")
+    return cast(AnomalyDetector, joblib.load(io.BytesIO(content)))
 
 
 def train_models(

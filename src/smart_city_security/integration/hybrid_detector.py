@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from concurrent.futures import ProcessPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 import numpy as np
 
@@ -28,11 +28,17 @@ def _percentile(reference: np.ndarray, scores: np.ndarray) -> np.ndarray:
     return pct
 
 
+class ForestDetector(Protocol):
+
+    @property
+    def model(self) -> Any: ...
+
+
 class HybridDetector:
 
     name = "hybrid_rf_lof"
 
-    def __init__(self, forest: SupervisedDetector, lof: AnomalyDetector, benign_full: np.ndarray,
+    def __init__(self, forest: ForestDetector, lof: AnomalyDetector, benign_full: np.ndarray,
                  base_dims: int, target_fpr: float = TARGET_FPR) -> None:
         self.forest, self.lof, self.base_dims = forest, lof, base_dims
         oob = np.nan_to_num(forest.model.oob_decision_function_[: len(benign_full), 1])
