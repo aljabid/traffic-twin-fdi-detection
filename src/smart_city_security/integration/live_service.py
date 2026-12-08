@@ -20,8 +20,6 @@ from smart_city_security.ml_detection import (
 from smart_city_security.ml_detection.calibration import DEFAULT_CONTAMINATION_GRID
 from smart_city_security.ml_detection.registry import ModelRegistry
 from smart_city_security.ml_detection.train import load_detector
-
-_LOG = logging.getLogger(__name__)
 from smart_city_security.network import InMemoryMQTTClient, MQTTClient
 from smart_city_security.network.mqtt_client import MQTTTLSConfig
 from smart_city_security.observability import MetricsRegistry, Tracer, configure_logging
@@ -44,13 +42,19 @@ from smart_city_security.services import (
 from smart_city_security.services.health import HealthService
 from smart_city_security.storage import InMemoryTelemetryRepository
 
+_LOG = logging.getLogger(__name__)
+
+MAX_PAYLOAD_BYTES = 64 * 1024
+MAX_STORED_MESSAGES = 100_000
+LOCAL_BROKERS = frozenset({"localhost", "127.0.0.1", "::1"})
+
 
 def _assert_advisory_only(config: dict[str, Any]) -> None:
     operation = config.get("operation", {})
     if operation.get("automatic_control"):
         raise ValueError(
             "Refusing to start: operation.automatic_control is not permitted. "
-            "v1 is advisory-only with no actuator command contract (see docs/safety_case.md)."
+            "v1 is advisory-only with no actuator command contract."
         )
 
 
@@ -70,9 +74,14 @@ def _build_channel(
             )
             for entry in security.get("preshared_keys", [])
         ]
+        if registry is not None:
+            for key in keys:
+                registry.enroll(key.device_id, "vehicle")
         return PreSharedKeyChannel(
             keys,
             replay_tolerance_seconds=security.get("replay_tolerance_seconds", 30),
+            replay_state_path=security.get("replay_state"),
+            registry=registry,
             audit=audit,
         )
     backend = ClassicalBackend() if backend_name == "classical" else PQCBackend()
@@ -81,6 +90,7 @@ def _build_channel(
         max_messages=security.get("session_max_messages", 50),
         max_age_seconds=security.get("session_max_age_seconds", 300),
         replay_tolerance_seconds=security.get("replay_tolerance_seconds", 30),
+        replay_state_path=security.get("replay_state"),
         registry=registry,
         audit=audit,
     )
@@ -110,7 +120,7 @@ def _load_or_bootstrap_detector(config: dict[str, Any]) -> AnomalyDetector:
     registry = ModelRegistry(registry_path)
     record = registry.production(config["ml"]["model"])
     if record is not None:
-        return load_detector(record.artifact)
+        return load_detector(record.artifact, expected_sha256=record.artifact_sha256)
     return _bootstrap_detector(config)
 
 
@@ -141,6 +151,11 @@ def _build_mqtt_client(config: dict[str, Any]) -> MQTTClient | InMemoryMQTTClien
         if tls_config
         else None
     )
+    if tls is None and network["broker"] not in LOCAL_BROKERS and not network.get("allow_plaintext", False):
+        raise ValueError(
+            "Refusing to connect to a remote MQTT broker without TLS: configure network.tls, "
+            "or set network.allow_plaintext for an isolated trial"
+        )
     return MQTTClient(
         network["broker"],
         int(network.get("port", 8883)),
@@ -164,7 +179,7 @@ class LiveIngestionDaemon:
             DeviceRegistry() if config.get("identity", {}).get("require_enrollment", False) else None
         )
         self.channel = _build_channel(config, self.registry, self.audit)
-        self.repository = InMemoryTelemetryRepository()
+        self.repository = InMemoryTelemetryRepository(MAX_STORED_MESSAGES)
         self.twin = TrafficDigitalTwin(config["digital_twin"]["history_window"])
         self.quality_policy = TelemetryQualityPolicy()
         self.feature_builder = FeatureBuilder(config["ml"].get("include_divergence", True))
@@ -187,16 +202,18 @@ class LiveIngestionDaemon:
         )
         self.mqtt_client = _build_mqtt_client(config)
         self.health = HealthService(config.get("deployment", {}).get("service_name", "smart-city-ingest"))
-        self.health.register("mqtt", lambda: self._connected)
+        self.health.register("mqtt", lambda: self._connected and self.mqtt_client.connected)
         self.health.register("detector_calibrated", lambda: not self._calibrating)
         self._connected = False
 
     def _decode(self, payload: bytes) -> Telemetry | None:
         try:
+            if len(payload) > MAX_PAYLOAD_BYTES:
+                raise ValueError("payload exceeds the size limit")
             if self.channel:
                 return self.channel.unprotect(SecureMessage.from_bytes(payload))
             return Telemetry.from_bytes(payload)
-        except (ValueError, KeyError, TypeError) as exc:
+        except Exception as exc:
             self.metrics.increment("telemetry_undecodable_total")
             if self.audit:
                 self.audit.record("telemetry_undecodable", None, "failure", str(exc))
@@ -210,6 +227,7 @@ class LiveIngestionDaemon:
         if not quality.accepted:
             self.metrics.increment("warmup_rejected_quality_total")
             return
+        telemetry = quality.normalized
         predicted = self.twin.predict(telemetry)
         calibrator.add(self.feature_builder.build(telemetry, predicted).values)
         self.twin.commit(telemetry)
@@ -259,6 +277,8 @@ class LiveIngestionDaemon:
     def stop(self) -> None:
         self._connected = False
         self.mqtt_client.close()
+        if self.channel:
+            self.channel.replay_guard.close()
 
 
 def main(argv: list[str] | None = None) -> int:
