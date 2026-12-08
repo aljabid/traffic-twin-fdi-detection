@@ -1,0 +1,142 @@
+{
+ "repeats_per_direction": 25,
+ "window_s": 15,
+ "detectors": {
+  "hybrid_plus": {
+   "benign_false_alarms": 0.0467,
+   "congestion_spoof": {
+    "windows": 50,
+    "messages_flagged": 0.7905,
+    "windows_noticed": 1.0
+   },
+   "clear_road_spoof": {
+    "windows": 50,
+    "messages_flagged": 0.9941,
+    "windows_noticed": 1.0
+   },
+   "stuck_at": {
+    "windows": 50,
+    "messages_flagged": 0.4877,
+    "windows_noticed": 0.7
+   },
+   "eventual_stop": {
+    "windows": 50,
+    "messages_flagged": 0.1058,
+    "windows_noticed": 0.54
+   },
+   "const_speed": {
+    "windows": 50,
+    "messages_flagged": 1.0,
+    "windows_noticed": 1.0
+   },
+   "random_speed": {
+    "windows": 50,
+    "messages_flagged": 0.999,
+    "windows_noticed": 1.0
+   },
+   "noise_injection": {
+    "windows": 50,
+    "messages_flagged": 0.9609,
+    "windows_noticed": 1.0
+   },
+   "position_spoof": {
+    "windows": 50,
+    "messages_flagged": 0.0443,
+    "windows_noticed": 0.16
+   },
+   "const_pos": {
+    "windows": 50,
+    "messages_flagged": 0.6163,
+    "windows_noticed": 1.0
+   },
+   "random_pos_offset": {
+    "windows": 50,
+    "messages_flagged": 0.992,
+    "windows_noticed": 1.0
+   },
+   "time_shift": {
+    "windows": 50,
+    "messages_flagged": 0.0397,
+    "windows_noticed": 0.2
+   },
+   "backdate": {
+    "windows": 50,
+    "messages_flagged": 0.0439,
+    "windows_noticed": 0.22
+   },
+   "identity_spoof": {
+    "windows": 50,
+    "messages_flagged": 0.0409,
+    "windows_noticed": 0.1
+   }
+  },
+  "forest_plus": {
+   "benign_false_alarms": 0.0487,
+   "congestion_spoof": {
+    "windows": 50,
+    "messages_flagged": 0.8995,
+    "windows_noticed": 1.0
+   },
+   "clear_road_spoof": {
+    "windows": 50,
+    "messages_flagged": 1.0,
+    "windows_noticed": 1.0
+   },
+   "stuck_at": {
+    "windows": 50,
+    "messages_flagged": 0.5014,
+    "windows_noticed": 0.56
+   },
+   "eventual_stop": {
+    "windows": 50,
+    "messages_flagged": 0.2249,
+    "windows_noticed": 0.96
+   },
+   "const_speed": {
+    "windows": 50,
+    "messages_flagged": 1.0,
+    "windows_noticed": 1.0
+   },
+   "random_speed": {
+    "windows": 50,
+    "messages_flagged": 1.0,
+    "windows_noticed": 1.0
+   },
+   "noise_injection": {
+    "windows": 50,
+    "messages_flagged": 0.9848,
+    "windows_noticed": 1.0
+   },
+   "position_spoof": {
+    "windows": 50,
+    "messages_flagged": 0.0493,
+    "windows_noticed": 0.38
+   },
+   "const_pos": {
+    "windows": 50,
+    "messages_flagged": 0.6303,
+    "windows_noticed": 1.0
+   },
+   "random_pos_offset": {
+    "windows": 50,
+    "messages_flagged": 0.9957,
+    "windows_noticed": 1.0
+   },
+   "time_shift": {
+    "windows": 50,
+    "messages_flagged": 0.0444,
+    "windows_noticed": 0.42
+   },
+   "backdate": {
+    "windows": 50,
+    "messages_flagged": 0.0463,
+    "windows_noticed": 0.4
+   },
+   "identity_spoof": {
+    "windows": 50,
+    "messages_flagged": 0.038,
+    "windows_noticed": 0.32
+   }
+  }
+ }
+}

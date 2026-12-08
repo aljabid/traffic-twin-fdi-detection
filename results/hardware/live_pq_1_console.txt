@@ -1,0 +1,2 @@
+liboqs-python faulthandler is disabled
+exit 0

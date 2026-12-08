@@ -1,0 +1,44 @@
+{
+ "run": "live_pq_1 (paper: run 6)",
+ "date": "2026-12-06",
+ "setup": "ESP32-WROOM-32 DevKit (CP2102) runs firmware/pq_session_esp32; TX2/GPIO17 -> Mega RX1 pin 19 + GND; Mega runs sensor_node_mac -DSESSION_KEY_UART -DSPOOF_ID=\"B1\"; object static (wall/book ~109 cm), schedule 0:30,1:30,0:30,2:30,0:30,4:30, model hybrid_plus_v2.pkl",
+ "handshake": {
+  "device": "A1",
+  "session": 1796557244,
+  "device_encapsulation_ms": 10.587,
+  "device_signing_ms": 118.012,
+  "host_ms": 2.556,
+  "total_ms": 1115.1
+ },
+ "messages": 1412,
+ "session_counter": [
+  1,
+  1412
+ ],
+ "counter_gaps": 0,
+ "authentic_accepted": 1173,
+ "authentic_refused": 0,
+ "identity_spoof_B1_refused_bad_tag": 239,
+ "identity_spoof_accepted": 0,
+ "authentic_lines_verifying_under_preloaded_key": 0,
+ "verify_ms_median_p95": [
+  0.305,
+  0.352
+ ],
+ "scoring_ms_median_p95": [
+  14.8,
+  16.4
+ ],
+ "node_tag_us": {
+  "n": 28,
+  "median": 2672,
+  "min": 2668,
+  "max": 2676
+ },
+ "detection_not_reported_static_object": {
+  "benign_rate": "1/695",
+  "congestion": 0.778,
+  "clear_road": 1.0
+ },
+ "bench_handshakes_100": "results/hardware/pq_handshake_esp32_devkit.jsonl: encaps median 10.3 ms, sign median 74.9 ms p99 281.9 ms max 322.3, host 0.5 ms, total median 1069.7 ms (serial transfer dominates)"
+}

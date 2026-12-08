@@ -1,0 +1,140 @@
+{
+ "live_mac_2": {
+  "benign": {
+   "messages": 759,
+   "rate": 0.004,
+   "ci95": [
+    0.0,
+    0.0092
+   ]
+  },
+  "congestion_spoof": {
+   "messages": 246,
+   "rate": 0.935,
+   "ci95": [
+    0.908,
+    0.9593
+   ]
+  },
+  "clear_road_spoof": {
+   "messages": 249,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "identity_spoof": {
+   "messages": 247,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "benign_3_of_5": 0.0,
+  "auth": {
+   "ok": 1254,
+   "unknown device": 247
+  },
+  "scoring_ms_median_p95": [
+   46.7,
+   50.4
+  ],
+  "verify_ms_median": 0.876
+ },
+ "live_mac_3": {
+  "benign": {
+   "messages": 761,
+   "rate": 0.0092,
+   "ci95": [
+    0.0026,
+    0.0173
+   ]
+  },
+  "congestion_spoof": {
+   "messages": 252,
+   "rate": 0.754,
+   "ci95": [
+    0.6106,
+    0.8856
+   ]
+  },
+  "clear_road_spoof": {
+   "messages": 245,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "identity_spoof": {
+   "messages": 249,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "benign_3_of_5": 0.0,
+  "auth": {
+   "ok": 1258,
+   "unknown device": 249
+  },
+  "scoring_ms_median_p95": [
+   46.5,
+   50.1
+  ],
+  "verify_ms_median": 0.865
+ },
+ "live_mac_4": {
+  "benign": {
+   "messages": 754,
+   "rate": 0.0066,
+   "ci95": [
+    0.0013,
+    0.0146
+   ]
+  },
+  "congestion_spoof": {
+   "messages": 244,
+   "rate": 0.9016,
+   "ci95": [
+    0.8689,
+    0.932
+   ]
+  },
+  "clear_road_spoof": {
+   "messages": 243,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "identity_spoof": {
+   "messages": 243,
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "benign_3_of_5": 0.0,
+  "auth": {
+   "bad tag": 243,
+   "ok": 1241
+  },
+  "scoring_ms_median_p95": [
+   43.7,
+   48.8
+  ],
+  "verify_ms_median": 0.854
+ },
+ "board_tag_us": {
+  "n": 89,
+  "median": 2660,
+  "min": 2304,
+  "max": 2764
+ }
+}

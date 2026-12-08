@@ -1,0 +1,27 @@
+{
+ "run 4 (live_mac_3)": {
+  "lines": 1258,
+  "as received": {
+   "ok": 1258
+  },
+  "replayed unchanged": {
+   "replay": 1258
+  },
+  "speed raised by 1 km/h": {
+   "bad tag": 1258
+  },
+  "relabelled as B1": {
+   "bad tag": 1258
+  }
+ },
+ "run 3 (live_mac_2) after run 5 (live_mac_4)": {
+  "lines": 1256,
+  "run 5 as received": {
+   "ok": 1241
+  },
+  "run 3 replayed": {
+   "malformed": 2,
+   "replay": 1254
+  }
+ }
+}
