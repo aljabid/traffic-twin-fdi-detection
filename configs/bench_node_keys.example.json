@@ -1,0 +1,5 @@
+{
+ "_comment": "Device keys for serial_bridge --keys: device id -> 16-byte Ascon-AEAD128 key as 32 hex digits. Copy to configs/bench_node_keys.json and fill in. A1 must be DEVICE_KEY of firmware/sensor_node_mac (a bench test key, not a production key). B1 is the registered neighbour of the identity-spoof run; any other key. Entries starting with _ are ignored.",
+ "A1": "00000000000000000000000000000000",
+ "B1": "00000000000000000000000000000000"
+}

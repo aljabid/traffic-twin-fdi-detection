@@ -13,6 +13,7 @@ security:
   session_max_messages: 1000
   session_max_age_seconds: 900
   replay_tolerance_seconds: 30
+  replay_state: results/system/replay_state.db
 network:
   mode: simulated
   preset: congested

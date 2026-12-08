@@ -11,5 +11,6 @@ network:
   mode: mqtt
   broker: test.mosquitto.org
   port: 1883
+  allow_plaintext: true
   topic: smart-city-security/scs-fieldtrial-7k2p9x/telemetry
   preset: ideal

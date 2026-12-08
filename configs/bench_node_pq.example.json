@@ -1,0 +1,4 @@
+{
+ "_comment": "Registered ML-DSA-65 public keys (hex) of the ESP32 session helpers, by device id. Written by: python -m smart_city_security.hardware.pq_session provision --port COMx --device A1 --registry configs/bench_node_pq.json. The ESP32 makes its key pair at the first provision and keeps it in its flash; the private key never leaves the board.",
+ "A1": "<public key hex, 1,952 bytes, written by the provision command>"
+}

@@ -23,3 +23,12 @@ data/raw/**
 *.local.json
 
 results/system/
+
+field_trial/keys/
+*.pem
+*.key
+device_key.h
+.env
+
+configs/bench_node_keys.json
+configs/bench_node_pq.json
