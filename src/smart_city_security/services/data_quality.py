@@ -31,10 +31,12 @@ class TelemetryQualityPolicy:
         *,
         maximum_clock_skew_seconds: float = 120,
         maximum_speed: float = 90,
+        impossible_speed: float = 300,
         reject_below_score: float = 0.6,
     ) -> None:
         self.maximum_clock_skew_seconds = maximum_clock_skew_seconds
         self.maximum_speed = maximum_speed
+        self.impossible_speed = impossible_speed
         self.reject_below_score = reject_below_score
         self._last_sequence: dict[str, int] = {}
 
@@ -52,11 +54,13 @@ class TelemetryQualityPolicy:
             issues.append(QualityIssue("NON_FINITE", "critical", "numeric field is not finite"))
         if abs(observed_at - telemetry.timestamp) > self.maximum_clock_skew_seconds:
             issues.append(QualityIssue("CLOCK_SKEW", "high", "timestamp exceeds skew policy"))
-        if not 0 <= telemetry.speed <= self.maximum_speed:
+        if not 0 <= telemetry.speed <= self.impossible_speed:
+            issues.append(QualityIssue("SPEED_IMPOSSIBLE", "critical", "speed is not physically possible"))
+        elif telemetry.speed > self.maximum_speed:
             issues.append(QualityIssue("SPEED_RANGE", "high", "speed outside physical policy"))
         if not 0 <= telemetry.occupancy <= 1:
             issues.append(
-                QualityIssue("OCCUPANCY_RANGE", "high", "occupancy must be in [0, 1]")
+                QualityIssue("OCCUPANCY_RANGE", "critical", "occupancy must be in [0, 1]")
             )
         if telemetry.signal_state not in self.SIGNAL_STATES:
             issues.append(QualityIssue("SIGNAL_STATE", "medium", "unknown signal state"))

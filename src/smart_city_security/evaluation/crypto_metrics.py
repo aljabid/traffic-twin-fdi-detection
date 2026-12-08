@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import asdict, dataclass
-from statistics import fmean
+from statistics import median
 from typing import Any
 
 from smart_city_security.pqc.interfaces import CryptoBackend
@@ -23,11 +23,17 @@ class CryptoMetrics:
 
 
 def benchmark_backend(
-    backend: CryptoBackend, repetitions: int = 20, payload: bytes = b"telemetry"
+    backend: CryptoBackend,
+    repetitions: int = 20,
+    payload: bytes = b"telemetry",
+    warmup: int = 20,
 ) -> CryptoMetrics:
     if repetitions < 1:
         raise ValueError("repetitions must be positive")
     device_id = "benchmark-device"
+    for _ in range(warmup):
+        backend.establish_key(device_id)
+        backend.verify(device_id, payload, backend.sign(device_id, payload))
     key_times: list[float] = []
     sign_times: list[float] = []
     verify_times: list[float] = []
@@ -47,9 +53,9 @@ def benchmark_backend(
         verify_times.append((time.perf_counter() - started) * 1000)
     return CryptoMetrics(
         algorithm=backend.name,
-        key_establishment_ms=fmean(key_times),
-        sign_ms=fmean(sign_times),
-        verify_ms=fmean(verify_times),
+        key_establishment_ms=median(key_times),
+        sign_ms=median(sign_times),
+        verify_ms=median(verify_times),
         handshake_bytes=handshake_bytes,
         public_key_bytes=backend.public_key_size(device_id),
         signature_bytes=signature_bytes,

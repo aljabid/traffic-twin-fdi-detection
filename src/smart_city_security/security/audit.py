@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from collections import deque
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -20,9 +21,9 @@ class AuditEvent:
 
 
 class AuditLog:
-    def __init__(self, path: str | Path | None = None):
+    def __init__(self, path: str | Path | None = None, *, keep_in_memory: int = 10_000):
         self.path = Path(path) if path else None
-        self.events: list[AuditEvent] = []
+        self.events: deque[AuditEvent] = deque(maxlen=keep_in_memory)
 
     def record(
         self,

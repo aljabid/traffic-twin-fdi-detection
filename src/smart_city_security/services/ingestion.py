@@ -80,6 +80,12 @@ class TelemetryIngestionService:
                     )
                 self._count("telemetry_rejected_quality_total")
                 return IngestionResult(telemetry, quality=quality, alert=alert)
+            if quality.issues and self.audit:
+                self.audit.record(
+                    "telemetry_quality_warning", telemetry.device_id, "warning",
+                    "; ".join(issue.code for issue in quality.issues),
+                )
+            telemetry = quality.normalized
         else:
             quality = None
 

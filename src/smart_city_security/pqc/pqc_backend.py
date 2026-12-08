@@ -60,9 +60,11 @@ class PQCBackend(CryptoBackend):
         return bytes(self._signer(device_id).sign(payload))
 
     def verify(self, device_id: str, payload: bytes, signature: bytes) -> bool:
-        self._signer(device_id)
+        public_key = self._public_keys.get(device_id)
+        if public_key is None:
+            return False
         with oqs.Signature(self.signature_algorithm) as verifier:
-            return bool(verifier.verify(payload, signature, self._public_keys[device_id]))
+            return bool(verifier.verify(payload, signature, public_key))
 
     def public_key_size(self, device_id: str) -> int:
         self._signer(device_id)

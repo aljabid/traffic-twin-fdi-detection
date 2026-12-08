@@ -12,7 +12,8 @@ def main() -> None:
     if not token:
         raise ValueError("SMART_CITY_ADMIN_TOKEN environment variable is not set")
 
-    uvicorn.run(create_app(admin_token=token), host="0.0.0.0", port=8080)
+    host = os.environ.get("SMART_CITY_API_HOST", "127.0.0.1")
+    uvicorn.run(create_app(admin_token=token), host=host, port=8080)
 
 
 if __name__ == "__main__":

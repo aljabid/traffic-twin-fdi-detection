@@ -41,6 +41,7 @@ def create_app(
         version="1.0.0",
         docs_url=None,
         redoc_url=None,
+        openapi_url=None,
     )
 
     def require_admin(
@@ -53,7 +54,7 @@ def create_app(
             )
         expected = f"Bearer {admin_token}"
         if authorization is None or not hmac.compare_digest(
-            authorization, expected
+            authorization.encode(), expected.encode()
         ):
             raise HTTPException(
                 status.HTTP_401_UNAUTHORIZED, "Invalid administrative token"
@@ -82,9 +83,12 @@ def create_app(
         status_code=status.HTTP_201_CREATED,
     )
     def enroll(request: EnrollmentRequest) -> dict[str, Any]:
-        credential = devices.enroll(
-            request.device_id, request.device_type, request.owner
-        )
+        try:
+            credential = devices.enroll(
+                request.device_id, request.device_type, request.owner
+            )
+        except ValueError as exc:
+            raise HTTPException(status.HTTP_409_CONFLICT, str(exc)) from exc
         return {
             "device_id": credential.device_id,
             "status": credential.status,
@@ -100,6 +104,8 @@ def create_app(
             devices.revoke(device_id)
         except KeyError as exc:
             raise HTTPException(status.HTTP_404_NOT_FOUND, "Unknown device") from exc
+        except ValueError as exc:
+            raise HTTPException(status.HTTP_409_CONFLICT, str(exc)) from exc
         return {"device_id": device_id, "status": "revoked"}
 
     @app.get(

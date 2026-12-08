@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+from collections import deque
 
 from smart_city_security.contracts import AlertEvent
 from smart_city_security.schemas import DetectionResult
@@ -12,8 +13,8 @@ _SEVERITY_ORDER = {"low": 0, "medium": 1, "high": 2, "critical": 3}
 
 class AlertStore:
 
-    def __init__(self) -> None:
-        self.items: list[AlertEvent] = []
+    def __init__(self, maximum: int = 10_000) -> None:
+        self.items: deque[AlertEvent] = deque(maxlen=maximum)
 
     def record(self, alert: AlertEvent) -> AlertEvent:
         self.items.append(alert)

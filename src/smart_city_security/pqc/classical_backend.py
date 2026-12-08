@@ -16,9 +16,10 @@ class ClassicalBackend(CryptoBackend):
         self._signing_keys: dict[str, ec.EllipticCurvePrivateKey] = {}
 
     def _signing_key(self, device_id: str) -> ec.EllipticCurvePrivateKey:
-        return self._signing_keys.setdefault(
-            device_id, ec.generate_private_key(ec.SECP256R1())
-        )
+        key = self._signing_keys.get(device_id)
+        if key is None:
+            key = self._signing_keys[device_id] = ec.generate_private_key(ec.SECP256R1())
+        return key
 
     def establish_key(self, device_id: str) -> EstablishedKey:
         device_key = ec.generate_private_key(ec.SECP256R1())
@@ -47,10 +48,11 @@ class ClassicalBackend(CryptoBackend):
         return self._signing_key(device_id).sign(payload, ec.ECDSA(hashes.SHA256()))
 
     def verify(self, device_id: str, payload: bytes, signature: bytes) -> bool:
+        key = self._signing_keys.get(device_id)
+        if key is None:
+            return False
         try:
-            self._signing_key(device_id).public_key().verify(
-                signature, payload, ec.ECDSA(hashes.SHA256())
-            )
+            key.public_key().verify(signature, payload, ec.ECDSA(hashes.SHA256()))
             return True
         except InvalidSignature:
             return False

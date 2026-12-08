@@ -4,6 +4,7 @@ import os
 import time
 from collections.abc import Iterable
 from dataclasses import dataclass
+from pathlib import Path
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import hashes, serialization
@@ -12,6 +13,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from smart_city_security.schemas import SecureMessage, Telemetry
 from smart_city_security.security.audit import AuditLog
+from smart_city_security.security.device_registry import DeviceRegistry
 
 from .replay_guard import ReplayGuard
 from .secure_channel import AuthenticationError
@@ -36,12 +38,17 @@ class PreSharedKeyChannel:
         device_keys: Iterable[DeviceKey],
         *,
         replay_tolerance_seconds: float = 30,
+        replay_state_path: str | Path | None = None,
+        registry: DeviceRegistry | None = None,
         audit: AuditLog | None = None,
     ) -> None:
         self._keys = {key.device_id: key for key in device_keys}
         if not self._keys:
             raise ValueError("at least one device key is required")
-        self.replay_guard = ReplayGuard(replay_tolerance_seconds)
+        self.replay_guard = ReplayGuard(
+            replay_tolerance_seconds, state_path=replay_state_path
+        )
+        self.registry = registry
         self.audit = audit
 
     def unprotect(self, message: SecureMessage, now: float | None = None) -> Telemetry:
@@ -65,6 +72,12 @@ class PreSharedKeyChannel:
             )
         except InvalidSignature as exc:
             raise AuthenticationError("Invalid message signature") from exc
+        if self.registry is not None and not self.registry.authorize(message.device_id):
+            if self.audit:
+                self.audit.record(
+                    "message_rejected", message.device_id, "failure", "device not authorized"
+                )
+            raise AuthenticationError("Device is not enrolled or is revoked")
 
         self.replay_guard.validate(
             message.device_id,

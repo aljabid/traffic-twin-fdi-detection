@@ -44,6 +44,7 @@ class SessionManager:
         session = self.sessions.get(session_id) if session_id else None
         if session is None or self._expired(session, now):
             established = self.backend.establish_key(device_id)
+            self.close(device_id)
             session = Session(
                 session_id=str(uuid.uuid4()),
                 device_id=device_id,
@@ -63,9 +64,13 @@ class SessionManager:
         now = time.time() if now is None else now
         session = self.sessions.get(session_id)
         if session is None or session.device_id != device_id:
-            raise ValueError("Unknown session")
+            raise ValueError("Unknown or superseded session")
         if now - session.created_at >= self.max_age_seconds:
+            self.close(device_id)
             raise ValueError("Expired session")
-        if self.by_device.get(device_id) != session_id:
-            raise ValueError("Superseded session")
         return session
+
+    def close(self, device_id: str) -> None:
+        session_id = self.by_device.pop(device_id, None)
+        if session_id is not None:
+            self.sessions.pop(session_id, None)

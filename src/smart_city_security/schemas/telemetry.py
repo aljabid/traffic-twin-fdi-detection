@@ -56,4 +56,16 @@ class Telemetry:
 
     @classmethod
     def from_bytes(cls, payload: bytes) -> Telemetry:
-        return cls(**json.loads(payload.decode()))
+        data = json.loads(payload.decode())
+        if not isinstance(data, dict):
+            raise ValueError("telemetry must be a JSON object")
+        telemetry = cls(**data)
+        for field in ("device_id", "intersection_id", "signal_state", "message_id", "device_type"):
+            if not isinstance(getattr(telemetry, field), str):
+                raise ValueError(f"{field} must be a string")
+        for field in ("timestamp", "position", "speed", "occupancy"):
+            if type(getattr(telemetry, field)) not in (int, float):
+                raise ValueError(f"{field} must be a number")
+        if type(telemetry.sequence_number) is not int:
+            raise ValueError("sequence_number must be an integer")
+        return telemetry

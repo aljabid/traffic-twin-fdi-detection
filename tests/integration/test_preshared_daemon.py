@@ -14,6 +14,7 @@ from smart_city_security.pqc import DeviceKey, PreSharedKeyChannel
 def test_provisioned_device_round_trips_through_daemon(tmp_path):
     written = provision("wokwi-esp32-01", tmp_path)
     fragment = yaml.safe_load(written["config"].read_text())
+    fragment["security"]["replay_state"] = str(tmp_path / "replay.db")
     entry = fragment["security"]["preshared_keys"][0]
     aes_key = base64.b64decode(entry["aes_key_b64"])
     private_pem = written["private_key"].read_bytes()
@@ -83,6 +84,7 @@ def test_provision_writes_runnable_config(tmp_path):
 def test_daemon_rejects_message_from_unprovisioned_device(tmp_path):
     written = provision("wokwi-esp32-01", tmp_path)
     fragment = yaml.safe_load(written["config"].read_text())
+    fragment["security"]["replay_state"] = str(tmp_path / "replay.db")
     entry = fragment["security"]["preshared_keys"][0]
     aes_key = base64.b64decode(entry["aes_key_b64"])
     private_pem = written["private_key"].read_bytes()

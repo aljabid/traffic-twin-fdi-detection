@@ -58,11 +58,13 @@ class MQTTClient:
         self.keepalive = keepalive
         self.session_expiry_seconds = session_expiry_seconds
         self.default_qos = default_qos
+        self._subscriptions: dict[str, int] = {}
         self.client = mqtt.Client(
             mqtt.CallbackAPIVersion.VERSION2,
             client_id=client_id,
             protocol=mqtt.MQTTv5,
         )
+        self.client.on_connect = self._on_connect
         if tls:
             tls.validate()
             context = ssl.create_default_context(cafile=tls.ca_file)
@@ -72,13 +74,26 @@ class MQTTClient:
             )
             self.client.tls_set_context(context)
 
+    @property
+    def connected(self) -> bool:
+        return bool(self.client.is_connected())
+
+    def _on_connect(
+        self, client: Any, _userdata: object, _flags: object, reason_code: Any, _properties: object
+    ) -> None:
+        if reason_code.is_failure:
+            return
+        for topic, qos in list(self._subscriptions.items()):
+            client.subscribe(topic, qos=qos)
+
     def set_last_will(
         self, topic: str, payload: bytes, *, qos: int = 1, retain: bool = False
     ) -> None:
         self.client.will_set(topic, payload, qos=qos, retain=retain)
 
     def connect(self) -> None:
-        assert mqtt is not None
+        if mqtt is None:
+            raise MQTTUnavailableError("Install paho-mqtt to use real MQTT transport")
         properties = mqtt.Properties(mqtt.PacketTypes.CONNECT)
         properties.SessionExpiryInterval = self.session_expiry_seconds
         self.client.connect(
@@ -98,8 +113,10 @@ class MQTTClient:
         qos: int | None = None,
         retain: bool = False,
         expiry_seconds: int = 30,
+        timeout_seconds: float = 30,
     ) -> None:
-        assert mqtt is not None
+        if mqtt is None:
+            raise MQTTUnavailableError("Install paho-mqtt to use real MQTT transport")
         properties = mqtt.Properties(mqtt.PacketTypes.PUBLISH)
         properties.MessageExpiryInterval = expiry_seconds
         result = self.client.publish(
@@ -109,9 +126,11 @@ class MQTTClient:
             retain=retain,
             properties=properties,
         )
-        result.wait_for_publish()
         if result.rc != mqtt.MQTT_ERR_SUCCESS:
             raise RuntimeError(f"MQTT publish failed with code {result.rc}")
+        result.wait_for_publish(timeout_seconds)
+        if not result.is_published():
+            raise RuntimeError("MQTT publish was not acknowledged in time")
 
     def subscribe(
         self,
@@ -123,10 +142,9 @@ class MQTTClient:
         def on_message(_client: object, _userdata: object, message: Any) -> None:
             callback(bytes(message.payload))
 
-        self.client.on_message = on_message
-        self.client.subscribe(
-            topic, qos=self.default_qos if qos is None else qos
-        )
+        self._subscriptions[topic] = self.default_qos if qos is None else qos
+        self.client.message_callback_add(topic, on_message)
+        self.client.subscribe(topic, qos=self._subscriptions[topic])
 
     def close(self) -> None:
         self.client.loop_stop()
@@ -137,9 +155,10 @@ class InMemoryMQTTClient:
     def __init__(self) -> None:
         self._subscriptions: dict[str, list[Callable[[bytes], None]]] = {}
         self._lock = threading.Lock()
+        self.connected = False
 
     def connect(self) -> None:
-        return None
+        self.connected = True
 
     def subscribe(
         self, topic: str, callback: Callable[[bytes], None], **_kwargs: object
@@ -154,4 +173,5 @@ class InMemoryMQTTClient:
             callback(payload)
 
     def close(self) -> None:
+        self.connected = False
         self._subscriptions.clear()

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import time
+from pathlib import Path
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
@@ -26,19 +27,28 @@ class SecureChannel:
         max_messages: int = 50,
         max_age_seconds: float = 300,
         replay_tolerance_seconds: float = 30,
+        replay_state_path: str | Path | None = None,
         registry: DeviceRegistry | None = None,
         audit: AuditLog | None = None,
     ):
         self.backend = backend
         self.sessions = SessionManager(backend, max_messages, max_age_seconds)
-        self.replay_guard = ReplayGuard(replay_tolerance_seconds)
+        self.replay_guard = ReplayGuard(
+            replay_tolerance_seconds, state_path=replay_state_path
+        )
         self.registry = registry
         self.audit = audit
 
+    def _require_authorized(self, device_id: str) -> None:
+        if self.registry is None or self.registry.authorize(device_id):
+            return
+        self.sessions.close(device_id)
+        if self.audit:
+            self.audit.record("message_rejected", device_id, "failure", "device not authorized")
+        raise AuthenticationError("Device is not enrolled or is revoked")
+
     def protect(self, telemetry: Telemetry, now: float | None = None) -> SecureMessage:
-        if self.registry and not self.registry.authorize(telemetry.device_id):
-            if self.audit: self.audit.record("message_rejected", telemetry.device_id, "failure", "device not enrolled")
-            raise AuthenticationError("Device is not enrolled or is revoked")
+        self._require_authorized(telemetry.device_id)
         now = time.time() if now is None else now
         session = self.sessions.current(telemetry.device_id, now)
         nonce = os.urandom(12)
@@ -67,6 +77,7 @@ class SecureChannel:
             message.device_id, message.signing_bytes(), message.signature
         ):
             raise AuthenticationError("Invalid message signature")
+        self._require_authorized(message.device_id)
         session = self.sessions.get_valid(message.session_id, message.device_id, now)
         self.replay_guard.validate(
             message.device_id,
@@ -85,5 +96,6 @@ class SecureChannel:
         telemetry = Telemetry.from_bytes(plaintext)
         if telemetry.device_id != message.device_id:
             raise AuthenticationError("Device identity mismatch")
-        if self.audit: self.audit.record("message_accepted", message.device_id)
+        if self.audit:
+            self.audit.record("message_accepted", message.device_id)
         return telemetry
