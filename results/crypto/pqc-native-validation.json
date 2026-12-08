@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "generated_at": "2026-09-30T08:49:43.732747+00:00",
+  "metrics": {
+    "algorithm": "ML-KEM-768+ML-DSA-65",
+    "key_establishment_ms": 0.7856350006477442,
+    "sign_ms": 0.7878199998231139,
+    "verify_ms": 0.23792999709257856,
+    "handshake_bytes": 2272,
+    "public_key_bytes": 1952,
+    "signature_bytes": 3309
+  }
+}

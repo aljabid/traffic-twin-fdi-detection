@@ -13,6 +13,7 @@ const int DSA_SIGNS = 1000;
 uint8_t message[64], digest[32], hmacKey[32];
 SemaphoreHandle_t groupDone;
 uint32_t peakStack;
+uint32_t failures;
 uint32_t* cycleTimes;
 StaticTask_t taskBuffer;
 StackType_t* taskStack;
@@ -33,7 +34,10 @@ static int cmp(const void* a, const void* b) {
   return (x > y) - (x < y);
 }
 
-void report(const char* op, int runs) {
+void report(const char* op, int runs, int attempts) {
+  if (runs < attempts) out("FAIL,%s,%d,%d\n", op, attempts - runs, attempts);
+  failures += attempts - runs;
+  if (runs == 0) return;
   uint64_t total = 0;
   for (int i = 0; i < runs; i++) total += cycleTimes[i];
   qsort(cycleTimes, runs, sizeof(uint32_t), cmp);
@@ -42,58 +46,80 @@ void report(const char* op, int runs) {
       (unsigned long)cycleTimes[runs - 1], (unsigned long)cycleTimes[runs / 2], (unsigned long)cycleTimes[p99]);
 }
 
-template <typename F> void bench(const char* op, int runs, F f) {
+template <typename P, typename F, typename C> bool bench(const char* op, int runs, P prepare, F f, C check) {
+  int ok = 0;
   for (int i = 0; i < runs; i++) {
-    uint32_t t = ESP.getCycleCount(); f(); cycleTimes[i] = ESP.getCycleCount() - t;
+    prepare();
+    uint32_t t = ESP.getCycleCount();
+    int result = f();
+    uint32_t elapsed = ESP.getCycleCount() - t;
+    if (result == 0 && check()) cycleTimes[ok++] = elapsed;
     if (i % 50 == 49) vTaskDelay(1);
   }
-  report(op, runs);
+  report(op, ok, runs);
+  return ok == runs;
+}
+
+template <typename F> bool bench(const char* op, int runs, F f) {
+  return bench(op, runs, [] {}, f, [] { return true; });
+}
+
+bool skip(const char* op) {
+  out("SKIP,%s\n", op);
+  failures++;
+  return false;
 }
 
 void groupSymmetric() {
-  bench("sha256_64B", 1000, [] { mbedtls_sha256(message, 64, digest, 0); });
+  bench("sha256_64B", 1000, [] { return mbedtls_sha256(message, 64, digest, 0); });
   const mbedtls_md_info_t* md = mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
-  bench("hmac_sha256_64B", 1000, [md] { mbedtls_md_hmac(md, hmacKey, 32, message, 64, digest); });
+  if (md == NULL) { skip("hmac_sha256_64B"); return; }
+  bench("hmac_sha256_64B", 1000, [md] { return mbedtls_md_hmac(md, hmacKey, 32, message, 64, digest); });
 }
 
 void groupEcdsa() {
   mbedtls_ecdsa_context ctx;
   mbedtls_ecdsa_init(&ctx);
-  bench("ecdsa_p256_keygen", 20, [&ctx] { mbedtls_ecdsa_free(&ctx); mbedtls_ecdsa_init(&ctx);
-                                           mbedtls_ecdsa_genkey(&ctx, MBEDTLS_ECP_DP_SECP256R1, rng, NULL); });
-  mbedtls_sha256(message, 64, digest, 0);
   static uint8_t sig[MBEDTLS_ECDSA_MAX_LEN];
   static size_t sigLen;
-  bench("ecdsa_p256_sign", 200, [&ctx] { mbedtls_ecdsa_write_signature(&ctx, MBEDTLS_MD_SHA256, digest, 32, sig,
-                                                                       sizeof(sig), &sigLen, rng, NULL); });
-  int ok = 0;
-  bench("ecdsa_p256_verify", 200, [&ctx, &ok] { ok += mbedtls_ecdsa_read_signature(&ctx, digest, 32, sig, sigLen) == 0; });
-  out("# ecdsa verify ok %d/200\n", ok);
+  bool ready = bench("ecdsa_p256_keygen", 20, [&ctx] { mbedtls_ecdsa_free(&ctx); mbedtls_ecdsa_init(&ctx);
+                                                        return mbedtls_ecdsa_genkey(&ctx, MBEDTLS_ECP_DP_SECP256R1, rng, NULL); });
+  ready = ready && mbedtls_sha256(message, 64, digest, 0) == 0;
+  ready = ready ? bench("ecdsa_p256_sign", 200, [&ctx] { return mbedtls_ecdsa_write_signature(&ctx, MBEDTLS_MD_SHA256, digest, 32, sig,
+                                                                                              sizeof(sig), &sigLen, rng, NULL); })
+                : skip("ecdsa_p256_sign");
+  if (ready) bench("ecdsa_p256_verify", 200, [&ctx] { return mbedtls_ecdsa_read_signature(&ctx, digest, 32, sig, sigLen); });
+  else skip("ecdsa_p256_verify");
   mbedtls_ecdsa_free(&ctx);
 }
 
 void groupMlKem() {
   static uint8_t pk[PQCLEAN_MLKEM768_CLEAN_CRYPTO_PUBLICKEYBYTES], sk[PQCLEAN_MLKEM768_CLEAN_CRYPTO_SECRETKEYBYTES],
       ct[PQCLEAN_MLKEM768_CLEAN_CRYPTO_CIPHERTEXTBYTES], ss1[32], ss2[32];
-  bench("mlkem768_keygen", 1000, [] { PQCLEAN_MLKEM768_CLEAN_crypto_kem_keypair(pk, sk); });
-  bench("mlkem768_encaps", 1000, [] { PQCLEAN_MLKEM768_CLEAN_crypto_kem_enc(ct, ss1, pk); });
-  int ok = 0;
-  bench("mlkem768_decaps", 1000, [&ok] { PQCLEAN_MLKEM768_CLEAN_crypto_kem_dec(ss2, ct, sk); ok += memcmp(ss1, ss2, 32) == 0; });
-  out("# mlkem shared secret match %d/1000\n", ok);
+  bool ready = bench("mlkem768_keygen", 1000, [] { return PQCLEAN_MLKEM768_CLEAN_crypto_kem_keypair(pk, sk); });
+  ready = ready ? bench("mlkem768_encaps", 1000, [] { return PQCLEAN_MLKEM768_CLEAN_crypto_kem_enc(ct, ss1, pk); })
+                : skip("mlkem768_encaps");
+  if (ready) bench("mlkem768_decaps", 1000, [] { memset(ss2, 0, 32); },
+                   [] { return PQCLEAN_MLKEM768_CLEAN_crypto_kem_dec(ss2, ct, sk); },
+                   [] { return memcmp(ss1, ss2, 32) == 0; });
+  else skip("mlkem768_decaps");
 }
 
 void groupMlDsa() {
   static uint8_t pk[PQCLEAN_MLDSA65_CLEAN_CRYPTO_PUBLICKEYBYTES], sk[PQCLEAN_MLDSA65_CLEAN_CRYPTO_SECRETKEYBYTES],
       sig[PQCLEAN_MLDSA65_CLEAN_CRYPTO_BYTES];
   static size_t sigLen;
-  bench("mldsa65_keygen", 100, [] { PQCLEAN_MLDSA65_CLEAN_crypto_sign_keypair(pk, sk); });
-
-  bench("mldsa65_sign", DSA_SIGNS, [] { esp_fill_random(message, 64);
-                                        PQCLEAN_MLDSA65_CLEAN_crypto_sign_signature(sig, &sigLen, message, 64, sk); });
-  for (int i = 0; i < DSA_SIGNS; i++) out("S,%d,%lu\n", i, (unsigned long)cycleTimes[i]);
-  int ok = 0;
-  bench("mldsa65_verify", 1000, [&ok] { ok += PQCLEAN_MLDSA65_CLEAN_crypto_sign_verify(sig, sigLen, message, 64, pk) == 0; });
-  out("# mldsa verify ok %d/1000\n", ok);
+  bool ready = bench("mldsa65_keygen", 100, [] { return PQCLEAN_MLDSA65_CLEAN_crypto_sign_keypair(pk, sk); });
+  if (ready) {
+    ready = bench("mldsa65_sign", DSA_SIGNS, [] { esp_fill_random(message, 64); },
+                  [] { return PQCLEAN_MLDSA65_CLEAN_crypto_sign_signature(sig, &sigLen, message, 64, sk); },
+                  [] { return PQCLEAN_MLDSA65_CLEAN_crypto_sign_verify(sig, sigLen, message, 64, pk) == 0; });
+    if (ready) for (int i = 0; i < DSA_SIGNS; i++) out("S,%d,%lu\n", i, (unsigned long)cycleTimes[i]);
+  } else {
+    skip("mldsa65_sign");
+  }
+  if (ready) bench("mldsa65_verify", 1000, [] { return PQCLEAN_MLDSA65_CLEAN_crypto_sign_verify(sig, sigLen, message, 64, pk); });
+  else skip("mldsa65_verify");
 }
 
 void (*currentGroup)();
@@ -108,7 +134,7 @@ void groupTask(void*) {
 void runGroup(const char* name, void (*g)()) {
   currentGroup = g;
   if (xTaskCreateStaticPinnedToCore(groupTask, name, TASK_STACK, NULL, 1, taskStack, &taskBuffer, 1) == NULL) {
-    out("# %s: task create failed\n", name);
+    skip(name);
     return;
   }
   xSemaphoreTake(groupDone, portMAX_DELAY);
@@ -122,6 +148,14 @@ void setup() {
   groupDone = xSemaphoreCreateBinary();
   taskStack = (StackType_t*)heap_caps_malloc(TASK_STACK, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
   cycleTimes = (uint32_t*)malloc(DSA_SIGNS * sizeof(uint32_t));
+  if (groupDone == NULL || taskStack == NULL || cycleTimes == NULL) {
+    out("ERROR,out of memory: semaphore %d, stack %d, timings %d\n", groupDone != NULL, taskStack != NULL,
+        cycleTimes != NULL);
+    if (groupDone != NULL) vSemaphoreDelete(groupDone);
+    heap_caps_free(taskStack);
+    free(cycleTimes);
+    return;
+  }
   for (int i = 0; i < 64; i++) message[i] = i * 7 + 3;
   for (int i = 0; i < 32; i++) hmacKey[i] = i + 1;
   out("# crypto bench start: %s rev %d, %u MHz, free heap %u, largest block %u\n", ESP.getChipModel(),
@@ -133,7 +167,7 @@ void setup() {
   runGroup("mlkem768", groupMlKem);
   runGroup("mldsa65", groupMlDsa);
   out("# min free heap %u\n", ESP.getMinFreeHeap());
-  Serial.println("# crypto bench done");
+  out("# crypto bench done, failures %lu\n", (unsigned long)failures);
 }
 
 void loop() { delay(1000); }

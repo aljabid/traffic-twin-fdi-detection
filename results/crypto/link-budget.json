@@ -1,0 +1,225 @@
+{
+  "latency_budget_ms": 100.0,
+  "model": "lower bound: payload bits / nominal rate; excludes headers, retransmission, scheduling and propagation",
+  "suites": [
+    {
+      "suite": "ECDH-P256+ECDSA-P256",
+      "message_bytes": 673,
+      "handshake_bytes": 130,
+      "messages_per_session": 50
+    },
+    {
+      "suite": "ML-KEM-768+ML-DSA-65",
+      "message_bytes": 4989,
+      "handshake_bytes": 2272,
+      "messages_per_session": 50
+    }
+  ],
+  "links": [
+    {
+      "name": "LoRaWAN EU868 DR0 (SF12)",
+      "bit_rate": 250,
+      "max_payload_bytes": 51,
+      "duty_cycle": 0.01,
+      "source": "LoRa Alliance RP002; ETSI 1% sub-band"
+    },
+    {
+      "name": "LoRaWAN EU868 DR5 (SF7)",
+      "bit_rate": 5470,
+      "max_payload_bytes": 222,
+      "duty_cycle": 0.01,
+      "source": "LoRa Alliance RP002; ETSI 1% sub-band"
+    },
+    {
+      "name": "NB-IoT (Rel-13 Cat-NB1)",
+      "bit_rate": 62500,
+      "max_payload_bytes": null,
+      "duty_cycle": null,
+      "source": "3GPP Rel-13, multi-tone UL peak"
+    },
+    {
+      "name": "IEEE 802.15.4 (2.4 GHz)",
+      "bit_rate": 250000,
+      "max_payload_bytes": 127,
+      "duty_cycle": null,
+      "source": "IEEE 802.15.4 O-QPSK, aMaxPHYPacketSize"
+    },
+    {
+      "name": "LTE-M (Rel-13 Cat-M1)",
+      "bit_rate": 1000000,
+      "max_payload_bytes": null,
+      "duty_cycle": null,
+      "source": "3GPP Rel-13 UL peak"
+    },
+    {
+      "name": "5G (IMT-2020 UL)",
+      "bit_rate": 50000000,
+      "max_payload_bytes": null,
+      "duty_cycle": null,
+      "source": "ITU-R M.2410 UL user-experienced rate"
+    },
+    {
+      "name": "6G (IMT-2030 target)",
+      "bit_rate": 300000000,
+      "max_payload_bytes": null,
+      "duty_cycle": null,
+      "source": "ITU-R M.2160 user-experienced rate example"
+    }
+  ],
+  "rows": [
+    {
+      "link": "LoRaWAN EU868 DR0 (SF12)",
+      "suite": "ECDH-P256+ECDSA-P256",
+      "message_bytes": 673,
+      "message_airtime_ms": 21536.0,
+      "handshake_airtime_ms": 4160.0,
+      "frames_per_message": 14,
+      "within_latency_budget": false,
+      "max_messages_per_second": 0.00046255180580224986,
+      "min_seconds_between_messages": 2153.6
+    },
+    {
+      "link": "LoRaWAN EU868 DR0 (SF12)",
+      "suite": "ML-KEM-768+ML-DSA-65",
+      "message_bytes": 4989,
+      "message_airtime_ms": 159648.0,
+      "handshake_airtime_ms": 72704.0,
+      "frames_per_message": 98,
+      "within_latency_budget": false,
+      "max_messages_per_second": 6.207244499884794e-05,
+      "min_seconds_between_messages": 15964.8
+    },
+    {
+      "link": "LoRaWAN EU868 DR5 (SF7)",
+      "suite": "ECDH-P256+ECDSA-P256",
+      "message_bytes": 673,
+      "message_airtime_ms": 984.2778793418647,
+      "handshake_airtime_ms": 190.12797074954295,
+      "frames_per_message": 4,
+      "within_latency_budget": false,
+      "max_messages_per_second": 0.010120633510953228,
+      "min_seconds_between_messages": 98.42778793418647
+    },
+    {
+      "link": "LoRaWAN EU868 DR5 (SF7)",
+      "suite": "ML-KEM-768+ML-DSA-65",
+      "message_bytes": 4989,
+      "message_airtime_ms": 7296.526508226691,
+      "handshake_airtime_ms": 3322.851919561243,
+      "frames_per_message": 23,
+      "within_latency_budget": false,
+      "max_messages_per_second": 0.001358145096574793,
+      "min_seconds_between_messages": 729.652650822669
+    },
+    {
+      "link": "NB-IoT (Rel-13 Cat-NB1)",
+      "suite": "ECDH-P256+ECDSA-P256",
+      "message_bytes": 673,
+      "message_airtime_ms": 86.144,
+      "handshake_airtime_ms": 16.639999999999997,
+      "frames_per_message": 1,
+      "within_latency_budget": true,
+      "max_messages_per_second": 11.563795145056245,
+      "min_seconds_between_messages": 0.08614400000000001
+    },
+    {
+      "link": "NB-IoT (Rel-13 Cat-NB1)",
+      "suite": "ML-KEM-768+ML-DSA-65",
+      "message_bytes": 4989,
+      "message_airtime_ms": 638.5920000000001,
+      "handshake_airtime_ms": 290.81600000000003,
+      "frames_per_message": 1,
+      "within_latency_budget": false,
+      "max_messages_per_second": 1.5518111249711986,
+      "min_seconds_between_messages": 0.638592
+    },
+    {
+      "link": "IEEE 802.15.4 (2.4 GHz)",
+      "suite": "ECDH-P256+ECDSA-P256",
+      "message_bytes": 673,
+      "message_airtime_ms": 21.536,
+      "handshake_airtime_ms": 4.159999999999999,
+      "frames_per_message": 6,
+      "within_latency_budget": true,
+      "max_messages_per_second": 46.25518058022498,
+      "min_seconds_between_messages": 0.021536000000000003
+    },
+    {
+      "link": "IEEE 802.15.4 (2.4 GHz)",
+      "suite": "ML-KEM-768+ML-DSA-65",
+      "message_bytes": 4989,
+      "message_airtime_ms": 159.64800000000002,
+      "handshake_airtime_ms": 72.70400000000001,
+      "frames_per_message": 40,
+      "within_latency_budget": false,
+      "max_messages_per_second": 6.207244499884794,
+      "min_seconds_between_messages": 0.159648
+    },
+    {
+      "link": "LTE-M (Rel-13 Cat-M1)",
+      "suite": "ECDH-P256+ECDSA-P256",
+      "message_bytes": 673,
+      "message_airtime_ms": 5.384,
+      "handshake_airtime_ms": 1.0399999999999998,
+      "frames_per_message": 1,
+      "within_latency_budget": true,
+      "max_messages_per_second": 185.02072232089992,
+      "min_seconds_between_messages": 0.005384000000000001
+    },
+    {
+      "link": "LTE-M (Rel-13 Cat-M1)",
+      "suite": "ML-KEM-768+ML-DSA-65",
+      "message_bytes": 4989,
+      "message_airtime_ms": 39.912000000000006,
+      "handshake_airtime_ms": 18.176000000000002,
+      "frames_per_message": 1,
+      "within_latency_budget": true,
+      "max_messages_per_second": 24.828977999539177,
+      "min_seconds_between_messages": 0.039912
+    },
+    {
+      "link": "5G (IMT-2020 UL)",
+      "suite": "ECDH-P256+ECDSA-P256",
+      "message_bytes": 673,
+      "message_airtime_ms": 0.10768,
+      "handshake_airtime_ms": 0.0208,
+      "frames_per_message": 1,
+      "within_latency_budget": true,
+      "max_messages_per_second": 9251.036116044997,
+      "min_seconds_between_messages": 0.00010768
+    },
+    {
+      "link": "5G (IMT-2020 UL)",
+      "suite": "ML-KEM-768+ML-DSA-65",
+      "message_bytes": 4989,
+      "message_airtime_ms": 0.79824,
+      "handshake_airtime_ms": 0.36352,
+      "frames_per_message": 1,
+      "within_latency_budget": true,
+      "max_messages_per_second": 1241.4488999769587,
+      "min_seconds_between_messages": 0.00079824
+    },
+    {
+      "link": "6G (IMT-2030 target)",
+      "suite": "ECDH-P256+ECDSA-P256",
+      "message_bytes": 673,
+      "message_airtime_ms": 0.017946666666666666,
+      "handshake_airtime_ms": 0.003466666666666667,
+      "frames_per_message": 1,
+      "within_latency_budget": true,
+      "max_messages_per_second": 55506.21669626998,
+      "min_seconds_between_messages": 1.7946666666666665e-05
+    },
+    {
+      "link": "6G (IMT-2030 target)",
+      "suite": "ML-KEM-768+ML-DSA-65",
+      "message_bytes": 4989,
+      "message_airtime_ms": 0.13304,
+      "handshake_airtime_ms": 0.060586666666666664,
+      "frames_per_message": 1,
+      "within_latency_budget": true,
+      "max_messages_per_second": 7448.693399861753,
+      "min_seconds_between_messages": 0.00013304
+    }
+  ]
+}
