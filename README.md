@@ -5,8 +5,8 @@ Code, firmware, raw results and figures for
 > Physical-Plausibility Features for Detecting Falsified Telemetry in Traffic
 > Digital Twins: Adversarial Evaluation and a Low-Cost Hardware Testbed
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.23576814 (all versions);
-version 1.1.0: https://doi.org/10.5281/zenodo.24665320.
+Archived on Zenodo: https://doi.org/10.5281/zenodo.23576814 (all versions,
+resolves to the latest); version 1.1.0: https://doi.org/10.5281/zenodo.24665320.
 
 A traffic digital twin acts on telemetry from vehicles and roadside devices.
 A compromised device keeps valid credentials, so its falsified readings pass
@@ -17,7 +17,11 @@ post-quantum protection on two microcontrollers. This repository contains the
 code, firmware, raw results and figures behind every number in the Showcase.
 
 Version 1.1.0 adds new experiments and their results; section 4 lists them
-under "Results added in version 1.1.0".
+under "Results added in version 1.1.0". Version 1.2.0 adds the experiments of
+the second revision (attacker audit on independent streams, response to
+compromised devices, signal control, roadside corroboration, message tags and
+a post-quantum session key on the bench); section 4 lists them under "Results
+added in version 1.2.0".
 
 ## Contents
 
@@ -51,18 +55,25 @@ under "Results added in version 1.1.0".
 | ECDSA-P256 signing on the ATmega2560 | 4.69 s | results/hardware/crypto_mega.txt |
 | ESP32: HMAC-SHA256, ML-KEM-768 keygen/encaps/decaps | 0.14 ms; 8.9, 10.3, 12.3 ms | results/hardware/crypto_esp32.txt |
 | ESP32: ML-DSA-65 signing | mean 86 ms; 26.7% of 1,000 signatures exceed 100 ms | results/hardware/crypto_esp32.txt |
+| Laptop: post-quantum suite compared with the classical suite (median of 5,000 runs) | signing 14 times, verification 1.7 times, key establishment 2 times as slow; each median below 0.5 ms | results/crypto/host-crypto-cost.json |
+| Attacker audit, 26 independent streams: plausibility forest F1 over all 15 families (planned, surrogate, informed attacker) | 0.497, 0.260, 0.082 | results/ml/attacker-audit.json |
+| Live bench runs with message tags (three runs): benign false alarms; congestion spoof detected; clear-road spoof detected; identity spoofs refused | 0.66% (15 of 2,274); 86% (640 of 742); 737 of 737; 739 of 739 | results/hardware/live_mac_2.csv to live_mac_4.csv, live-mac-runs.json |
+| Ascon-AEAD128 as a MAC on the ATmega2560 board, 64-byte message (AVR assembly; reference C) | 3.0 ms; 11.0 ms | results/hardware/mac_avr_board.txt |
+| ESP32 session key set-up, 100 runs: ML-KEM-768 encapsulation, ML-DSA-65 signing, whole set-up (medians) | 10.3 ms, 74.9 ms, 1.07 s | results/hardware/pq_handshake_esp32_devkit.jsonl |
 
 ## 2. Repository layout
 
 | Path | Contents |
 |---|---|
 | src/smart_city_security/ | Python package: twin, detectors, attacks, evaluation, hardware bridge |
-| tests/ | Unit and integration tests (236) |
-| scripts/ | One script per experiment (run_*.sh), version 1.1.0 analyses (revision_*.py, veremi_equal_fpr.py), result checks, live-run analysis, figure scripts |
-| firmware/ | sensor_node (bench node), crypto_bench (ATmega2560), crypto_bench_esp32 (ESP32, PQClean), mac_bench_emulated (lightweight MACs in the avr8js emulator), module_check |
-| results/ml/ | Raw JSON output of every experiment in the Showcase |
-| results/hardware/ | Bench recordings, live-run logs, bench replays, crypto timings (boards and emulator) |
-| docs/ | Full experiment log (experiment6_avds.md), hardware results (hardware_testbed.md), wiring, figures and bench photos |
+| tests/ | Unit and integration tests (388) |
+| scripts/ | One script per experiment (run_*.sh), version 1.1.0 analyses (revision_*.py, veremi_equal_fpr.py), version 1.2.0 analyses (round2_*.py and the scripts in section 4), result checks, live-run analysis, figure scripts |
+| firmware/ | sensor_node (bench node), sensor_node_mac (bench node with message tags, ascon-c included), pq_session_esp32 (ESP32 that sets up a post-quantum session key, PQClean included), crypto_bench (ATmega2560), crypto_bench_esp32 (ESP32, PQClean), mac_bench_emulated (lightweight MACs in the avr8js emulator), module_check |
+| configs/ | Run configurations; bench_node_keys.example.json and bench_node_pq.example.json show the format of the bench key files, which are not committed |
+| results/ml/ | Raw JSON output of every experiment in the Showcase; attacker_audit_units/, attacker_audit_matched_units/ and sequence_variants_units/ hold the per-stream files of the attacker audit |
+| results/crypto/ | Host timings of the classical and post-quantum suites, link budget |
+| results/hardware/ | Bench recordings, live-run logs (with every received line for the tagged runs), bench replays, crypto timings (boards and emulator) |
+| docs/ | Full experiment log (experiment6_avds.md), hardware results (hardware_testbed.md), wiring, pre-registration of the version 1.2.0 experiments (preregistration_round2.md), figures and bench photos |
 | data/processed/ | Small samples of each dataset in the project's telemetry schema |
 
 ## 3. Environment
@@ -79,7 +90,8 @@ works. For the exact package versions use the lock file.
 On Windows activate the environment with .venv\Scripts\activate. The pqc
 extra (pip install -e ".[pqc]") adds the liboqs post-quantum backend and
 needs a liboqs installation with OQS_INSTALL_PATH set; it is only used for
-the host-side post-quantum timings.
+the host-side post-quantum timings. The hardware extra
+(pip install -e ".[hardware]") adds pyserial for the bench node.
 
 ## 4. Reproducing the results
 
@@ -93,7 +105,7 @@ the host-side post-quantum timings.
     python scripts/make_prototype_figures.py
     python scripts/analyse_live_run.py results/hardware/live_2.csv
 
-Expected: 236 tests pass; Figures 5 to 7 are redrawn from results/ml/ and
+Expected: all 388 tests pass (on Windows one file-permission test is skipped, and without PyTorch three tests of the sequence models); Figures 5 to 7 are redrawn from results/ml/ and
 Figures 1 to 4 from the scripts and the bench photos, all at 600 dpi into
 docs/figures/; the live-run analysis prints 83.0% detection of the
 congestion spoof, 100% of the clear-road spoof and a 4.7% benign
@@ -130,9 +142,9 @@ given seed.
 
 | Result | Command | Output |
 |---|---|---|
-| Results per source and paired effect sizes | python scripts/revision_tables.py | results/ml/revision-per-source.json |
+| Results per source and paired effect sizes | python scripts/revision_tables_v1_1.py | results/ml/revision-per-source.json |
 | Bench confidence intervals and 50 replayed runs | python scripts/revision_bench_replay.py | results/hardware/revision-bench-replay.json |
-| One-step prediction error of the window and Kalman twins | python scripts/revision_twin_accuracy.py | results/ml/revision-twin-accuracy.json |
+| One-step prediction error of the window and Kalman twins | python scripts/revision_twin_accuracy_v1_1.py | results/ml/revision-twin-accuracy.json |
 | Data sizes, plausibility features on the bench and on the roads | python scripts/revision_bench_features.py | results/ml/revision-bench-features.json |
 | VeReMi Extension at equal false-alarm rates | python scripts/veremi_equal_fpr.py | results/ml/veremi-equal-fpr.json |
 | Attacks from the VeReMi Extension/F2MD catalogue | python -m smart_city_security.integration.hybrid_plus (command below) | results/ml/f2md-heldout.json |
@@ -144,10 +156,64 @@ The catalogue attacks are run with:
 
     python -m smart_city_security.integration.hybrid_plus --datasets sumo ngsim pneuma --detectors hybrid_plus hybrid forest forest_plus lof plausibility_knn --attacks const_speed random_speed const_pos random_pos_offset eventual_stop --jobs 4 --output results/ml/f2md-heldout.json
 
-revision_tables.py and revision_twin_accuracy.py run in under a minute;
-revision_bench_replay.py trains and scores the bench detector 50 times and
-takes about 35 minutes on a 4-core laptop. All three reproduce the committed
-files exactly.
+revision_tables_v1_1.py and revision_twin_accuracy_v1_1.py run in under a
+minute; revision_bench_replay.py trains and scores the bench detector 50 times
+and takes about 35 minutes on a 4-core laptop. All three reproduce the
+committed files exactly. In version 1.1.0 the two _v1_1 scripts were called
+revision_tables.py and revision_twin_accuracy.py; in version 1.2.0 those names
+belong to the second-revision versions (next section).
+
+### Results added in version 1.2.0
+
+The experiments of the second revision run on 26 streams that share no
+traffic (10 SUMO, 6 NGSIM, 10 pNEUMA; evaluation/independent_streams.py) and
+need SCS_DATA_DIR as in level 3. The rows marked "no downloads" only read
+committed files and take seconds to minutes. The LSTM and the transformer need
+PyTorch (pip install torch; version 2.15.0 on the laptop, some of their units
+ran on a Kaggle GPU). The signal and corroboration experiments need SUMO (the
+sumo extra). docs/preregistration_round2.md holds the pre-registration of five
+of these analyses (fused forest and LSTM, second surrogate, sensor coverage,
+twin residuals as features, matched false-alarm rate); each part is dated and
+was written before its results were seen, and its one addendum states what had
+been seen when it was written.
+
+| Result | Command | Output |
+|---|---|---|
+| Attacker audit: every detector against planned, surrogate and informed attackers and against compromised devices, one file per stream and detector | python -m smart_city_security.integration.attacker_audit --jobs 4 --units results/ml/attacker_audit_units; add --detectors forest_plus_no_twin forest_lstm forest_transformer for the ablation and the fused detectors | results/ml/attacker_audit_units/ |
+| Attacks planned on a second surrogate, a supervised forest | python -m smart_city_security.integration.attacker_audit --surrogate forest --detectors forest_plus forest hybrid_plus plus_motion lstm transformer forest_lstm forest_transformer forest_plus_no_twin --units results/ml/attacker_audit_units | \*_surrogate-forest.json in the same folder |
+| Every detector at a realised 5% false-alarm rate (sensitivity analysis) | python -m smart_city_security.integration.attacker_audit --matched --detectors forest_plus hybrid_plus forest forest_plus_no_twin plus_motion lstm transformer hardened plus_kalman forest_plus_no_occupancy --units results/ml/attacker_audit_matched_units | results/ml/attacker_audit_matched_units/ |
+| Width and window of the LSTM and the transformer (six streams) | python -m smart_city_security.integration.attacker_audit --streams sumo-1 sumo-6 ngsim-1 ngsim-3 pneuma-1 pneuma-6 --detectors lstm_w32 lstm_w128 lstm_s4 lstm_s16 transformer_w32 transformer_w128 transformer_s4 transformer_s16 --units results/ml/sequence_variants_units | results/ml/sequence_variants_units/ |
+| Summaries of the audit (no downloads) | python scripts/revision_audit_summary.py --units results/ml/attacker_audit_units --output results/ml/attacker-audit.json, and the same with attacker_audit_matched_units and attacker-audit-matched.json | results/ml/attacker-audit.json, attacker-audit-matched.json |
+| Tables of the audit (no downloads) | python scripts/revision_tables.py results/ml/attacker-audit.json audit_tables.tex; python scripts/round2_matched_table.py; python scripts/round2_sequence_variants.py | LaTeX rows, printed |
+| Fused forest and LSTM, second surrogate, twin residuals as features (no downloads) | python scripts/round2_unit_comparisons.py | printed |
+| One-step prediction error of the twins on the 26 streams, with the calibrated twin | python scripts/revision_twin_accuracy.py | results/ml/revision-twin-accuracy-round2.json |
+| Evaluation pitfalls on clean NGSIM streams | python scripts/revision_pitfalls_clean.py --jobs 4, then python scripts/round2_pitfalls_stats.py (no downloads) | results/ml/pitfalls-clean-ngsim.json |
+| Plausibility features on the separated NGSIM recordings and on the tagged bench runs | python scripts/round2_bench_features.py | results/ml/revision-features-round2.json |
+| VeReMi Extension: sender overlap between training and test | python scripts/veremi_sender_check.py --root PATH_TO_VEREMI | results/ml/veremi-sender-check.json |
+| Do false alarms come in bursts, on recorded traffic and in the simulated fleet? | python scripts/fleet_alarm_clustering.py | results/ml/fleet-alarm-clustering.json |
+| Response to compromised devices (one-hour fleet simulations; seed 1 trains, 2 to 4 calibrate, 7 to 16 test) | python -m smart_city_security.integration.fleet_scenario --seeds 1 2 3 4 7 8 9 10 11 12 13 14 15 16; python -m smart_city_security.integration.response_scores --seeds 2 3 4 7 8 9 10 11 12 13 14 15 16 --jobs 3; the same with --seeds 7 8 9 10 11 12 13 14 15 16 --disturbed; python -m smart_city_security.integration.response_experiment --test-seeds 7 8 9 10 11 12 13 14 15 16 --evasive-seeds 7 8 9 10 11 --jobs 3 | results/ml/response-policies.json |
+| The same response with the plausibility forest | the three response commands above with SCS_RESPONSE_DETECTOR=forest_plus and --output results/ml/response-policies-forest.json for the last | results/ml/response-policies-forest.json |
+| Compromised vehicles whose lies agree with each other, and two road checks | python -m smart_city_security.integration.consistent_attack --test-seeds 7 8 9 10 11 12 13 14 15 16 --jobs 3 | results/ml/consistent-attack.json |
+| Signal control that follows the twin, with and without lies and responses | python -m smart_city_security.integration.signal_experiment --runs 10 --jobs 3; with SCS_RESPONSE_DETECTOR=forest_plus and --output results/ml/signal-response-forest.json for the plausibility forest | results/ml/signal-response.json, signal-response-forest.json |
+| Weaker lies at the signals | python -m smart_city_security.integration.signal_experiment --runs 10 --jobs 3 --defended 40 --policies count-graduated cusum-graduated --strengths 0.25 0.5 --output results/ml/signal-weaker.json, and with SCS_RESPONSE_DETECTOR=forest_plus --output results/ml/signal-weaker-forest.json | results/ml/signal-weaker.json, signal-weaker-forest.json |
+| Roadside speed sensors on half, a quarter and all of the roads | SCS_RESPONSE_DETECTOR=forest_plus python -m smart_city_security.integration.corroboration_experiment --jobs 4, then the same with --coverage | results/ml/signal-corroboration.json, signal-corroboration-coverage.json |
+| Tables of the signal and corroboration experiments (no downloads) | python scripts/round2_signal_tables.py | LaTeX rows, printed |
+| Bench: nine attack types the detector was not trained on, 25 replays in each direction (no downloads) | python scripts/revision_bench_unrehearsed.py --repeats 25 | results/hardware/revision-bench-unrehearsed.json |
+| Bench: live runs with message tags (no downloads) | python scripts/round2_live_runs.py | results/hardware/live-mac-runs.json |
+| Bench: live run with a post-quantum session key (no downloads) | python scripts/round2_live_pq_run.py --keys configs/bench_node_keys.json | results/hardware/live-pq-run.json |
+| Bench: recorded lines replayed, altered and relabelled (needs the bench keys) | python scripts/round2_tag_checks.py --keys configs/bench_node_keys.json | results/hardware/tag-checks.json |
+| Post-quantum message sizes as time on IoT and cellular links (lower bound) | python -m smart_city_security.evaluation.link_budget | results/crypto/link-budget.json |
+| System flow chart and pitfalls figure, redrawn | python scripts/make_system_figure_v3.py; python scripts/make_pitfalls_figure_r2.py | docs/figures/fig1_system_v3.png, fig3_pitfalls_r2.png |
+
+The audit writes one file per stream and detector and skips files that
+exist, so it can be stopped and started again; with --units pointing to an
+empty folder it recomputes everything. The committed units took about 118
+worker-hours without the sequence models (about 30 hours on 4 workers) and
+about 67 more for them, partly on a GPU. revision_audit_summary.py
+reproduces attacker-audit.json and attacker-audit-matched.json exactly from
+the committed unit files, and the round2_*.py analyses reproduce the numbers
+in the Showcase. results/ml/signal-demand-pilot.json is a pilot run that only
+chose the traffic demand of the signal experiment.
 
 ### Level 4: hardware
 
@@ -193,9 +259,49 @@ spoof, 2 clear-road spoof, 4 identity spoof; durations in seconds):
 To reproduce the Showcase's model exactly, train on
 results/hardware/recording_occ.csv instead of a new recording.
 
+Bench node with message tags (version 1.2.0). firmware/sensor_node_mac is the
+same node with an Ascon-AEAD128 tag, a boot counter in EEPROM and a message
+counter on every line; the ascon-c code it needs is in its src/ascon folder.
+Copy configs/bench_node_keys.example.json to configs/bench_node_keys.json and
+enter DEVICE_KEY of the sketch (a bench test key) as the key of A1; B1 is a
+registered neighbour with any other key. Then:
+
+    python -m smart_city_security.hardware.serial_bridge fit --csv results/hardware/recording_occ.csv --clock millis --model model.pkl
+    python -m smart_city_security.hardware.serial_bridge live --port COM4 --clock millis --model model.pkl --keys configs/bench_node_keys.json --schedule 0:30,1:30,0:30,2:30,0:30,4:30 --log my_live_mac.csv --raw my_live_mac_raw.txt
+    python scripts/analyse_live_run.py my_live_mac.csv
+
+Each line is checked before it reaches the detector; a line whose tag does not
+verify under the claimed device's key, from an unknown device or with an old
+(session, counter) pair is refused and logged with the reason. The identity
+spoof claims the device FAKE; with #define SPOOF_ID "B1" at the top of the
+sketch it claims the registered neighbour B1 instead (run live_mac_4).
+
+Post-quantum session key. A second ESP32 (an ESP32-WROOM-32 DevKit, fqbn
+esp32:esp32:esp32) runs firmware/pq_session_esp32 and is wired from TX2
+(GPIO17) to RX1 of the Mega (pin 19), with a common GND; the Mega runs
+sensor_node_mac with #define SESSION_KEY_UART at the top of the sketch. The
+ESP32 makes its ML-DSA-65 key pair once; register its public key, time the
+set-up, then run the node with a fresh session key:
+
+    python -m smart_city_security.hardware.pq_session provision --port COM7 --device A1
+    python -m smart_city_security.hardware.pq_session test --port COM7 --device A1 --runs 100
+    python -m smart_city_security.hardware.serial_bridge live --port COM4 --pq-port COM7 --device A1 --clock millis --model model.pkl --keys configs/bench_node_keys.json --state my_state.json --schedule 0:30,1:30,0:30,2:30,0:30,4:30 --log my_live_pq.csv --raw my_live_pq_raw.txt
+
+The registry (configs/bench_node_pq.json, format in
+bench_node_pq.example.json) holds public keys only; the private key never
+leaves the ESP32. The handshake's times are written next to the log
+(my_live_pq.session.json).
+
 Crypto benchmarks. Upload firmware/crypto_bench (ATmega2560) or
 firmware/crypto_bench_esp32 (ESP32) and read the serial output at 115200
-baud. The ESP32 prints CPU cycles: milliseconds = cycles / 240000.
+baud. The ESP32 prints CPU cycles: milliseconds = cycles / 240000. Both
+sketches time only successful operations; a failed one is printed as FAIL or
+SKIP and counted in the last line, which must read "failures 0". The committed
+timings were recorded with the earlier version of the sketches, see section 7.
+
+Host timings of both suites (needs the pqc extra; run on an idle machine):
+
+    python scripts/host_crypto_cost.py --output my-host-crypto-cost.json
 
 Lightweight MACs on the ATmega2560, in the cycle-accurate avr8js emulator
 (no board needed). firmware/mac_bench_emulated/macs uses the rweather Crypto
@@ -273,8 +379,25 @@ docs/experiment6_avds.md gives the full tables per source and seed.
 - live_2.csv and live_3.csv are the two runs reported in Table 10. Each line
   is message id, ground-truth attack code, alarm (0 or 1) and host scoring
   time in ms.
-- The bench link is USB serial without cryptography; the cryptographic
-  costs were measured separately on the boards (Table 9).
+- In live_1.csv to live_3.csv the bench link is USB serial without
+  cryptography; the cryptographic costs were measured separately on the
+  boards (Table 9). From version 1.2.0 the node tags every line (below).
+- live_mac_2.csv to live_mac_4.csv are three runs of the tagged node
+  (runs 3 to 5 of the Showcase) and live_pq_1.csv the run with a post-quantum
+  session key (run 6, still object); the *_raw.txt files hold every line
+  received, with session, counter and tag. live_mac_1.csv is not used: a
+  loose supply wire of the ultrasonic sensor froze the measured distance at
+  2 to 5 cm. The bench keys are not committed; the raw logs contain no keys.
+- The firmware's reporting period is 100 ms, but the recorded intervals have
+  a median of 114 to 125 ms (about 8.4 messages per second). benign_3.csv
+  contains one backward jump of the node's clock (53.6 s).
+- crypto_mega.txt and crypto_esp32.txt were recorded with the sketches of
+  version 1.1.0, which did not check every return value and timed the random
+  64-byte message together with each ML-DSA-65 signature. The last signature
+  verified in 200 of 200 (ECDSA, ESP32) and 1,000 of 1,000 (ML-DSA-65) runs
+  and all 1,000 ML-KEM-768 secrets matched. The current sketches check every
+  call and generate the message before the timer starts; they compile, but the
+  boards have not been measured again.
 - The trained model (model.pkl) is not committed; the fit command above
   regenerates it.
 
@@ -293,10 +416,21 @@ docs/experiment6_avds.md gives the full tables per source and seed.
   protocols, the VeReMi benchmark and the catalogue attacks reduce but do not
   remove this concern. The catalogue attacks take their mechanisms from an
   external catalogue, but their magnitudes were set by the authors.
-- The adaptive attacker scales a fixed manipulation; it does not move
-  position and speed together to keep the plausibility features small.
-- The lightweight MAC timings on the ATmega2560 come from the emulator, not
-  from the board.
+- The adaptive attacker of version 1.1.0 scales a fixed manipulation. Version
+  1.2.0 adds attackers that keep position, speed and time consistent, plan
+  on a surrogate detector, or query the deployed detector with true context;
+  stronger attackers remain possible.
+- Of the lightweight MACs on the ATmega2560 only Ascon-AEAD128 was also timed
+  on the board (3% slower than in the emulator); the others come from the
+  emulator.
+- The signal network and its traffic are synthetic (SUMO), and the roadside
+  speed sensors of the corroboration experiment are simulated and assumed
+  honest.
+- The classical and pqc backends keep the keys of both sides in one process,
+  for simulation and timing. Only the preshared backend models separate
+  devices. Revocation acts inside the process that holds the device registry.
+- Model files are Python pickles, and loading one runs the code inside it.
+  Load only model files you created yourself.
 - Energy per operation was not measured, and the post-quantum code is the
   portable PQClean reference C, not optimised for the ESP32.
 
@@ -320,7 +454,8 @@ materials, preferably through its Zenodo DOI: 10.5281/zenodo.23576814 for
 all versions, or 10.5281/zenodo.24665320 for version 1.1.0.
 
 Code and firmware: Apache License 2.0 (LICENSE).
-firmware/crypto_bench_esp32/src/ contains PQClean code under its own licences
-(see the LICENSE files there). The rweather Crypto library and ascon-c used by
-firmware/mac_bench_emulated are not included and keep their own licences. The
-datasets keep their own licences.
+firmware/crypto_bench_esp32/src/ and firmware/pq_session_esp32/src/ contain
+PQClean code under its own licences, and firmware/sensor_node_mac/src/ascon/
+contains ascon-c code (CC0); see the LICENSE files there. The rweather Crypto
+library and ascon-c used by firmware/mac_bench_emulated are not included and
+keep their own licences. The datasets keep their own licences.

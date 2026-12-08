@@ -3,8 +3,8 @@ message: "If you use this software, please cite it as below."
 title: "Physical-Plausibility Features for Detecting Falsified Telemetry in Traffic Digital Twins: Adversarial Evaluation and a Low-Cost Hardware Testbed"
 type: software
 doi: 10.5281/zenodo.23576814
-version: 1.1.0
-date-released: 2026-11-30
+version: 1.2.0
+date-released: 2026-12-08
 license: Apache-2.0
 repository-code: "https://github.com/aljabid/traffic-twin-fdi-detection"
 authors:
@@ -17,7 +17,7 @@ authors:
   - family-names: "Makilenov"
     given-names: "Shakirt"
     affiliation: "Al-Farabi Kazakh National University"
-abstract: "Code, firmware and data for detecting falsified telemetry in traffic digital twins: detectors with physical-plausibility features evaluated under adaptive attack on real trajectories, a microsimulation, the VeReMi Extension benchmark and attacks from the VeReMi Extension/F2MD catalogue, a bench hardware testbed, and post-quantum cryptography costs on 8-bit and ESP32 microcontrollers."
+abstract: "Code, firmware and data for detecting falsified telemetry in traffic digital twins: detectors with physical-plausibility features evaluated under adaptive attack on real trajectories, a microsimulation, the VeReMi Extension benchmark and attacks from the VeReMi Extension/F2MD catalogue, an audit against planned, surrogate and informed attackers on independent streams, simulations of the response to compromised devices and of signal control with roadside corroboration, a bench hardware testbed with message tags and a post-quantum session key, and post-quantum cryptography costs on 8-bit and ESP32 microcontrollers."
 keywords:
   - digital twin
   - false data injection
