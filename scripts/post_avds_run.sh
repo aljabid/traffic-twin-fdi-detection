@@ -20,8 +20,6 @@ done
   $PY scripts/avds_summary.py results/ml/avds-pneuma-2018*.json 2>&1 | grep -v faulthandler
   echo; echo "--- reinstall package (registers smart-city-link-budget)"
   $PY -m pip install -q -e . --no-deps 2>&1 | tail -3; ls .venv/Scripts/smart-city-link-budget.exe
-  echo; echo "--- Figure 4"
-  $PY scripts/make_avds_figure.py 2>&1 | tail -3
   echo; echo "--- full test suite"
   $PY -m pytest -q -p no:cacheprovider -W ignore --basetemp="$TMP" 2>&1 | tail -5
   echo; echo "--- ruff"; .venv/Scripts/ruff.exe check src tests scripts 2>&1 | tail -3

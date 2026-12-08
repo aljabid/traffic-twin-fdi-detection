@@ -56,7 +56,7 @@ def live_runs(rng: np.random.Generator) -> dict:
         run = {}
         for code, label in CODES.items():
             a = alarms[codes == code]
-            run[label] = {"messages": len(a), "rate": round(float(a.mean()), 4), "ci95": block_ci(a, rng)}
+            run[label] = {"messages": int(len(a)), "rate": round(float(a.mean()), 4), "ci95": block_ci(a, rng)}
         benign = codes == 0
         run["benign_3_of_5"] = round(persistence_rate(alarms[benign]), 4)
         out[name] = run
