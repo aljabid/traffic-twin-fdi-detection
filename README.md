@@ -6,7 +6,8 @@ Code, firmware, raw results and figures for
 > Digital Twins: Adversarial Evaluation and a Low-Cost Hardware Testbed
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.23576814 (all versions,
-resolves to the latest); version 1.1.0: https://doi.org/10.5281/zenodo.24665320.
+resolves to the latest); version 1.2.0: https://doi.org/10.5281/zenodo.24973570;
+version 1.1.0: https://doi.org/10.5281/zenodo.24665320.
 
 A traffic digital twin acts on telemetry from vehicles and roadside devices.
 A compromised device keeps valid credentials, so its falsified readings pass
@@ -451,7 +452,8 @@ data/raw/README.md.
 
 See CITATION.cff. Please cite this repository when you use any of its
 materials, preferably through its Zenodo DOI: 10.5281/zenodo.23576814 for
-all versions, or 10.5281/zenodo.24665320 for version 1.1.0.
+all versions, 10.5281/zenodo.24973570 for version 1.2.0, or
+10.5281/zenodo.24665320 for version 1.1.0.
 
 Code and firmware: Apache License 2.0 (LICENSE).
 firmware/crypto_bench_esp32/src/ and firmware/pq_session_esp32/src/ contain
