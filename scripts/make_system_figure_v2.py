@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import sys
-from itertools import pairwise
 from pathlib import Path
 
 import matplotlib
@@ -61,27 +60,17 @@ def main() -> Path:
     ax.axis("off")
 
     steps = [
-        (
-            "Physical system: a signalised road network\nvehicles, roadside sensors and signals;\n"
-            "bench: ATmega2560 node, HC-SR04 ranger\n(position, speed), photoresistor (occupancy)"
-        ),
-        (
-            "Telemetry message\nid, time, position, speed, occupancy,\nintersection, signal state;\n"
-            "1 Hz (bench: 10 Hz over USB serial)"
-        ),
+        "Physical system: a signalised road network\nvehicles, roadside sensors and signals;\n"
+        "bench: ATmega2560 node, HC-SR04 ranger\n(position, speed), photoresistor (occupancy)",
+        "Telemetry message\nid, time, position, speed, occupancy,\nintersection, signal state;\n"
+        "1 Hz (bench: 10 Hz over USB serial)",
         "Authenticated channel\nsession set-up once (key exchange and\none signature); MAC on every message",
-        (
-            "Feature builder\nspeed, occupancy, change since the device's\nlast message, timing, plausibility "
-            "$c_i$, $a_i$,\nand the twin's residuals"
-        ),
-        (
-            "Detector: a gate in front of the twin\nforest with plausibility features, fused\n"
-            "with LOF (Hybrid+); 5% benign alarm\nbudget; operator alarm after k of n flags"
-        ),
-        (
-            "Traffic digital twin\nper-intersection traffic state; predicts the\nnext speed and occupancy "
-            "(mean of the\nlast 8 reports, or a Kalman filter)"
-        ),
+        "Feature builder\nspeed, occupancy, change since the device's\nlast message, timing, plausibility "
+        "$c_i$, $a_i$,\nand the twin's residuals",
+        "Detector: a gate in front of the twin\nforest with plausibility features, fused\n"
+        "with LOF (Hybrid+); 5% benign alarm\nbudget; operator alarm after k of n flags",
+        "Traffic digital twin\nper-intersection traffic state; predicts the\nnext speed and occupancy "
+        "(mean of the\nlast 8 reports, or a Kalman filter)",
     ]
     top = H - 0.12
     spans = []
@@ -90,7 +79,7 @@ def main() -> Path:
         spans.append((bottom, t))
         top = bottom - GAP
     cx = MAIN_X + MAIN_W / 2
-    for (b0, _), (_, t1) in pairwise(spans):
+    for (b0, _), (_, t1) in zip(spans, spans[1:]):
         arrow(ax, (cx, b0), (cx, t1))
     b4, t5 = spans[4][0], spans[5][1]
     ax.text(cx + 0.08, (b4 + t5) / 2, "update (commit)", fontsize=FS - 0.5, ha="left", va="center")
@@ -115,7 +104,7 @@ def main() -> Path:
     side_ctrl = "Signal control and routing\nuse the twin's state estimate\n(closing this loop is outside\nthis study)"
     h = text_height(ax, side_ctrl) + 2 * PAD
     y_ctrl = spans[5][0] + h / 2 + 0.02
-    b_ctrl, _ = box(ax, SIDE_X, y_ctrl + h / 2, SIDE_W, side_ctrl, dashed=True)
+    b_ctrl, t_ctrl = box(ax, SIDE_X, y_ctrl + h / 2, SIDE_W, side_ctrl, dashed=True)
     arrow(ax, (MAIN_X + MAIN_W, y_ctrl), (SIDE_X, y_ctrl))
 
     xr = MAIN_X + MAIN_W + 0.16

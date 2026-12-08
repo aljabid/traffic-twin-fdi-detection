@@ -12,6 +12,7 @@ from PIL import Image, ImageEnhance
 
 ROOT = Path(__file__).resolve().parents[1]
 PHOTOS = ROOT / "docs" / "figures" / "photos"
+OUT = ROOT / "docs" / "figures" / "fig_prototype_photo.png"
 OUT_RUN = ROOT / "docs" / "figures" / "fig_live_run.png"
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
                      "figure.facecolor": "white", "savefig.facecolor": "white"})
@@ -24,6 +25,10 @@ def label(ax, text, xy, xytext, size=6.8):
                       arrowprops=dict(arrowstyle="-|>", mutation_scale=7, color="black", lw=0.8, shrinkA=0,
                                       shrinkB=1.5))
     ann.arrow_patch.set_path_effects(HALO)
+
+
+def panel(ax, letter):
+    ax.text(0.5, -0.02, f"({letter.lower()})", transform=ax.transAxes, fontsize=10, ha="center", va="top")
 
 
 def photo_axes(ax, im):
@@ -71,5 +76,21 @@ def live_run() -> Path:
     return OUT_RUN
 
 
+def main() -> Path:
+    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(7.2, 4.15), gridspec_kw={"width_ratios": [0.75, 1.07]})
+    for ax, im in ((ax_a, daylight()), (ax_b, attack())):
+        photo_axes(ax, im)
+    label_daylight(ax_a)
+    panel(ax_a, "A")
+    label_attack(ax_b)
+    panel(ax_b, "B")
+
+    fig.tight_layout(w_pad=0.8)
+    fig.savefig(OUT, dpi=600, bbox_inches="tight")
+    plt.close(fig)
+    return OUT
+
+
 if __name__ == "__main__":
+    print(main())
     print(live_run())
