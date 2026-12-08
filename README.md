@@ -199,7 +199,7 @@ been seen when it was written.
 | Weaker lies at the signals | python -m smart_city_security.integration.signal_experiment --runs 10 --jobs 3 --defended 40 --policies count-graduated cusum-graduated --strengths 0.25 0.5 --output results/ml/signal-weaker.json, and with SCS_RESPONSE_DETECTOR=forest_plus --output results/ml/signal-weaker-forest.json | results/ml/signal-weaker.json, signal-weaker-forest.json |
 | Roadside speed sensors on half, a quarter and all of the roads | SCS_RESPONSE_DETECTOR=forest_plus python -m smart_city_security.integration.corroboration_experiment --jobs 4, then the same with --coverage | results/ml/signal-corroboration.json, signal-corroboration-coverage.json |
 | Tables of the signal and corroboration experiments (no downloads) | python scripts/round2_signal_tables.py | LaTeX rows, printed |
-| Bench: nine attack types the detector was not trained on, 25 replays in each direction (no downloads) | python scripts/revision_bench_unrehearsed.py --repeats 25 | results/hardware/revision-bench-unrehearsed.json |
+| Bench: eleven attack types the detector was not trained on, 25 replays in each direction (no downloads) | python scripts/revision_bench_unrehearsed.py --repeats 25 | results/hardware/revision-bench-unrehearsed.json |
 | Bench: live runs with message tags (no downloads) | python scripts/round2_live_runs.py | results/hardware/live-mac-runs.json |
 | Bench: live run with a post-quantum session key (no downloads) | python scripts/round2_live_pq_run.py --keys configs/bench_node_keys.json | results/hardware/live-pq-run.json |
 | Bench: recorded lines replayed, altered and relabelled (needs the bench keys) | python scripts/round2_tag_checks.py --keys configs/bench_node_keys.json | results/hardware/tag-checks.json |
