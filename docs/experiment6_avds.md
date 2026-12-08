@@ -2,7 +2,7 @@
 
 ## Why this experiment exists
 
-Experiment 5 (docs/experiment5_real_data.md) established that the
+Experiment 5 (its log is not part of this repository) established that the
 twin-divergence features have no fixed sign. They significantly help
 Isolation Forest on SUMO, hurt LOF on SUMO and pNEUMA but help it on NGSIM,
 and rescue the Mahalanobis detector from collapse under adaptive attack on
@@ -288,7 +288,7 @@ suspends processes without altering their state, so results are unaffected.
 Each unit is a deterministic function of (data, model, seed). The post-run
 checks (scripts/post_avds_run.sh, report in
 $SCS_DATA_DIR/logs/post-run-report.txt) passed: 176/176 tests, ruff and
-mypy clean, Figure 4 written to docs/figures/fig4_avds.png.
+mypy clean.
 
 ## Why divergence helps some detectors and hurts others (mechanism)
 
@@ -1268,7 +1268,7 @@ Wilcoxon p):
 |---|---|---|---|---|
 | hybrid+ − hybrid | +0.033, 29/30, p < 1e-4 | +0.031, 30/30, p < 1e-4 | +0.007, 22/30, p = 1e-4 | +0.025, 30/30, p < 1e-4 |
 | hybrid+ − plausibility+kNN | −0.007, 10/30, p = 0.09 | +0.098, 28/30, p < 1e-4 | +0.113, 20/30, p = 7e-4 | +0.061, 20/30, p = 1e-4 |
-| hybrid+ − forest+ | +0.010, 20/30, p = 0.06 | −0.002, 17/30, p = 0.94 | +0.044, 20/30, p = 0.006 | +0.017, 20/30, p = 0.001 |
+| hybrid+ − forest+ | +0.010, 17/30, p = 0.08 | −0.003, 16/30, p = 0.64 | +0.040, 20/30, p = 0.006 | +0.015, 19/30, p = 0.004 |
 
 - Confirmed on fresh seeds. Hybrid+ beats the original hybrid on every
   one of the 30 confirmation units (+0.025 overall). The gain on fresh seeds
@@ -1282,7 +1282,7 @@ Wilcoxon p):
   checks generalise to stuck-at, time-shift and position spoofing, which
   break the same motion constraints.
 - LOF still matters for novel B. Adding LOF to forest+ helps mainly on
-  identity spoof, noise injection and backdating (+0.044, p = 0.006). The
+  identity spoof, noise injection and backdating (+0.040, p = 0.006). The
   fusion argument from the hybrid section still holds.
 - Limitation: on SUMO, plausibility+kNN remains best (0.528 vs 0.487).
   Simulated motion is noise-free, so a plausibility classifier alone already

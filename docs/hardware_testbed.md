@@ -175,6 +175,10 @@ esp32:esp32:firebeetle32). firmware/crypto_bench_esp32: mbedTLS for
 SHA-256, HMAC and ECDSA-P256; PQClean "clean" C for ML-KEM-768 and
 ML-DSA-65; times in CPU cycles; each group in its own task on a 104 KB stack.
 Raw output: results/hardware/crypto_esp32.txt (cycles; ms = cycles / 240,000).
+These numbers come from the version 1.1.0 sketch. Its ML-DSA-65 signing time
+includes generating the random 64-byte message. The sketch was changed later to
+check every return value and to generate the message before the timer starts;
+the board has not been measured again.
 
 | Operation | Runs | Mean (ms) | Median | p99 | Max |
 |---|---|---|---|---|---|
