@@ -1,0 +1,120 @@
+{
+ "experiment": "fleet_alarm_clustering",
+ "generated_at": "2026-12-04T02:26:47.683792+00:00",
+ "recorded": {
+  "sumo": {
+   "devices": 298,
+   "device_hours": 4.320555555555556,
+   "share_0.05": {
+    "flagged": 0.050088316931617465,
+    "flag_follows_flag": 0.3265044814340589,
+    "three_of_five_per_device_hour": 16.2016201620162
+   },
+   "share_0.01": {
+    "flagged": 0.010219530658591975,
+    "flag_follows_flag": 0.1875,
+    "three_of_five_per_device_hour": 1.62016201620162
+   }
+  },
+  "ngsim": {
+   "devices": 331,
+   "device_hours": 4.165138888887919,
+   "share_0.05": {
+    "flagged": 0.0500625,
+    "flag_follows_flag": 0.45431789737171463,
+    "three_of_five_per_device_hour": 20.64757077595599
+   },
+   "share_0.01": {
+    "flagged": 0.01025,
+    "flag_follows_flag": 0.2392638036809816,
+    "three_of_five_per_device_hour": 1.2004401613927902
+   }
+  },
+  "pneuma": {
+   "devices": 324,
+   "device_hours": 4.354444444444445,
+   "share_0.05": {
+    "flagged": 0.050125,
+    "flag_follows_flag": 0.23973509933774834,
+    "three_of_five_per_device_hour": 12.40112273539168
+   },
+   "share_0.01": {
+    "flagged": 0.0101875,
+    "flag_follows_flag": 0.08860759493670886,
+    "three_of_five_per_device_hour": 0.6889512630773156
+   }
+  }
+ },
+ "fleet_urban_error": {
+  "none": {
+   "devices": 100,
+   "device_hours": 33.30555555555556,
+   "share_0.05": {
+    "flagged": 0.05010833333333333,
+    "flag_follows_flag": 0.11499417540356133,
+    "three_of_five_per_device_hour": 9.427856547122602
+   },
+   "share_0.01": {
+    "flagged": 0.010033333333333333,
+    "flag_follows_flag": 0.07641196013289037,
+    "three_of_five_per_device_hour": 1.2610508757297747
+   }
+  },
+  "4 m": {
+   "devices": 100,
+   "device_hours": 33.30555555555556,
+   "share_0.05": {
+    "flagged": 0.05010833333333333,
+    "flag_follows_flag": 0.17271214642262894,
+    "three_of_five_per_device_hour": 13.721434528773978
+   },
+   "share_0.01": {
+    "flagged": 0.010083333333333333,
+    "flag_follows_flag": 0.07355371900826446,
+    "three_of_five_per_device_hour": 0.7206005004170142
+   }
+  },
+  "8 m": {
+   "devices": 100,
+   "device_hours": 33.30555555555556,
+   "share_0.05": {
+    "flagged": 0.050083333333333334,
+    "flag_follows_flag": 0.24954220076577327,
+    "three_of_five_per_device_hour": 18.285237698081733
+   },
+   "share_0.01": {
+    "flagged": 0.010091666666666667,
+    "flag_follows_flag": 0.10404624277456648,
+    "three_of_five_per_device_hour": 1.140950792326939
+   }
+  },
+  "12 m": {
+   "devices": 100,
+   "device_hours": 33.30555555555556,
+   "share_0.05": {
+    "flagged": 0.050025,
+    "flag_follows_flag": 0.26375458486162057,
+    "three_of_five_per_device_hour": 19.696413678065053
+   },
+   "share_0.01": {
+    "flagged": 0.010091666666666667,
+    "flag_follows_flag": 0.09991742361684558,
+    "three_of_five_per_device_hour": 1.0508757297748124
+   }
+  },
+  "16 m": {
+   "devices": 100,
+   "device_hours": 33.30555555555556,
+   "share_0.05": {
+    "flagged": 0.05003333333333333,
+    "flag_follows_flag": 0.26304384064010666,
+    "three_of_five_per_device_hour": 18.255212677231025
+   },
+   "share_0.01": {
+    "flagged": 0.01,
+    "flag_follows_flag": 0.1075,
+    "three_of_five_per_device_hour": 1.2610508757297747
+   }
+  }
+ }
+}
