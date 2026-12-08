@@ -1,0 +1,5048 @@
+{
+  "experiment": "pitfalls_clean_ngsim",
+  "generated_at": "2026-12-07T20:46:26.060773+00:00",
+  "streams": [
+    "ngsim-1",
+    "ngsim-2",
+    "ngsim-3",
+    "ngsim-4",
+    "ngsim-5",
+    "ngsim-6"
+  ],
+  "seeds": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "models": [
+    "isolation_forest",
+    "autoencoder",
+    "lof",
+    "mahalanobis",
+    "ewma_residual"
+  ],
+  "order_attacks": [
+    "congestion_spoof",
+    "replay_stale"
+  ],
+  "rehearsal_attacks": [
+    "congestion_spoof",
+    "clear_road_spoof",
+    "drift_congestion",
+    "replay_stale"
+  ],
+  "units": [
+    {
+      "task": "masking",
+      "stream": "ngsim-1",
+      "seed": 4,
+      "gradient": {
+        "congestion_spoof": 0.7503462603878116,
+        "clear_road_spoof": 0.5490809542432538,
+        "drift_congestion": 0.6669221924108854,
+        "replay_stale": 0.5445161290322581
+      },
+      "grid": {
+        "congestion_spoof": 0.2857142857142857,
+        "clear_road_spoof": 0.41305796135909395,
+        "drift_congestion": 0.2208184564680033,
+        "replay_stale": 0.41993327773144284
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-1",
+      "seed": 5,
+      "gradient": {
+        "congestion_spoof": 0.7383487519636935,
+        "clear_road_spoof": 0.5544515877654393,
+        "drift_congestion": 0.6827534605312383,
+        "replay_stale": 0.5625584439872826
+      },
+      "grid": {
+        "congestion_spoof": 0.3565136764024108,
+        "clear_road_spoof": 0.49611426170972484,
+        "drift_congestion": 0.29635220125786166,
+        "replay_stale": 0.4387441001436487
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-1",
+      "seed": 6,
+      "gradient": {
+        "congestion_spoof": 0.7599099878829843,
+        "clear_road_spoof": 0.5901335311572701,
+        "drift_congestion": 0.6768759571209801,
+        "replay_stale": 0.5804119985543911
+      },
+      "grid": {
+        "congestion_spoof": 0.38425492033739456,
+        "clear_road_spoof": 0.5893129770992367,
+        "drift_congestion": 0.33482810164424515,
+        "replay_stale": 0.45212121212121215
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-1",
+      "seed": 7,
+      "gradient": {
+        "congestion_spoof": 0.7196770229945585,
+        "clear_road_spoof": 0.5545471383589554,
+        "drift_congestion": 0.6749063670411986,
+        "replay_stale": 0.5515711645101664
+      },
+      "grid": {
+        "congestion_spoof": 0.2896444329094212,
+        "clear_road_spoof": 0.43811108799667153,
+        "drift_congestion": 0.2202036884117809,
+        "replay_stale": 0.39974402730375425
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-1",
+      "seed": 8,
+      "gradient": {
+        "congestion_spoof": 0.7641643059490085,
+        "clear_road_spoof": 0.5691499708227972,
+        "drift_congestion": 0.6779727095516569,
+        "replay_stale": 0.5930855980772786
+      },
+      "grid": {
+        "congestion_spoof": 0.3469903894790086,
+        "clear_road_spoof": 0.4830172952698479,
+        "drift_congestion": 0.2567752532165344,
+        "replay_stale": 0.44508551411498043
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-2",
+      "seed": 4,
+      "gradient": {
+        "congestion_spoof": 0.6938211943389714,
+        "clear_road_spoof": 0.6351855139357359,
+        "drift_congestion": 0.6556217423678332,
+        "replay_stale": 0.5801869158878504
+      },
+      "grid": {
+        "congestion_spoof": 0.5123033481242436,
+        "clear_road_spoof": 0.4579037800687285,
+        "drift_congestion": 0.46436285097192226,
+        "replay_stale": 0.40450430558622213
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-2",
+      "seed": 5,
+      "gradient": {
+        "congestion_spoof": 0.749012197216973,
+        "clear_road_spoof": 0.6378222462592392,
+        "drift_congestion": 0.6854017351942663,
+        "replay_stale": 0.5879509111193753
+      },
+      "grid": {
+        "congestion_spoof": 0.5293746051800379,
+        "clear_road_spoof": 0.513911620294599,
+        "drift_congestion": 0.4540045766590389,
+        "replay_stale": 0.4380664652567976
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-2",
+      "seed": 6,
+      "gradient": {
+        "congestion_spoof": 0.7333682556312205,
+        "clear_road_spoof": 0.6315598329398947,
+        "drift_congestion": 0.6857576332258676,
+        "replay_stale": 0.5772086117297699
+      },
+      "grid": {
+        "congestion_spoof": 0.5402176232131427,
+        "clear_road_spoof": 0.5058398810787853,
+        "drift_congestion": 0.4768,
+        "replay_stale": 0.47155812036273703
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-2",
+      "seed": 7,
+      "gradient": {
+        "congestion_spoof": 0.7487428472342639,
+        "clear_road_spoof": 0.6112560566530004,
+        "drift_congestion": 0.6879271070615034,
+        "replay_stale": 0.589811320754717
+      },
+      "grid": {
+        "congestion_spoof": 0.4932715640855945,
+        "clear_road_spoof": 0.5210446794733434,
+        "drift_congestion": 0.44021611463471927,
+        "replay_stale": 0.4263193968471556
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-2",
+      "seed": 8,
+      "gradient": {
+        "congestion_spoof": 0.7469582084288485,
+        "clear_road_spoof": 0.6016319129646419,
+        "drift_congestion": 0.6879150066401063,
+        "replay_stale": 0.5876759224039558
+      },
+      "grid": {
+        "congestion_spoof": 0.40714803187635834,
+        "clear_road_spoof": 0.44371152154793314,
+        "drift_congestion": 0.35572519083969467,
+        "replay_stale": 0.37117800426641384
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-3",
+      "seed": 4,
+      "gradient": {
+        "congestion_spoof": 0.6770460761624237,
+        "clear_road_spoof": 0.5447793796417649,
+        "drift_congestion": 0.586951474344091,
+        "replay_stale": 0.5713670613562971
+      },
+      "grid": {
+        "congestion_spoof": 0.2678062678062678,
+        "clear_road_spoof": 0.4789659224441833,
+        "drift_congestion": 0.2527859237536657,
+        "replay_stale": 0.3799376299376299
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-3",
+      "seed": 5,
+      "gradient": {
+        "congestion_spoof": 0.6559070367979342,
+        "clear_road_spoof": 0.5756993380311766,
+        "drift_congestion": 0.5897021473100901,
+        "replay_stale": 0.5614108754986353
+      },
+      "grid": {
+        "congestion_spoof": 0.2546601663320906,
+        "clear_road_spoof": 0.4737985993721323,
+        "drift_congestion": 0.23411173514631983,
+        "replay_stale": 0.3697392202427059
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-3",
+      "seed": 6,
+      "gradient": {
+        "congestion_spoof": 0.6984447586346193,
+        "clear_road_spoof": 0.5901848311026131,
+        "drift_congestion": 0.6170590848511772,
+        "replay_stale": 0.5714285714285714
+      },
+      "grid": {
+        "congestion_spoof": 0.3902439024390244,
+        "clear_road_spoof": 0.545950864422202,
+        "drift_congestion": 0.35328859060402684,
+        "replay_stale": 0.43526839931989314
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-3",
+      "seed": 7,
+      "gradient": {
+        "congestion_spoof": 0.6526856409158999,
+        "clear_road_spoof": 0.5643800043280676,
+        "drift_congestion": 0.6039716959598265,
+        "replay_stale": 0.579068310006267
+      },
+      "grid": {
+        "congestion_spoof": 0.22666666666666666,
+        "clear_road_spoof": 0.47353361945636624,
+        "drift_congestion": 0.2060931899641577,
+        "replay_stale": 0.35018050541516244
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-3",
+      "seed": 8,
+      "gradient": {
+        "congestion_spoof": 0.679635761589404,
+        "clear_road_spoof": 0.5618314077877621,
+        "drift_congestion": 0.6121348314606742,
+        "replay_stale": 0.5540142917192098
+      },
+      "grid": {
+        "congestion_spoof": 0.2787068004459309,
+        "clear_road_spoof": 0.4717685487634158,
+        "drift_congestion": 0.2526680126910874,
+        "replay_stale": 0.338212232096184
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-4",
+      "seed": 4,
+      "gradient": {
+        "congestion_spoof": 0.7306889352818372,
+        "clear_road_spoof": 0.4983083615273079,
+        "drift_congestion": 0.6211208893006022,
+        "replay_stale": 0.5565582371458552
+      },
+      "grid": {
+        "congestion_spoof": 0.36160957041870584,
+        "clear_road_spoof": 0.39320774741310693,
+        "drift_congestion": 0.28049840625905537,
+        "replay_stale": 0.40038684719535783
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-4",
+      "seed": 5,
+      "gradient": {
+        "congestion_spoof": 0.7374071015689513,
+        "clear_road_spoof": 0.5315442561205274,
+        "drift_congestion": 0.6219876061510213,
+        "replay_stale": 0.5779892428630534
+      },
+      "grid": {
+        "congestion_spoof": 0.3117828155611531,
+        "clear_road_spoof": 0.3977665514490827,
+        "drift_congestion": 0.261758691206544,
+        "replay_stale": 0.4289203712750366
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-4",
+      "seed": 6,
+      "gradient": {
+        "congestion_spoof": 0.6906112161310649,
+        "clear_road_spoof": 0.53077975376197,
+        "drift_congestion": 0.6104972375690608,
+        "replay_stale": 0.5666118421052632
+      },
+      "grid": {
+        "congestion_spoof": 0.4056482670089859,
+        "clear_road_spoof": 0.4956281638288081,
+        "drift_congestion": 0.3254256209879989,
+        "replay_stale": 0.4866169372531812
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-4",
+      "seed": 7,
+      "gradient": {
+        "congestion_spoof": 0.7505664263645726,
+        "clear_road_spoof": 0.5021582733812949,
+        "drift_congestion": 0.6350298028427327,
+        "replay_stale": 0.5630287648054145
+      },
+      "grid": {
+        "congestion_spoof": 0.3791621911922664,
+        "clear_road_spoof": 0.3927367055771725,
+        "drift_congestion": 0.32336343115124155,
+        "replay_stale": 0.4224740776464914
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-4",
+      "seed": 8,
+      "gradient": {
+        "congestion_spoof": 0.7346177750155376,
+        "clear_road_spoof": 0.5144344533838144,
+        "drift_congestion": 0.6240774907749077,
+        "replay_stale": 0.566147455867082
+      },
+      "grid": {
+        "congestion_spoof": 0.3660059733912571,
+        "clear_road_spoof": 0.42370744010088274,
+        "drift_congestion": 0.3238041324653269,
+        "replay_stale": 0.444968182889465
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-5",
+      "seed": 4,
+      "gradient": {
+        "congestion_spoof": 0.6664127951256664,
+        "clear_road_spoof": 0.5704354937640564,
+        "drift_congestion": 0.6161270862658356,
+        "replay_stale": 0.5798908807482464
+      },
+      "grid": {
+        "congestion_spoof": 0.44013377926421404,
+        "clear_road_spoof": 0.49452954048140046,
+        "drift_congestion": 0.4050162563864375,
+        "replay_stale": 0.4793602766371299
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-5",
+      "seed": 5,
+      "gradient": {
+        "congestion_spoof": 0.713971397139714,
+        "clear_road_spoof": 0.5938759065269944,
+        "drift_congestion": 0.6325024925224327,
+        "replay_stale": 0.583699179232678
+      },
+      "grid": {
+        "congestion_spoof": 0.45768719539211344,
+        "clear_road_spoof": 0.5134838851129139,
+        "drift_congestion": 0.4383750286894652,
+        "replay_stale": 0.4913245873889124
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-5",
+      "seed": 6,
+      "gradient": {
+        "congestion_spoof": 0.6843019888009269,
+        "clear_road_spoof": 0.5718856228754249,
+        "drift_congestion": 0.6127960116327379,
+        "replay_stale": 0.5880077369439072
+      },
+      "grid": {
+        "congestion_spoof": 0.41729323308270677,
+        "clear_road_spoof": 0.5322749112178817,
+        "drift_congestion": 0.37002457002457,
+        "replay_stale": 0.48467846353042726
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-5",
+      "seed": 7,
+      "gradient": {
+        "congestion_spoof": 0.6770339465200076,
+        "clear_road_spoof": 0.6577437858508605,
+        "drift_congestion": 0.6122696902206924,
+        "replay_stale": 0.5823216995447648
+      },
+      "grid": {
+        "congestion_spoof": 0.36805721096543503,
+        "clear_road_spoof": 0.5616237706633187,
+        "drift_congestion": 0.3545787545787546,
+        "replay_stale": 0.48774302620456467
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-5",
+      "seed": 8,
+      "gradient": {
+        "congestion_spoof": 0.6825366596838698,
+        "clear_road_spoof": 0.5921853524445317,
+        "drift_congestion": 0.6338424437299035,
+        "replay_stale": 0.5887528691660291
+      },
+      "grid": {
+        "congestion_spoof": 0.3988684582743989,
+        "clear_road_spoof": 0.5221612494723512,
+        "drift_congestion": 0.35629106838646873,
+        "replay_stale": 0.47473002159827216
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-6",
+      "seed": 4,
+      "gradient": {
+        "congestion_spoof": 0.7521270561542824,
+        "clear_road_spoof": 0.6131656804733728,
+        "drift_congestion": 0.6489675516224189,
+        "replay_stale": 0.575353871773522
+      },
+      "grid": {
+        "congestion_spoof": 0.5162463076573506,
+        "clear_road_spoof": 0.5578097301556038,
+        "drift_congestion": 0.45592851968123643,
+        "replay_stale": 0.5238303454306953
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-6",
+      "seed": 5,
+      "gradient": {
+        "congestion_spoof": 0.7718832891246684,
+        "clear_road_spoof": 0.601187057246793,
+        "drift_congestion": 0.6338514680483592,
+        "replay_stale": 0.5864184472181088
+      },
+      "grid": {
+        "congestion_spoof": 0.49801448259752396,
+        "clear_road_spoof": 0.5797797797797798,
+        "drift_congestion": 0.4480118547789578,
+        "replay_stale": 0.49298043728423474
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-6",
+      "seed": 6,
+      "gradient": {
+        "congestion_spoof": 0.7869955156950673,
+        "clear_road_spoof": 0.6018774157923799,
+        "drift_congestion": 0.661606578115117,
+        "replay_stale": 0.5819928974305411
+      },
+      "grid": {
+        "congestion_spoof": 0.5615127919911013,
+        "clear_road_spoof": 0.5615533980582524,
+        "drift_congestion": 0.5076524605603956,
+        "replay_stale": 0.5343277034437377
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-6",
+      "seed": 7,
+      "gradient": {
+        "congestion_spoof": 0.7727806022682832,
+        "clear_road_spoof": 0.6373190561173905,
+        "drift_congestion": 0.659753726506805,
+        "replay_stale": 0.565093304061471
+      },
+      "grid": {
+        "congestion_spoof": 0.46184538653366586,
+        "clear_road_spoof": 0.564135842526498,
+        "drift_congestion": 0.4177640072295378,
+        "replay_stale": 0.4779358572462021
+      }
+    },
+    {
+      "task": "masking",
+      "stream": "ngsim-6",
+      "seed": 8,
+      "gradient": {
+        "congestion_spoof": 0.7482070168637333,
+        "clear_road_spoof": 0.6091575091575091,
+        "drift_congestion": 0.6447567567567568,
+        "replay_stale": 0.5577167019027485
+      },
+      "grid": {
+        "congestion_spoof": 0.4536834427425237,
+        "clear_road_spoof": 0.5137535196014729,
+        "drift_congestion": 0.4110147883732789,
+        "replay_stale": 0.4844776795830501
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "isolation_forest",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.354501402703392,
+          "adaptive": 0.35354310565361985,
+          "worst_case": 0.35354310565361985
+        },
+        "replay_stale": {
+          "static": 0.45448864819829204,
+          "adaptive": 0.4515183246073298,
+          "worst_case": 0.4515183246073298
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4450037754845205,
+          "adaptive": 0.4437720625315179,
+          "worst_case": 0.4437720625315179
+        },
+        "replay_stale": {
+          "static": 0.4939063502245029,
+          "adaptive": 0.49152178579094224,
+          "worst_case": 0.49152178579094224
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "isolation_forest",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3746800093088201,
+          "adaptive": 0.37292882147024503,
+          "worst_case": 0.37292882147024503
+        },
+        "replay_stale": {
+          "static": 0.45069835313737755,
+          "adaptive": 0.45084533500313084,
+          "worst_case": 0.45069835313737755
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.43478260869565216,
+          "adaptive": 0.4329400433421623,
+          "worst_case": 0.4329400433421623
+        },
+        "replay_stale": {
+          "static": 0.47891502436956984,
+          "adaptive": 0.4794229953330505,
+          "worst_case": 0.47891502436956984
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "isolation_forest",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3610842207163601,
+          "adaptive": 0.36046511627906974,
+          "worst_case": 0.36046511627906974
+        },
+        "replay_stale": {
+          "static": 0.4628996581540318,
+          "adaptive": 0.4628996581540318,
+          "worst_case": 0.4628996581540318
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4469111969111969,
+          "adaptive": 0.446751992272398,
+          "worst_case": 0.446751992272398
+        },
+        "replay_stale": {
+          "static": 0.49158801805498564,
+          "adaptive": 0.49158801805498564,
+          "worst_case": 0.49158801805498564
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "isolation_forest",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3950076636741844,
+          "adaptive": 0.38701126573889993,
+          "worst_case": 0.38701126573889993
+        },
+        "replay_stale": {
+          "static": 0.45914867863627196,
+          "adaptive": 0.45646010530579184,
+          "worst_case": 0.45646010530579184
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4654778235025149,
+          "adaptive": 0.4568925772245274,
+          "worst_case": 0.4568925772245274
+        },
+        "replay_stale": {
+          "static": 0.5047344586249486,
+          "adaptive": 0.5050672182006205,
+          "worst_case": 0.5047344586249486
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "isolation_forest",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.37400590774823905,
+          "adaptive": 0.37217787913340933,
+          "worst_case": 0.37217787913340933
+        },
+        "replay_stale": {
+          "static": 0.46251018744906275,
+          "adaptive": 0.45961970967082394,
+          "worst_case": 0.45961970967082394
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4620415790703107,
+          "adaptive": 0.4606741573033708,
+          "worst_case": 0.4606741573033708
+        },
+        "replay_stale": {
+          "static": 0.5004194630872483,
+          "adaptive": 0.5002103491796382,
+          "worst_case": 0.5002103491796382
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "autoencoder",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.11726147123088128,
+          "adaptive": 0.11691859406301221,
+          "worst_case": 0.11691859406301221
+        },
+        "replay_stale": {
+          "static": 0.2583796530234125,
+          "adaptive": 0.25426304237717373,
+          "worst_case": 0.25426304237717373
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4716947006691988,
+          "adaptive": 0.4714182344428365,
+          "worst_case": 0.4714182344428365
+        },
+        "replay_stale": {
+          "static": 0.5032151690024732,
+          "adaptive": 0.501404726491489,
+          "worst_case": 0.501404726491489
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "autoencoder",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.12920640633435307,
+          "adaptive": 0.13088816972312117,
+          "worst_case": 0.12920640633435307
+        },
+        "replay_stale": {
+          "static": 0.32834860910114166,
+          "adaptive": 0.3280797684142811,
+          "worst_case": 0.3280797684142811
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4817388205950472,
+          "adaptive": 0.482009262557891,
+          "worst_case": 0.4817388205950472
+        },
+        "replay_stale": {
+          "static": 0.5428156748911466,
+          "adaptive": 0.5425806451612903,
+          "worst_case": 0.5425806451612903
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "autoencoder",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.14044540229885058,
+          "adaptive": 0.14111310592459606,
+          "worst_case": 0.14044540229885058
+        },
+        "replay_stale": {
+          "static": 0.2682722863355076,
+          "adaptive": 0.26333445152633345,
+          "worst_case": 0.26333445152633345
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.48699084873497217,
+          "adaptive": 0.4872622891998565,
+          "worst_case": 0.48699084873497217
+        },
+        "replay_stale": {
+          "static": 0.5206109377566103,
+          "adaptive": 0.5179571663920922,
+          "worst_case": 0.5179571663920922
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "autoencoder",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.12143246682421378,
+          "adaptive": 0.12143246682421378,
+          "worst_case": 0.12143246682421378
+        },
+        "replay_stale": {
+          "static": 0.262901327954278,
+          "adaptive": 0.25880370682392584,
+          "worst_case": 0.25880370682392584
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.47849656667871343,
+          "adaptive": 0.47849656667871343,
+          "worst_case": 0.47849656667871343
+        },
+        "replay_stale": {
+          "static": 0.5250123823675087,
+          "adaptive": 0.5245738871421479,
+          "worst_case": 0.5245738871421479
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "autoencoder",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.11691859406301221,
+          "adaptive": 0.11726147123088128,
+          "worst_case": 0.11691859406301221
+        },
+        "replay_stale": {
+          "static": 0.2574991573980452,
+          "adaptive": 0.25661777103355254,
+          "worst_case": 0.25661777103355254
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4793239841783531,
+          "adaptive": 0.4793239841783531,
+          "worst_case": 0.4793239841783531
+        },
+        "replay_stale": {
+          "static": 0.511566424322538,
+          "adaptive": 0.5113354294224722,
+          "worst_case": 0.5113354294224722
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "lof",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.16691842900302115,
+          "adaptive": 0.16507056451612903,
+          "worst_case": 0.16507056451612903
+        },
+        "replay_stale": {
+          "static": 0.05917632946821272,
+          "adaptive": 0.040635091496232505,
+          "worst_case": 0.040635091496232505
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3871547848426461,
+          "adaptive": 0.38596040113139624,
+          "worst_case": 0.38596040113139624
+        },
+        "replay_stale": {
+          "static": 0.3473277355724377,
+          "adaptive": 0.33847391712484914,
+          "worst_case": 0.33847391712484914
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "lof",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.16574724172517552,
+          "adaptive": 0.16298342541436464,
+          "worst_case": 0.16298342541436464
+        },
+        "replay_stale": {
+          "static": 0.05452127659574468,
+          "adaptive": 0.03571428571428571,
+          "worst_case": 0.03571428571428571
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.38617677286742036,
+          "adaptive": 0.3851394780820157,
+          "worst_case": 0.3851394780820157
+        },
+        "replay_stale": {
+          "static": 0.35044435601538665,
+          "adaptive": 0.341743425443866,
+          "worst_case": 0.341743425443866
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "lof",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.17361978516112916,
+          "adaptive": 0.17087815861896422,
+          "worst_case": 0.17087815861896422
+        },
+        "replay_stale": {
+          "static": 0.06408049781543758,
+          "adaptive": 0.03784219001610306,
+          "worst_case": 0.03784219001610306
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3952034698303355,
+          "adaptive": 0.39376915219611847,
+          "worst_case": 0.39376915219611847
+        },
+        "replay_stale": {
+          "static": 0.3502585178311017,
+          "adaptive": 0.33853958083032976,
+          "worst_case": 0.33853958083032976
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "lof",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.17436026091319617,
+          "adaptive": 0.1704588309239472,
+          "worst_case": 0.1704588309239472
+        },
+        "replay_stale": {
+          "static": 0.05920789438591812,
+          "adaptive": 0.03933719520409538,
+          "worst_case": 0.03933719520409538
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.38895987733197035,
+          "adaptive": 0.38756715272448194,
+          "worst_case": 0.38756715272448194
+        },
+        "replay_stale": {
+          "static": 0.34471760797342194,
+          "adaptive": 0.33476050307733474,
+          "worst_case": 0.33476050307733474
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "lof",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.15833857772183763,
+          "adaptive": 0.15462227266994577,
+          "worst_case": 0.15462227266994577
+        },
+        "replay_stale": {
+          "static": 0.0578709848685957,
+          "adaptive": 0.03781681641410755,
+          "worst_case": 0.03781681641410755
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3800256081946223,
+          "adaptive": 0.3781081773904127,
+          "worst_case": 0.3781081773904127
+        },
+        "replay_stale": {
+          "static": 0.3438866074976818,
+          "adaptive": 0.3354649613642419,
+          "worst_case": 0.3354649613642419
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "mahalanobis",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.12677813825804843,
+          "adaptive": 0.12677813825804843,
+          "worst_case": 0.12677813825804843
+        },
+        "replay_stale": {
+          "static": 0.3816825528387899,
+          "adaptive": 0.3097244363470736,
+          "worst_case": 0.3097244363470736
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.2682340368688218,
+          "adaptive": 0.2682340368688218,
+          "worst_case": 0.2682340368688218
+        },
+        "replay_stale": {
+          "static": 0.4563342913995136,
+          "adaptive": 0.3846903949293028,
+          "worst_case": 0.3846903949293028
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "mahalanobis",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.14348894348894348,
+          "adaptive": 0.14348894348894348,
+          "worst_case": 0.14348894348894348
+        },
+        "replay_stale": {
+          "static": 0.370201286573978,
+          "adaptive": 0.3013636363636364,
+          "worst_case": 0.3013636363636364
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.25828877005347595,
+          "adaptive": 0.25828877005347595,
+          "worst_case": 0.25828877005347595
+        },
+        "replay_stale": {
+          "static": 0.4470952065385465,
+          "adaptive": 0.3759727626459144,
+          "worst_case": 0.3759727626459144
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "mahalanobis",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.1427863163113535,
+          "adaptive": 0.1427863163113535,
+          "worst_case": 0.1427863163113535
+        },
+        "replay_stale": {
+          "static": 0.3815816642576915,
+          "adaptive": 0.30906185802328234,
+          "worst_case": 0.30906185802328234
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.26545842217484006,
+          "adaptive": 0.26545842217484006,
+          "worst_case": 0.26545842217484006
+        },
+        "replay_stale": {
+          "static": 0.4531695547269138,
+          "adaptive": 0.3806278899975663,
+          "worst_case": 0.3806278899975663
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "mahalanobis",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.11892164273116654,
+          "adaptive": 0.11892164273116654,
+          "worst_case": 0.11892164273116654
+        },
+        "replay_stale": {
+          "static": 0.3694374475230898,
+          "adaptive": 0.29777365491651203,
+          "worst_case": 0.29777365491651203
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.23737916219119226,
+          "adaptive": 0.23737916219119226,
+          "worst_case": 0.23737916219119226
+        },
+        "replay_stale": {
+          "static": 0.4468604393166186,
+          "adaptive": 0.37284800787014266,
+          "worst_case": 0.37284800787014266
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "mahalanobis",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.13359528487229863,
+          "adaptive": 0.13359528487229863,
+          "worst_case": 0.13359528487229863
+        },
+        "replay_stale": {
+          "static": 0.37415661418932733,
+          "adaptive": 0.30665163472378804,
+          "worst_case": 0.30665163472378804
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.27225130890052357,
+          "adaptive": 0.27225130890052357,
+          "worst_case": 0.27225130890052357
+        },
+        "replay_stale": {
+          "static": 0.45513654096228867,
+          "adaptive": 0.38936781609195403,
+          "worst_case": 0.38936781609195403
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "ewma_residual",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.11865035224323323,
+          "adaptive": 0.11865035224323323,
+          "worst_case": 0.11865035224323323
+        },
+        "replay_stale": {
+          "static": 0.2518518518518518,
+          "adaptive": 0.2518518518518518,
+          "worst_case": 0.2518518518518518
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.49426799473783123,
+          "adaptive": 0.49426799473783123,
+          "worst_case": 0.49426799473783123
+        },
+        "replay_stale": {
+          "static": 0.5525885558583107,
+          "adaptive": 0.5525885558583107,
+          "worst_case": 0.5525885558583107
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "ewma_residual",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.12347052280311457,
+          "adaptive": 0.12347052280311457,
+          "worst_case": 0.12347052280311457
+        },
+        "replay_stale": {
+          "static": 0.25603032391454167,
+          "adaptive": 0.25603032391454167,
+          "worst_case": 0.25603032391454167
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5044398261855281,
+          "adaptive": 0.5044398261855281,
+          "worst_case": 0.5044398261855281
+        },
+        "replay_stale": {
+          "static": 0.5628873496172074,
+          "adaptive": 0.5628873496172074,
+          "worst_case": 0.5628873496172074
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "ewma_residual",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.11500649230198479,
+          "adaptive": 0.11500649230198479,
+          "worst_case": 0.11500649230198479
+        },
+        "replay_stale": {
+          "static": 0.24611667241974455,
+          "adaptive": 0.24611667241974455,
+          "worst_case": 0.24611667241974455
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5018882175226587,
+          "adaptive": 0.5018882175226587,
+          "worst_case": 0.5018882175226587
+        },
+        "replay_stale": {
+          "static": 0.5597667638483965,
+          "adaptive": 0.5597667638483965,
+          "worst_case": 0.5597667638483965
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "ewma_residual",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.12065136935603257,
+          "adaptive": 0.12065136935603257,
+          "worst_case": 0.12065136935603257
+        },
+        "replay_stale": {
+          "static": 0.23955624891662333,
+          "adaptive": 0.23955624891662333,
+          "worst_case": 0.23955624891662333
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4994358781496803,
+          "adaptive": 0.4994358781496803,
+          "worst_case": 0.4994358781496803
+        },
+        "replay_stale": {
+          "static": 0.5472146118721462,
+          "adaptive": 0.5472146118721462,
+          "worst_case": 0.5472146118721462
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-1",
+      "model": "ewma_residual",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.11967395331604298,
+          "adaptive": 0.11967395331604298,
+          "worst_case": 0.11967395331604298
+        },
+        "replay_stale": {
+          "static": 0.2372351510941299,
+          "adaptive": 0.2372351510941299,
+          "worst_case": 0.2372351510941299
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4937665281450699,
+          "adaptive": 0.4937665281450699,
+          "worst_case": 0.4937665281450699
+        },
+        "replay_stale": {
+          "static": 0.5442201834862386,
+          "adaptive": 0.5442201834862386,
+          "worst_case": 0.5442201834862386
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "isolation_forest",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.4080625257095845,
+          "adaptive": 0.40165631469979296,
+          "worst_case": 0.40165631469979296
+        },
+        "replay_stale": {
+          "static": 0.4576175193505758,
+          "adaptive": 0.4508825786646201,
+          "worst_case": 0.4508825786646201
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4685980122647494,
+          "adaptive": 0.4627817949808592,
+          "worst_case": 0.4627817949808592
+        },
+        "replay_stale": {
+          "static": 0.5057115198451113,
+          "adaptive": 0.5009854158454868,
+          "worst_case": 0.5009854158454868
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "isolation_forest",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.40231259968102073,
+          "adaptive": 0.3947633434038268,
+          "worst_case": 0.3947633434038268
+        },
+        "replay_stale": {
+          "static": 0.4391279181940961,
+          "adaptive": 0.4369290573372206,
+          "worst_case": 0.4369290573372206
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4481396799002286,
+          "adaptive": 0.4390346274921301,
+          "worst_case": 0.4390346274921301
+        },
+        "replay_stale": {
+          "static": 0.4828526890101325,
+          "adaptive": 0.4828397725044126,
+          "worst_case": 0.4828397725044126
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "isolation_forest",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3763823064770932,
+          "adaptive": 0.36896689270043875,
+          "worst_case": 0.36896689270043875
+        },
+        "replay_stale": {
+          "static": 0.4422613531047266,
+          "adaptive": 0.43549897023029394,
+          "worst_case": 0.43549897023029394
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.46238757154538024,
+          "adaptive": 0.45551894563426687,
+          "worst_case": 0.45551894563426687
+        },
+        "replay_stale": {
+          "static": 0.48575769084694265,
+          "adaptive": 0.48409352242238407,
+          "worst_case": 0.48409352242238407
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "isolation_forest",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3685493701747257,
+          "adaptive": 0.3611054247697032,
+          "worst_case": 0.3611054247697032
+        },
+        "replay_stale": {
+          "static": 0.44933258131227677,
+          "adaptive": 0.4475127671647437,
+          "worst_case": 0.4475127671647437
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.45157232704402517,
+          "adaptive": 0.4441629723453663,
+          "worst_case": 0.4441629723453663
+        },
+        "replay_stale": {
+          "static": 0.4992343032159265,
+          "adaptive": 0.4993262752646776,
+          "worst_case": 0.4992343032159265
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "isolation_forest",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.4020023103581055,
+          "adaptive": 0.3929756097560976,
+          "worst_case": 0.3929756097560976
+        },
+        "replay_stale": {
+          "static": 0.4435724962630792,
+          "adaptive": 0.44093303235515424,
+          "worst_case": 0.44093303235515424
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.46184982797004653,
+          "adaptive": 0.45281473899692937,
+          "worst_case": 0.45281473899692937
+        },
+        "replay_stale": {
+          "static": 0.4908814589665654,
+          "adaptive": 0.4919724770642202,
+          "worst_case": 0.4908814589665654
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "autoencoder",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.10034364261168385,
+          "adaptive": 0.10034364261168385,
+          "worst_case": 0.10034364261168385
+        },
+        "replay_stale": {
+          "static": 0.22050539192016738,
+          "adaptive": 0.21734924217994195,
+          "worst_case": 0.21734924217994195
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.45415887055621706,
+          "adaptive": 0.453973115535137,
+          "worst_case": 0.453973115535137
+        },
+        "replay_stale": {
+          "static": 0.4837327408347881,
+          "adaptive": 0.4836143811644925,
+          "worst_case": 0.4836143811644925
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "autoencoder",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.10486505071342617,
+          "adaptive": 0.10421324161650902,
+          "worst_case": 0.10421324161650902
+        },
+        "replay_stale": {
+          "static": 0.21560375526060213,
+          "adaptive": 0.21184103811841037,
+          "worst_case": 0.21184103811841037
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4563008130081301,
+          "adaptive": 0.45611657065401556,
+          "worst_case": 0.45611657065401556
+        },
+        "replay_stale": {
+          "static": 0.4921664820382972,
+          "adaptive": 0.49174078780177893,
+          "worst_case": 0.49174078780177893
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "autoencoder",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.09758620689655173,
+          "adaptive": 0.09758620689655173,
+          "worst_case": 0.09758620689655173
+        },
+        "replay_stale": {
+          "static": 0.22261597938144329,
+          "adaptive": 0.22003548959509597,
+          "worst_case": 0.22003548959509597
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4734777417704247,
+          "adaptive": 0.4732173319686114,
+          "worst_case": 0.4732173319686114
+        },
+        "replay_stale": {
+          "static": 0.505216566550743,
+          "adaptive": 0.5046758598827072,
+          "worst_case": 0.5046758598827072
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "autoencoder",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.08831168831168831,
+          "adaptive": 0.08764940239043825,
+          "worst_case": 0.08764940239043825
+        },
+        "replay_stale": {
+          "static": 0.197845249755142,
+          "adaptive": 0.19519372241294752,
+          "worst_case": 0.19519372241294752
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4610099622122982,
+          "adaptive": 0.46048109965635736,
+          "worst_case": 0.46048109965635736
+        },
+        "replay_stale": {
+          "static": 0.4873922757740185,
+          "adaptive": 0.48654708520179374,
+          "worst_case": 0.48654708520179374
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "autoencoder",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.10060292850990525,
+          "adaptive": 0.09896551724137931,
+          "worst_case": 0.09896551724137931
+        },
+        "replay_stale": {
+          "static": 0.21412374473598964,
+          "adaptive": 0.21035546177568576,
+          "worst_case": 0.21035546177568576
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4650367584202428,
+          "adaptive": 0.4645117154096118,
+          "worst_case": 0.4645117154096118
+        },
+        "replay_stale": {
+          "static": 0.4945212005717008,
+          "adaptive": 0.49363057324840764,
+          "worst_case": 0.49363057324840764
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "lof",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.2922833740479954,
+          "adaptive": 0.2806712962962963,
+          "worst_case": 0.2806712962962963
+        },
+        "replay_stale": {
+          "static": 0.11065182829888712,
+          "adaptive": 0.08260729267505647,
+          "worst_case": 0.08260729267505647
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5270659590598938,
+          "adaptive": 0.5194330132601738,
+          "worst_case": 0.5194330132601738
+        },
+        "replay_stale": {
+          "static": 0.44387013406557907,
+          "adaptive": 0.43284552845528457,
+          "worst_case": 0.43284552845528457
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "lof",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.30053001002721674,
+          "adaptive": 0.28406132484813423,
+          "worst_case": 0.28406132484813423
+        },
+        "replay_stale": {
+          "static": 0.11022618668365722,
+          "adaptive": 0.07621209664342468,
+          "worst_case": 0.07621209664342468
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5280387996362534,
+          "adaptive": 0.5168779593707041,
+          "worst_case": 0.5168779593707041
+        },
+        "replay_stale": {
+          "static": 0.4428271065825651,
+          "adaptive": 0.4293398533007335,
+          "worst_case": 0.4293398533007335
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "lof",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.2985931668102211,
+          "adaptive": 0.2880254225046945,
+          "worst_case": 0.2880254225046945
+        },
+        "replay_stale": {
+          "static": 0.1061041866410994,
+          "adaptive": 0.08560814084962041,
+          "worst_case": 0.08560814084962041
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.538052559623272,
+          "adaptive": 0.5333943275388838,
+          "worst_case": 0.5333943275388838
+        },
+        "replay_stale": {
+          "static": 0.45944633317144246,
+          "adaptive": 0.4538361508452536,
+          "worst_case": 0.4538361508452536
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "lof",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.30650243483242623,
+          "adaptive": 0.292809702570026,
+          "worst_case": 0.292809702570026
+        },
+        "replay_stale": {
+          "static": 0.1123882503192848,
+          "adaptive": 0.07896019496344435,
+          "worst_case": 0.07896019496344435
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5340599455040872,
+          "adaptive": 0.5281240498631803,
+          "worst_case": 0.5281240498631803
+        },
+        "replay_stale": {
+          "static": 0.4489269001129579,
+          "adaptive": 0.4358014646053702,
+          "worst_case": 0.4358014646053702
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "lof",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.2931605471562275,
+          "adaptive": 0.2795355587808418,
+          "worst_case": 0.2795355587808418
+        },
+        "replay_stale": {
+          "static": 0.11512164096040706,
+          "adaptive": 0.08342764753435732,
+          "worst_case": 0.08342764753435732
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5305564001216175,
+          "adaptive": 0.5201532567049808,
+          "worst_case": 0.5201532567049808
+        },
+        "replay_stale": {
+          "static": 0.45093608779857974,
+          "adaptive": 0.439064023399415,
+          "worst_case": 0.439064023399415
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "mahalanobis",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.34496919917864477,
+          "adaptive": 0.34496919917864477,
+          "worst_case": 0.34496919917864477
+        },
+        "replay_stale": {
+          "static": 0.3725282485875706,
+          "adaptive": 0.28442879499217527,
+          "worst_case": 0.28442879499217527
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3555649063749211,
+          "adaptive": 0.3555649063749211,
+          "worst_case": 0.3555649063749211
+        },
+        "replay_stale": {
+          "static": 0.4586340921710161,
+          "adaptive": 0.37469186524239934,
+          "worst_case": 0.37469186524239934
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "mahalanobis",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3290710793531403,
+          "adaptive": 0.3290710793531403,
+          "worst_case": 0.3290710793531403
+        },
+        "replay_stale": {
+          "static": 0.35884656461374154,
+          "adaptive": 0.26901046810191587,
+          "worst_case": 0.26901046810191587
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.37109132325533234,
+          "adaptive": 0.37109132325533234,
+          "worst_case": 0.37109132325533234
+        },
+        "replay_stale": {
+          "static": 0.46411483253588515,
+          "adaptive": 0.3764079459348761,
+          "worst_case": 0.3764079459348761
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "mahalanobis",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3267998492272899,
+          "adaptive": 0.3267998492272899,
+          "worst_case": 0.3267998492272899
+        },
+        "replay_stale": {
+          "static": 0.366425674484218,
+          "adaptive": 0.2838709677419355,
+          "worst_case": 0.2838709677419355
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.36244725738396627,
+          "adaptive": 0.36244725738396627,
+          "worst_case": 0.36244725738396627
+        },
+        "replay_stale": {
+          "static": 0.4709772226304188,
+          "adaptive": 0.395112016293279,
+          "worst_case": 0.395112016293279
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "mahalanobis",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.33586050037907506,
+          "adaptive": 0.33586050037907506,
+          "worst_case": 0.33586050037907506
+        },
+        "replay_stale": {
+          "static": 0.3694951664876477,
+          "adaptive": 0.278968253968254,
+          "worst_case": 0.278968253968254
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.35785456858172565,
+          "adaptive": 0.35785456858172565,
+          "worst_case": 0.35785456858172565
+        },
+        "replay_stale": {
+          "static": 0.45792125396529204,
+          "adaptive": 0.36813643926788686,
+          "worst_case": 0.36813643926788686
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "mahalanobis",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3206798866855524,
+          "adaptive": 0.3206798866855524,
+          "worst_case": 0.3206798866855524
+        },
+        "replay_stale": {
+          "static": 0.37008290703827834,
+          "adaptive": 0.2873877391643889,
+          "worst_case": 0.2873877391643889
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.36821302267526523,
+          "adaptive": 0.36821302267526523,
+          "worst_case": 0.36821302267526523
+        },
+        "replay_stale": {
+          "static": 0.47000550357732523,
+          "adaptive": 0.3886178861788618,
+          "worst_case": 0.3886178861788618
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "ewma_residual",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.15585295612400474,
+          "adaptive": 0.15178268251273344,
+          "worst_case": 0.15178268251273344
+        },
+        "replay_stale": {
+          "static": 0.26793953858393,
+          "adaptive": 0.2618553408909468,
+          "worst_case": 0.2618553408909468
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4835543309798519,
+          "adaptive": 0.48058001035732784,
+          "worst_case": 0.48058001035732784
+        },
+        "replay_stale": {
+          "static": 0.5349849347171075,
+          "adaptive": 0.5323934206109433,
+          "worst_case": 0.5323934206109433
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "ewma_residual",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.15402924175450527,
+          "adaptive": 0.1502555366269165,
+          "worst_case": 0.1502555366269165
+        },
+        "replay_stale": {
+          "static": 0.25686305988120084,
+          "adaptive": 0.25068471081037536,
+          "worst_case": 0.25068471081037536
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.48942807625649914,
+          "adaptive": 0.4878472222222222,
+          "worst_case": 0.4878472222222222
+        },
+        "replay_stale": {
+          "static": 0.5385392123864019,
+          "adaptive": 0.5371120107962213,
+          "worst_case": 0.5371120107962213
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "ewma_residual",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.15486275838698746,
+          "adaptive": 0.14984709480122324,
+          "worst_case": 0.14984709480122324
+        },
+        "replay_stale": {
+          "static": 0.2626037013401404,
+          "adaptive": 0.25704225352112675,
+          "worst_case": 0.25704225352112675
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5055440055440056,
+          "adaptive": 0.5025177982288592,
+          "worst_case": 0.5025177982288592
+        },
+        "replay_stale": {
+          "static": 0.5512928849078925,
+          "adaptive": 0.5497036409822185,
+          "worst_case": 0.5497036409822185
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "ewma_residual",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.14795918367346939,
+          "adaptive": 0.14480408858603067,
+          "worst_case": 0.14480408858603067
+        },
+        "replay_stale": {
+          "static": 0.27005559968228754,
+          "adaptive": 0.266199649737303,
+          "worst_case": 0.266199649737303
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.49032480995162403,
+          "adaptive": 0.48753462603878117,
+          "worst_case": 0.48753462603878117
+        },
+        "replay_stale": {
+          "static": 0.545393634840871,
+          "adaptive": 0.543010752688172,
+          "worst_case": 0.543010752688172
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-2",
+      "model": "ewma_residual",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.16756756756756758,
+          "adaptive": 0.16197899017282277,
+          "worst_case": 0.16197899017282277
+        },
+        "replay_stale": {
+          "static": 0.2753577106518283,
+          "adaptive": 0.2693044033184429,
+          "worst_case": 0.2693044033184429
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5022207037922788,
+          "adaptive": 0.4984583761562179,
+          "worst_case": 0.4984583761562179
+        },
+        "replay_stale": {
+          "static": 0.545575959933222,
+          "adaptive": 0.5444202777313033,
+          "worst_case": 0.5444202777313033
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "isolation_forest",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.30825688073394497,
+          "adaptive": 0.28823529411764703,
+          "worst_case": 0.28823529411764703
+        },
+        "replay_stale": {
+          "static": 0.47984310307256484,
+          "adaptive": 0.45239179954441916,
+          "worst_case": 0.45239179954441916
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4236877523553163,
+          "adaptive": 0.4093886462882096,
+          "worst_case": 0.4093886462882096
+        },
+        "replay_stale": {
+          "static": 0.5268817204301075,
+          "adaptive": 0.5019883040935672,
+          "worst_case": 0.5019883040935672
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "isolation_forest",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3274470232088799,
+          "adaptive": 0.3147389969293756,
+          "worst_case": 0.3147389969293756
+        },
+        "replay_stale": {
+          "static": 0.46816889083351565,
+          "adaptive": 0.4524825881824309,
+          "worst_case": 0.4524825881824309
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.44263586243108427,
+          "adaptive": 0.43180005317734643,
+          "worst_case": 0.43180005317734643
+        },
+        "replay_stale": {
+          "static": 0.5228845724492074,
+          "adaptive": 0.5108045977011494,
+          "worst_case": 0.5108045977011494
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "isolation_forest",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.326597487711633,
+          "adaptive": 0.3146314631463146,
+          "worst_case": 0.3146314631463146
+        },
+        "replay_stale": {
+          "static": 0.47958725886047554,
+          "adaptive": 0.45962159667743424,
+          "worst_case": 0.45962159667743424
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.34734705711800523,
+          "adaptive": 0.3360607831677382,
+          "worst_case": 0.3360607831677382
+        },
+        "replay_stale": {
+          "static": 0.5152278452026563,
+          "adaptive": 0.49267139479905436,
+          "worst_case": 0.49267139479905436
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "isolation_forest",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.28516377649325625,
+          "adaptive": 0.27150865220570314,
+          "worst_case": 0.27150865220570314
+        },
+        "replay_stale": {
+          "static": 0.4861051731509192,
+          "adaptive": 0.45929847782925215,
+          "worst_case": 0.45929847782925215
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4272183449651047,
+          "adaptive": 0.4174219536757301,
+          "worst_case": 0.4174219536757301
+        },
+        "replay_stale": {
+          "static": 0.5273086203114719,
+          "adaptive": 0.5073479538774588,
+          "worst_case": 0.5073479538774588
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "isolation_forest",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3120363723378799,
+          "adaptive": 0.3026922144069852,
+          "worst_case": 0.3026922144069852
+        },
+        "replay_stale": {
+          "static": 0.4737631184407796,
+          "adaptive": 0.4536037028873705,
+          "worst_case": 0.4536037028873705
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.44098442993470616,
+          "adaptive": 0.43425386369394475,
+          "worst_case": 0.43425386369394475
+        },
+        "replay_stale": {
+          "static": 0.5223716111968261,
+          "adaptive": 0.5093139482053612,
+          "worst_case": 0.5093139482053612
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "autoencoder",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.06921597949156164,
+          "adaptive": 0.06797776827704147,
+          "worst_case": 0.06797776827704147
+        },
+        "replay_stale": {
+          "static": 0.24878899438093394,
+          "adaptive": 0.24572981366459629,
+          "worst_case": 0.24572981366459629
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.47744122008049145,
+          "adaptive": 0.4765740937036252,
+          "worst_case": 0.4765740937036252
+        },
+        "replay_stale": {
+          "static": 0.5264560334982871,
+          "adaptive": 0.5286916602907421,
+          "worst_case": 0.5264560334982871
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "autoencoder",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.07182795698924731,
+          "adaptive": 0.047473867595818814,
+          "worst_case": 0.047473867595818814
+        },
+        "replay_stale": {
+          "static": 0.22420281243810655,
+          "adaptive": 0.22420281243810655,
+          "worst_case": 0.22420281243810655
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5169803158122431,
+          "adaptive": 0.5063180827886711,
+          "worst_case": 0.5063180827886711
+        },
+        "replay_stale": {
+          "static": 0.5570906135717189,
+          "adaptive": 0.5572038203617151,
+          "worst_case": 0.5570906135717189
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "autoencoder",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.08703035448949267,
+          "adaptive": 0.08621788065406669,
+          "worst_case": 0.08621788065406669
+        },
+        "replay_stale": {
+          "static": 0.25821414766138384,
+          "adaptive": 0.25551684088269455,
+          "worst_case": 0.25551684088269455
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.48584706379383186,
+          "adaptive": 0.48562975486052407,
+          "worst_case": 0.48562975486052407
+        },
+        "replay_stale": {
+          "static": 0.5301757066462949,
+          "adaptive": 0.5313158398774182,
+          "worst_case": 0.5301757066462949
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "autoencoder",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.08366956891059672,
+          "adaptive": 0.082855321861058,
+          "worst_case": 0.082855321861058
+        },
+        "replay_stale": {
+          "static": 0.2467456770934525,
+          "adaptive": 0.2453820727202022,
+          "worst_case": 0.2453820727202022
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4943962782829351,
+          "adaptive": 0.49386373254337707,
+          "worst_case": 0.49386373254337707
+        },
+        "replay_stale": {
+          "static": 0.5350391445484056,
+          "adaptive": 0.5359126604098832,
+          "worst_case": 0.5350391445484056
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "autoencoder",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.07971168115327538,
+          "adaptive": 0.07889713679745493,
+          "worst_case": 0.07889713679745493
+        },
+        "replay_stale": {
+          "static": 0.22982216142270862,
+          "adaptive": 0.2287837309346891,
+          "worst_case": 0.2287837309346891
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.49370277078085645,
+          "adaptive": 0.49254044967430133,
+          "worst_case": 0.49254044967430133
+        },
+        "replay_stale": {
+          "static": 0.5249283667621777,
+          "adaptive": 0.524338827136834,
+          "worst_case": 0.524338827136834
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "lof",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3234610017056908,
+          "adaptive": 0.2870722433460076,
+          "worst_case": 0.2870722433460076
+        },
+        "replay_stale": {
+          "static": 0.15211075029909418,
+          "adaptive": 0.1111111111111111,
+          "worst_case": 0.1111111111111111
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5245363531921877,
+          "adaptive": 0.5079681274900398,
+          "worst_case": 0.5079681274900398
+        },
+        "replay_stale": {
+          "static": 0.44498522509994787,
+          "adaptive": 0.4259063709961281,
+          "worst_case": 0.4259063709961281
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "lof",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3195780328886131,
+          "adaptive": 0.2806349206349206,
+          "worst_case": 0.2806349206349206
+        },
+        "replay_stale": {
+          "static": 0.13562822719449225,
+          "adaptive": 0.10297723292469352,
+          "worst_case": 0.10297723292469352
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5368663594470046,
+          "adaptive": 0.5180863477246208,
+          "worst_case": 0.5180863477246208
+        },
+        "replay_stale": {
+          "static": 0.4584277496949625,
+          "adaptive": 0.44327176781002636,
+          "worst_case": 0.44327176781002636
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "lof",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3280406967781717,
+          "adaptive": 0.29116117850953205,
+          "worst_case": 0.29116117850953205
+        },
+        "replay_stale": {
+          "static": 0.150093808630394,
+          "adaptive": 0.11603265589716867,
+          "worst_case": 0.11603265589716867
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5252459016393443,
+          "adaptive": 0.5083734040789255,
+          "worst_case": 0.5083734040789255
+        },
+        "replay_stale": {
+          "static": 0.44533148212426243,
+          "adaptive": 0.43177046885934217,
+          "worst_case": 0.43177046885934217
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "lof",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3191555417572183,
+          "adaptive": 0.28181529673119643,
+          "worst_case": 0.28181529673119643
+        },
+        "replay_stale": {
+          "static": 0.14525522439191504,
+          "adaptive": 0.11095603628750872,
+          "worst_case": 0.11095603628750872
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.522985664854177,
+          "adaptive": 0.5032559692770079,
+          "worst_case": 0.5032559692770079
+        },
+        "replay_stale": {
+          "static": 0.4533426183844011,
+          "adaptive": 0.43933274802458294,
+          "worst_case": 0.43933274802458294
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "lof",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3218817703497369,
+          "adaptive": 0.28336235554851985,
+          "worst_case": 0.28336235554851985
+        },
+        "replay_stale": {
+          "static": 0.1437863745292708,
+          "adaptive": 0.10816468946266573,
+          "worst_case": 0.10816468946266573
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.529431108188096,
+          "adaptive": 0.5115659843567981,
+          "worst_case": 0.5115659843567981
+        },
+        "replay_stale": {
+          "static": 0.4555246699096595,
+          "adaptive": 0.44086209917645,
+          "worst_case": 0.44086209917645
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "mahalanobis",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.23126873126873126,
+          "adaptive": 0.2308268798401199,
+          "worst_case": 0.2308268798401199
+        },
+        "replay_stale": {
+          "static": 0.39938891313836755,
+          "adaptive": 0.3698786907759213,
+          "worst_case": 0.3698786907759213
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3185550082101806,
+          "adaptive": 0.3185550082101806,
+          "worst_case": 0.3185550082101806
+        },
+        "replay_stale": {
+          "static": 0.45251141552511415,
+          "adaptive": 0.4162044851700024,
+          "worst_case": 0.4162044851700024
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "mahalanobis",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.23544113971507125,
+          "adaptive": 0.23544113971507125,
+          "worst_case": 0.23544113971507125
+        },
+        "replay_stale": {
+          "static": 0.39142794664334135,
+          "adaptive": 0.34944237918215615,
+          "worst_case": 0.34944237918215615
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.32644058450510066,
+          "adaptive": 0.32644058450510066,
+          "worst_case": 0.32644058450510066
+        },
+        "replay_stale": {
+          "static": 0.462878093492209,
+          "adaptive": 0.4131340357755452,
+          "worst_case": 0.4131340357755452
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "mahalanobis",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.2321608040201005,
+          "adaptive": 0.23171651168635335,
+          "worst_case": 0.23171651168635335
+        },
+        "replay_stale": {
+          "static": 0.38456449834619627,
+          "adaptive": 0.3458576429404901,
+          "worst_case": 0.3458576429404901
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3197372022994799,
+          "adaptive": 0.3197372022994799,
+          "worst_case": 0.3197372022994799
+        },
+        "replay_stale": {
+          "static": 0.45170193192272307,
+          "adaptive": 0.40811339198435975,
+          "worst_case": 0.40811339198435975
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "mahalanobis",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.21477186791025965,
+          "adaptive": 0.21477186791025965,
+          "worst_case": 0.21477186791025965
+        },
+        "replay_stale": {
+          "static": 0.38223004178579284,
+          "adaptive": 0.3470997679814385,
+          "worst_case": 0.3470997679814385
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3041804180418042,
+          "adaptive": 0.3041804180418042,
+          "worst_case": 0.3041804180418042
+        },
+        "replay_stale": {
+          "static": 0.44675925925925924,
+          "adaptive": 0.4070622854340363,
+          "worst_case": 0.4070622854340363
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "mahalanobis",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.2378942140551279,
+          "adaptive": 0.2378942140551279,
+          "worst_case": 0.2378942140551279
+        },
+        "replay_stale": {
+          "static": 0.393879781420765,
+          "adaptive": 0.36033133916244825,
+          "worst_case": 0.36033133916244825
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.32109589041095893,
+          "adaptive": 0.32109589041095893,
+          "worst_case": 0.32109589041095893
+        },
+        "replay_stale": {
+          "static": 0.4449083739271631,
+          "adaptive": 0.40628066732090284,
+          "worst_case": 0.40628066732090284
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "ewma_residual",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.09854469854469855,
+          "adaptive": 0.09854469854469855,
+          "worst_case": 0.09854469854469855
+        },
+        "replay_stale": {
+          "static": 0.2216605094302936,
+          "adaptive": 0.2216605094302936,
+          "worst_case": 0.2216605094302936
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.490295358649789,
+          "adaptive": 0.490295358649789,
+          "worst_case": 0.490295358649789
+        },
+        "replay_stale": {
+          "static": 0.5399099467867376,
+          "adaptive": 0.5399099467867376,
+          "worst_case": 0.5399099467867376
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "ewma_residual",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.10902333264505472,
+          "adaptive": 0.10902333264505472,
+          "worst_case": 0.10902333264505472
+        },
+        "replay_stale": {
+          "static": 0.225881441301821,
+          "adaptive": 0.225881441301821,
+          "worst_case": 0.225881441301821
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5178346621905161,
+          "adaptive": 0.5178346621905161,
+          "worst_case": 0.5178346621905161
+        },
+        "replay_stale": {
+          "static": 0.5586614976535401,
+          "adaptive": 0.5586614976535401,
+          "worst_case": 0.5586614976535401
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "ewma_residual",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.1020746887966805,
+          "adaptive": 0.1020746887966805,
+          "worst_case": 0.1020746887966805
+        },
+        "replay_stale": {
+          "static": 0.21223373070158297,
+          "adaptive": 0.21223373070158297,
+          "worst_case": 0.21223373070158297
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.498530029399412,
+          "adaptive": 0.498530029399412,
+          "worst_case": 0.498530029399412
+        },
+        "replay_stale": {
+          "static": 0.5436734693877551,
+          "adaptive": 0.5436734693877551,
+          "worst_case": 0.5436734693877551
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "ewma_residual",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.10480530240265121,
+          "adaptive": 0.10480530240265121,
+          "worst_case": 0.10480530240265121
+        },
+        "replay_stale": {
+          "static": 0.23290845886442643,
+          "adaptive": 0.23290845886442643,
+          "worst_case": 0.23290845886442643
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5077503142019271,
+          "adaptive": 0.5077503142019271,
+          "worst_case": 0.5077503142019271
+        },
+        "replay_stale": {
+          "static": 0.5558049377678025,
+          "adaptive": 0.5558049377678025,
+          "worst_case": 0.5558049377678025
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-3",
+      "model": "ewma_residual",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.10879007238883144,
+          "adaptive": 0.10879007238883144,
+          "worst_case": 0.10879007238883144
+        },
+        "replay_stale": {
+          "static": 0.22756348129482457,
+          "adaptive": 0.22756348129482457,
+          "worst_case": 0.22756348129482457
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.5064143007360673,
+          "adaptive": 0.5064143007360673,
+          "worst_case": 0.5064143007360673
+        },
+        "replay_stale": {
+          "static": 0.5555100368701352,
+          "adaptive": 0.5555100368701352,
+          "worst_case": 0.5555100368701352
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "isolation_forest",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.30493273542600896,
+          "adaptive": 0.27882037533512066,
+          "worst_case": 0.27882037533512066
+        },
+        "replay_stale": {
+          "static": 0.4630606860158311,
+          "adaptive": 0.4456861868573983,
+          "worst_case": 0.4456861868573983
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.37894159583219084,
+          "adaptive": 0.3631827003049626,
+          "worst_case": 0.3631827003049626
+        },
+        "replay_stale": {
+          "static": 0.5050414519381582,
+          "adaptive": 0.4872495446265938,
+          "worst_case": 0.4872495446265938
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "isolation_forest",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.29621736814065,
+          "adaptive": 0.28287173971497714,
+          "worst_case": 0.28287173971497714
+        },
+        "replay_stale": {
+          "static": 0.4770402611534276,
+          "adaptive": 0.4665636724784816,
+          "worst_case": 0.4665636724784816
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3271812080536913,
+          "adaptive": 0.3179255918827508,
+          "worst_case": 0.3179255918827508
+        },
+        "replay_stale": {
+          "static": 0.5009966777408638,
+          "adaptive": 0.49101527403414197,
+          "worst_case": 0.49101527403414197
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "isolation_forest",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.31196336576989125,
+          "adaptive": 0.2917633410672854,
+          "worst_case": 0.2917633410672854
+        },
+        "replay_stale": {
+          "static": 0.44768327169893407,
+          "adaptive": 0.4399910932977065,
+          "worst_case": 0.4399910932977065
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.32880755608028334,
+          "adaptive": 0.30962343096234307,
+          "worst_case": 0.30962343096234307
+        },
+        "replay_stale": {
+          "static": 0.48549280177187154,
+          "adaptive": 0.477051774813475,
+          "worst_case": 0.477051774813475
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "isolation_forest",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.29520089285714285,
+          "adaptive": 0.2881165919282511,
+          "worst_case": 0.2881165919282511
+        },
+        "replay_stale": {
+          "static": 0.46438112199465714,
+          "adaptive": 0.4494995450409463,
+          "worst_case": 0.4494995450409463
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3014509920047379,
+          "adaptive": 0.2935397439714201,
+          "worst_case": 0.2935397439714201
+        },
+        "replay_stale": {
+          "static": 0.49772520473157417,
+          "adaptive": 0.4809479553903346,
+          "worst_case": 0.4809479553903346
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "isolation_forest",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.2990353697749196,
+          "adaptive": 0.2913513513513514,
+          "worst_case": 0.2913513513513514
+        },
+        "replay_stale": {
+          "static": 0.4535087719298246,
+          "adaptive": 0.43188471065075434,
+          "worst_case": 0.43188471065075434
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.42158968850698175,
+          "adaptive": 0.4157880508245472,
+          "worst_case": 0.4157880508245472
+        },
+        "replay_stale": {
+          "static": 0.49611370197646015,
+          "adaptive": 0.47832040164308537,
+          "worst_case": 0.47832040164308537
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "autoencoder",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.09090909090909091,
+          "adaptive": 0.08933002481389578,
+          "worst_case": 0.08933002481389578
+        },
+        "replay_stale": {
+          "static": 0.30053338237998894,
+          "adaptive": 0.30022075055187636,
+          "worst_case": 0.30022075055187636
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4879147890208931,
+          "adaptive": 0.4874948749487495,
+          "worst_case": 0.4874948749487495
+        },
+        "replay_stale": {
+          "static": 0.5405405405405406,
+          "adaptive": 0.5424536952136438,
+          "worst_case": 0.5405405405405406
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "autoencoder",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.06264649477945877,
+          "adaptive": 0.03373702422145329,
+          "worst_case": 0.03373702422145329
+        },
+        "replay_stale": {
+          "static": 0.2300953864123029,
+          "adaptive": 0.2294060370009737,
+          "worst_case": 0.2294060370009737
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4904853538593115,
+          "adaptive": 0.47680690399137,
+          "worst_case": 0.47680690399137
+        },
+        "replay_stale": {
+          "static": 0.5337001375515819,
+          "adaptive": 0.5335168075486534,
+          "worst_case": 0.5335168075486534
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "autoencoder",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.10560785918952108,
+          "adaptive": 0.10016420361247948,
+          "worst_case": 0.10016420361247948
+        },
+        "replay_stale": {
+          "static": 0.2991547225284822,
+          "adaptive": 0.29445365763773723,
+          "worst_case": 0.29445365763773723
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.47263071895424835,
+          "adaptive": 0.47104563126662574,
+          "worst_case": 0.47104563126662574
+        },
+        "replay_stale": {
+          "static": 0.5281985763825515,
+          "adaptive": 0.5302890812005155,
+          "worst_case": 0.5281985763825515
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "autoencoder",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.09837415105988886,
+          "adaptive": 0.09837415105988886,
+          "worst_case": 0.09837415105988886
+        },
+        "replay_stale": {
+          "static": 0.30365338718560675,
+          "adaptive": 0.29646017699115046,
+          "worst_case": 0.29646017699115046
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.47075664621676894,
+          "adaptive": 0.47114203847728203,
+          "worst_case": 0.47075664621676894
+        },
+        "replay_stale": {
+          "static": 0.5290793072014586,
+          "adaptive": 0.5286975717439294,
+          "worst_case": 0.5286975717439294
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "autoencoder",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.09997942810121374,
+          "adaptive": 0.10037021801727684,
+          "worst_case": 0.09997942810121374
+        },
+        "replay_stale": {
+          "static": 0.2883617494440326,
+          "adaptive": 0.28645640074211504,
+          "worst_case": 0.28645640074211504
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.48632094732543896,
+          "adaptive": 0.48590110339190845,
+          "worst_case": 0.48590110339190845
+        },
+        "replay_stale": {
+          "static": 0.5354590434304562,
+          "adaptive": 0.5374400590188122,
+          "worst_case": 0.5354590434304562
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "lof",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.22804674457429047,
+          "adaptive": 0.18719043552519216,
+          "worst_case": 0.18719043552519216
+        },
+        "replay_stale": {
+          "static": 0.04961411245865491,
+          "adaptive": 0.02346368715083799,
+          "worst_case": 0.02346368715083799
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.49244135534317984,
+          "adaptive": 0.47583904410472677,
+          "worst_case": 0.47583904410472677
+        },
+        "replay_stale": {
+          "static": 0.4259634888438134,
+          "adaptive": 0.41515038989974007,
+          "worst_case": 0.41515038989974007
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "lof",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.219655114682739,
+          "adaptive": 0.1806672369546621,
+          "worst_case": 0.1806672369546621
+        },
+        "replay_stale": {
+          "static": 0.048091042584434654,
+          "adaptive": 0.026721098534050844,
+          "worst_case": 0.026721098534050844
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.483021483021483,
+          "adaptive": 0.46770523367757744,
+          "worst_case": 0.46770523367757744
+        },
+        "replay_stale": {
+          "static": 0.41755809664330507,
+          "adaptive": 0.4108168179292462,
+          "worst_case": 0.4108168179292462
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "lof",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.21708542713567838,
+          "adaptive": 0.17802122560766862,
+          "worst_case": 0.17802122560766862
+        },
+        "replay_stale": {
+          "static": 0.046614057625252336,
+          "adaptive": 0.024132170038982735,
+          "worst_case": 0.024132170038982735
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.48030407740152037,
+          "adaptive": 0.46223776223776225,
+          "worst_case": 0.46223776223776225
+        },
+        "replay_stale": {
+          "static": 0.4047136807217824,
+          "adaptive": 0.3970397779833488,
+          "worst_case": 0.3970397779833488
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "lof",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.2139378673383711,
+          "adaptive": 0.1790789248416367,
+          "worst_case": 0.1790789248416367
+        },
+        "replay_stale": {
+          "static": 0.04844036697247706,
+          "adaptive": 0.023782980304719436,
+          "worst_case": 0.023782980304719436
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4708333333333333,
+          "adaptive": 0.45554971067859024,
+          "worst_case": 0.45554971067859024
+        },
+        "replay_stale": {
+          "static": 0.40213785477331365,
+          "adaptive": 0.3933271547729379,
+          "worst_case": 0.3933271547729379
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "lof",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.21543624161073827,
+          "adaptive": 0.18001368925393565,
+          "worst_case": 0.18001368925393565
+        },
+        "replay_stale": {
+          "static": 0.05094374198277442,
+          "adaptive": 0.02561722665676629,
+          "worst_case": 0.02561722665676629
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4860461085110071,
+          "adaptive": 0.4694127957931639,
+          "worst_case": 0.4694127957931639
+        },
+        "replay_stale": {
+          "static": 0.42507813936385364,
+          "adaptive": 0.4139974078874283,
+          "worst_case": 0.4139974078874283
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "mahalanobis",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.243680485338726,
+          "adaptive": 0.243680485338726,
+          "worst_case": 0.243680485338726
+        },
+        "replay_stale": {
+          "static": 0.3911970382558618,
+          "adaptive": 0.25193315041157394,
+          "worst_case": 0.25193315041157394
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3196448390677026,
+          "adaptive": 0.3196448390677026,
+          "worst_case": 0.3196448390677026
+        },
+        "replay_stale": {
+          "static": 0.5044322498944702,
+          "adaptive": 0.37125129265770423,
+          "worst_case": 0.37125129265770423
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "mahalanobis",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.2256331542594014,
+          "adaptive": 0.22472485282825697,
+          "worst_case": 0.22472485282825697
+        },
+        "replay_stale": {
+          "static": 0.38682957133982193,
+          "adaptive": 0.27121999505073,
+          "worst_case": 0.27121999505073
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.31265508684863524,
+          "adaptive": 0.3117241379310345,
+          "worst_case": 0.3117241379310345
+        },
+        "replay_stale": {
+          "static": 0.4902542372881356,
+          "adaptive": 0.3844195519348269,
+          "worst_case": 0.3844195519348269
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "mahalanobis",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.26375805651958356,
+          "adaptive": 0.26375805651958356,
+          "worst_case": 0.26375805651958356
+        },
+        "replay_stale": {
+          "static": 0.39402737453338865,
+          "adaptive": 0.2882181110029211,
+          "worst_case": 0.2882181110029211
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.34123739438539114,
+          "adaptive": 0.34123739438539114,
+          "worst_case": 0.34123739438539114
+        },
+        "replay_stale": {
+          "static": 0.5062699256110521,
+          "adaptive": 0.4084400904295403,
+          "worst_case": 0.4084400904295403
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "mahalanobis",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.24253075571177504,
+          "adaptive": 0.24253075571177504,
+          "worst_case": 0.24253075571177504
+        },
+        "replay_stale": {
+          "static": 0.39559983395599835,
+          "adaptive": 0.26673252654976537,
+          "worst_case": 0.26673252654976537
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3321477428180575,
+          "adaptive": 0.3321477428180575,
+          "worst_case": 0.3321477428180575
+        },
+        "replay_stale": {
+          "static": 0.49646605268794175,
+          "adaptive": 0.3758354755784062,
+          "worst_case": 0.3758354755784062
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "mahalanobis",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.22619647355163727,
+          "adaptive": 0.22619647355163727,
+          "worst_case": 0.22619647355163727
+        },
+        "replay_stale": {
+          "static": 0.38016528925619836,
+          "adaptive": 0.2603346456692913,
+          "worst_case": 0.2603346456692913
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.32256282794808067,
+          "adaptive": 0.32256282794808067,
+          "worst_case": 0.32256282794808067
+        },
+        "replay_stale": {
+          "static": 0.506193934216147,
+          "adaptive": 0.39221710189452125,
+          "worst_case": 0.39221710189452125
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "ewma_residual",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.08159866777685262,
+          "adaptive": 0.06345870981298592,
+          "worst_case": 0.06345870981298592
+        },
+        "replay_stale": {
+          "static": 0.1264484651351901,
+          "adaptive": 0.11379451494064674,
+          "worst_case": 0.11379451494064674
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4909549852755574,
+          "adaptive": 0.48392554991539766,
+          "worst_case": 0.48392554991539766
+        },
+        "replay_stale": {
+          "static": 0.5124069478908189,
+          "adaptive": 0.5069545360182687,
+          "worst_case": 0.5069545360182687
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "ewma_residual",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.07928228666805759,
+          "adaptive": 0.06474668908976246,
+          "worst_case": 0.06474668908976246
+        },
+        "replay_stale": {
+          "static": 0.14619412001610954,
+          "adaptive": 0.1330358953559116,
+          "worst_case": 0.1330358953559116
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.487363100252738,
+          "adaptive": 0.4822485207100592,
+          "worst_case": 0.4822485207100592
+        },
+        "replay_stale": {
+          "static": 0.5118012422360249,
+          "adaptive": 0.5062344139650873,
+          "worst_case": 0.5062344139650873
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "ewma_residual",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.08300477277443453,
+          "adaptive": 0.06534031413612565,
+          "worst_case": 0.06534031413612565
+        },
+        "replay_stale": {
+          "static": 0.13071630918656416,
+          "adaptive": 0.12121212121212122,
+          "worst_case": 0.12121212121212122
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4711578947368421,
+          "adaptive": 0.4642706131078224,
+          "worst_case": 0.4642706131078224
+        },
+        "replay_stale": {
+          "static": 0.4927476170741815,
+          "adaptive": 0.4890920423852067,
+          "worst_case": 0.4890920423852067
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "ewma_residual",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.0771959107031087,
+          "adaptive": 0.059789473684210524,
+          "worst_case": 0.059789473684210524
+        },
+        "replay_stale": {
+          "static": 0.14193548387096774,
+          "adaptive": 0.12873096446700508,
+          "worst_case": 0.12873096446700508
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4683357879234168,
+          "adaptive": 0.4623519458544839,
+          "worst_case": 0.4623519458544839
+        },
+        "replay_stale": {
+          "static": 0.49183040330920375,
+          "adaptive": 0.48609381486093817,
+          "worst_case": 0.48609381486093817
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-4",
+      "model": "ewma_residual",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.08690228690228691,
+          "adaptive": 0.06761864762704746,
+          "worst_case": 0.06761864762704746
+        },
+        "replay_stale": {
+          "static": 0.14849094567404428,
+          "adaptive": 0.1361150496252785,
+          "worst_case": 0.1361150496252785
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.48548590660496427,
+          "adaptive": 0.479492600422833,
+          "worst_case": 0.479492600422833
+        },
+        "replay_stale": {
+          "static": 0.5166082112646998,
+          "adaptive": 0.5120992761116856,
+          "worst_case": 0.5120992761116856
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "isolation_forest",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.2815091210613599,
+          "adaptive": 0.2699180155560227,
+          "worst_case": 0.2699180155560227
+        },
+        "replay_stale": {
+          "static": 0.44517664287021785,
+          "adaptive": 0.4273211567732116,
+          "worst_case": 0.4273211567732116
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.34688942624752694,
+          "adaptive": 0.33873473917869035,
+          "worst_case": 0.33873473917869035
+        },
+        "replay_stale": {
+          "static": 0.48052681091251176,
+          "adaptive": 0.4704732107938991,
+          "worst_case": 0.4704732107938991
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "isolation_forest",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3165698256862352,
+          "adaptive": 0.30762920426579166,
+          "worst_case": 0.30762920426579166
+        },
+        "replay_stale": {
+          "static": 0.4647811205188254,
+          "adaptive": 0.43259481787457754,
+          "worst_case": 0.43259481787457754
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3793395427603726,
+          "adaptive": 0.37094347732645605,
+          "worst_case": 0.37094347732645605
+        },
+        "replay_stale": {
+          "static": 0.4927162087405495,
+          "adaptive": 0.4697986577181208,
+          "worst_case": 0.4697986577181208
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "isolation_forest",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.28404040404040404,
+          "adaptive": 0.26785344649140963,
+          "worst_case": 0.26785344649140963
+        },
+        "replay_stale": {
+          "static": 0.4507092835338481,
+          "adaptive": 0.42217160212604404,
+          "worst_case": 0.42217160212604404
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3566905867454622,
+          "adaptive": 0.3423772609819121,
+          "worst_case": 0.3423772609819121
+        },
+        "replay_stale": {
+          "static": 0.4814204649460004,
+          "adaptive": 0.46088631984585743,
+          "worst_case": 0.46088631984585743
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "isolation_forest",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.2818985001027327,
+          "adaptive": 0.2729933110367893,
+          "worst_case": 0.2729933110367893
+        },
+        "replay_stale": {
+          "static": 0.4632459970887918,
+          "adaptive": 0.44671588112814686,
+          "worst_case": 0.44671588112814686
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.34467713787085513,
+          "adaptive": 0.33568904593639576,
+          "worst_case": 0.33568904593639576
+        },
+        "replay_stale": {
+          "static": 0.4959138187221397,
+          "adaptive": 0.4862881421398223,
+          "worst_case": 0.4862881421398223
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "isolation_forest",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.2923763179237632,
+          "adaptive": 0.28588957055214725,
+          "worst_case": 0.28588957055214725
+        },
+        "replay_stale": {
+          "static": 0.45311942959001783,
+          "adaptive": 0.43461900282220134,
+          "worst_case": 0.43461900282220134
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.36127659574468085,
+          "adaptive": 0.35588865096359745,
+          "worst_case": 0.35588865096359745
+        },
+        "replay_stale": {
+          "static": 0.4909024745269287,
+          "adaptive": 0.4839638947570578,
+          "worst_case": 0.4839638947570578
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "autoencoder",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.1124956732433368,
+          "adaptive": 0.11282228759300918,
+          "worst_case": 0.1124956732433368
+        },
+        "replay_stale": {
+          "static": 0.2258012038392712,
+          "adaptive": 0.22117109770021204,
+          "worst_case": 0.22117109770021204
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.48300720906282185,
+          "adaptive": 0.48325605358062856,
+          "worst_case": 0.48300720906282185
+        },
+        "replay_stale": {
+          "static": 0.5067642845774312,
+          "adaptive": 0.5079467009150747,
+          "worst_case": 0.5067642845774312
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "autoencoder",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.11390635918937805,
+          "adaptive": 0.11258741258741259,
+          "worst_case": 0.11258741258741259
+        },
+        "replay_stale": {
+          "static": 0.29474016743010584,
+          "adaptive": 0.2939317319848293,
+          "worst_case": 0.2939317319848293
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.47804878048780486,
+          "adaptive": 0.47804878048780486,
+          "worst_case": 0.47804878048780486
+        },
+        "replay_stale": {
+          "static": 0.5315415019762846,
+          "adaptive": 0.5313092979127134,
+          "worst_case": 0.5313092979127134
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "autoencoder",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.11306446053085142,
+          "adaptive": 0.11403962101636521,
+          "worst_case": 0.11306446053085142
+        },
+        "replay_stale": {
+          "static": 0.2395883582569545,
+          "adaptive": 0.23333871228013556,
+          "worst_case": 0.23333871228013556
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.45777318166149605,
+          "adaptive": 0.45819686260989484,
+          "worst_case": 0.45777318166149605
+        },
+        "replay_stale": {
+          "static": 0.4946918079543654,
+          "adaptive": 0.49385082255230794,
+          "worst_case": 0.49385082255230794
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "autoencoder",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.10029601253700157,
+          "adaptive": 0.09797768479776849,
+          "worst_case": 0.09797768479776849
+        },
+        "replay_stale": {
+          "static": 0.23291221250404923,
+          "adaptive": 0.2280331330193276,
+          "worst_case": 0.2280331330193276
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.47391228982492634,
+          "adaptive": 0.4724054147865325,
+          "worst_case": 0.4724054147865325
+        },
+        "replay_stale": {
+          "static": 0.5053968253968254,
+          "adaptive": 0.506252003847387,
+          "worst_case": 0.5053968253968254
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "autoencoder",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.10650887573964497,
+          "adaptive": 0.1061792863359443,
+          "worst_case": 0.1061792863359443
+        },
+        "replay_stale": {
+          "static": 0.22135033513160046,
+          "adaptive": 0.21756225425950196,
+          "worst_case": 0.21756225425950196
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4755147949472227,
+          "adaptive": 0.47506925207756234,
+          "worst_case": 0.47506925207756234
+        },
+        "replay_stale": {
+          "static": 0.5039043824701195,
+          "adaptive": 0.5054662379421222,
+          "worst_case": 0.5039043824701195
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "lof",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.0419024315644594,
+          "adaptive": 0.03559374041116907,
+          "worst_case": 0.03559374041116907
+        },
+        "replay_stale": {
+          "static": 0.04130335016062414,
+          "adaptive": 0.028030186354535653,
+          "worst_case": 0.028030186354535653
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3963718820861678,
+          "adaptive": 0.3929707620057567,
+          "worst_case": 0.3929707620057567
+        },
+        "replay_stale": {
+          "static": 0.40487804878048783,
+          "adaptive": 0.3971826672791303,
+          "worst_case": 0.3971826672791303
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "lof",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.039269406392694065,
+          "adaptive": 0.036280487804878046,
+          "worst_case": 0.036280487804878046
+        },
+        "replay_stale": {
+          "static": 0.03897092403714416,
+          "adaptive": 0.028466483011937556,
+          "worst_case": 0.028466483011937556
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.39042745334136064,
+          "adaptive": 0.3887884267631103,
+          "worst_case": 0.3887884267631103
+        },
+        "replay_stale": {
+          "static": 0.3911921032649962,
+          "adaptive": 0.3872146118721461,
+          "worst_case": 0.3872146118721461
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "lof",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.038808250572956456,
+          "adaptive": 0.03098634759932505,
+          "worst_case": 0.03098634759932505
+        },
+        "replay_stale": {
+          "static": 0.042098840756558877,
+          "adaptive": 0.02886977886977887,
+          "worst_case": 0.02886977886977887
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.37646704784832985,
+          "adaptive": 0.37254901960784315,
+          "worst_case": 0.37254901960784315
+        },
+        "replay_stale": {
+          "static": 0.384779299847793,
+          "adaptive": 0.37775061124694376,
+          "worst_case": 0.37775061124694376
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "lof",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.036207425590671985,
+          "adaptive": 0.031374961550292214,
+          "worst_case": 0.031374961550292214
+        },
+        "replay_stale": {
+          "static": 0.03951600551386123,
+          "adaptive": 0.026214340786430222,
+          "worst_case": 0.026214340786430222
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3917245545152522,
+          "adaptive": 0.3892921960072595,
+          "worst_case": 0.3892921960072595
+        },
+        "replay_stale": {
+          "static": 0.3988430506926473,
+          "adaptive": 0.39432321074317106,
+          "worst_case": 0.39432321074317106
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "lof",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.039341262580054895,
+          "adaptive": 0.034546010394374806,
+          "worst_case": 0.034546010394374806
+        },
+        "replay_stale": {
+          "static": 0.045005321575186254,
+          "adaptive": 0.0324407039020658,
+          "worst_case": 0.0324407039020658
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.39011899382437115,
+          "adaptive": 0.38817674558890064,
+          "worst_case": 0.38817674558890064
+        },
+        "replay_stale": {
+          "static": 0.39484457922668686,
+          "adaptive": 0.39008817269686835,
+          "worst_case": 0.39008817269686835
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "mahalanobis",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.15723419370116032,
+          "adaptive": 0.1489058039961941,
+          "worst_case": 0.1489058039961941
+        },
+        "replay_stale": {
+          "static": 0.3937908496732026,
+          "adaptive": 0.25920994229915667,
+          "worst_case": 0.25920994229915667
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.20897018291155098,
+          "adaptive": 0.20040281973816718,
+          "worst_case": 0.20040281973816718
+        },
+        "replay_stale": {
+          "static": 0.44896212283329767,
+          "adaptive": 0.3083411433926898,
+          "worst_case": 0.3083411433926898
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "mahalanobis",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.30282258064516127,
+          "adaptive": 0.2997374267824682,
+          "worst_case": 0.2997374267824682
+        },
+        "replay_stale": {
+          "static": 0.44452234881682734,
+          "adaptive": 0.30864691753402723,
+          "worst_case": 0.30864691753402723
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3652136196052917,
+          "adaptive": 0.3637942261775559,
+          "worst_case": 0.3637942261775559
+        },
+        "replay_stale": {
+          "static": 0.5171731702931127,
+          "adaptive": 0.39015308233347124,
+          "worst_case": 0.39015308233347124
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "mahalanobis",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.15857760691975012,
+          "adaptive": 0.14834501087219135,
+          "worst_case": 0.14834501087219135
+        },
+        "replay_stale": {
+          "static": 0.39710144927536234,
+          "adaptive": 0.2593841312654529,
+          "worst_case": 0.2593841312654529
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.20100755667506298,
+          "adaptive": 0.19052444894856854,
+          "worst_case": 0.19052444894856854
+        },
+        "replay_stale": {
+          "static": 0.43489640130861507,
+          "adaptive": 0.28762541806020064,
+          "worst_case": 0.28762541806020064
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "mahalanobis",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3290931473122692,
+          "adaptive": 0.3290931473122692,
+          "worst_case": 0.3290931473122692
+        },
+        "replay_stale": {
+          "static": 0.4157847533632287,
+          "adaptive": 0.3081695966907963,
+          "worst_case": 0.3081695966907963
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.35924462011418534,
+          "adaptive": 0.3588842521414452,
+          "worst_case": 0.3588842521414452
+        },
+        "replay_stale": {
+          "static": 0.46911764705882353,
+          "adaptive": 0.36421725239616615,
+          "worst_case": 0.36421725239616615
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "mahalanobis",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3326555510370069,
+          "adaptive": 0.3316378433367243,
+          "worst_case": 0.3316378433367243
+        },
+        "replay_stale": {
+          "static": 0.42267119613802967,
+          "adaptive": 0.30977814297452755,
+          "worst_case": 0.30977814297452755
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.37101702313400264,
+          "adaptive": 0.3703056768558952,
+          "worst_case": 0.3703056768558952
+        },
+        "replay_stale": {
+          "static": 0.48655569782330343,
+          "adaptive": 0.3786407766990291,
+          "worst_case": 0.3786407766990291
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "ewma_residual",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.09574468085106383,
+          "adaptive": 0.005033255437713464,
+          "worst_case": 0.005033255437713464
+        },
+        "replay_stale": {
+          "static": 0.2389717549984132,
+          "adaptive": 0.12311855234229663,
+          "worst_case": 0.12311855234229663
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4698753462603878,
+          "adaptive": 0.4410310734463277,
+          "worst_case": 0.4410310734463277
+        },
+        "replay_stale": {
+          "static": 0.5304623602069771,
+          "adaptive": 0.4849948258020007,
+          "worst_case": 0.4849948258020007
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "ewma_residual",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.1087880333163352,
+          "adaptive": 0.003946896304269824,
+          "worst_case": 0.003946896304269824
+        },
+        "replay_stale": {
+          "static": 0.24980336636778355,
+          "adaptive": 0.12976970919482267,
+          "worst_case": 0.12976970919482267
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.47555096418732784,
+          "adaptive": 0.43556655471097755,
+          "worst_case": 0.43556655471097755
+        },
+        "replay_stale": {
+          "static": 0.5359867330016583,
+          "adaptive": 0.48486932599724897,
+          "worst_case": 0.48486932599724897
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "ewma_residual",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.09758602978941962,
+          "adaptive": 0.005385029617662897,
+          "worst_case": 0.005385029617662897
+        },
+        "replay_stale": {
+          "static": 0.24399494310998734,
+          "adaptive": 0.13306451612903225,
+          "worst_case": 0.13306451612903225
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4536366770079283,
+          "adaptive": 0.41582759229818056,
+          "worst_case": 0.41582759229818056
+        },
+        "replay_stale": {
+          "static": 0.5186170212765957,
+          "adaptive": 0.4710120068610635,
+          "worst_case": 0.4710120068610635
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "ewma_residual",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.09301527372575939,
+          "adaptive": 0.004310344827586207,
+          "worst_case": 0.004310344827586207
+        },
+        "replay_stale": {
+          "static": 0.2417721518987342,
+          "adaptive": 0.13212304589006554,
+          "worst_case": 0.13212304589006554
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4725331496469778,
+          "adaptive": 0.43754410726887794,
+          "worst_case": 0.43754410726887794
+        },
+        "replay_stale": {
+          "static": 0.5325365205843293,
+          "adaptive": 0.49007529089664614,
+          "worst_case": 0.49007529089664614
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-5",
+      "model": "ewma_residual",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.09378220542768807,
+          "adaptive": 0.0032385750269881253,
+          "worst_case": 0.0032385750269881253
+        },
+        "replay_stale": {
+          "static": 0.24759197852518552,
+          "adaptive": 0.1416610850636303,
+          "worst_case": 0.1416610850636303
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4695682330501127,
+          "adaptive": 0.4366347177848775,
+          "worst_case": 0.4366347177848775
+        },
+        "replay_stale": {
+          "static": 0.5356666666666666,
+          "adaptive": 0.49545688325047144,
+          "worst_case": 0.49545688325047144
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "isolation_forest",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.2898806893504198,
+          "adaptive": 0.2808738296923763,
+          "worst_case": 0.2808738296923763
+        },
+        "replay_stale": {
+          "static": 0.44036334913112163,
+          "adaptive": 0.3990208078335373,
+          "worst_case": 0.3990208078335373
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.36235508070015915,
+          "adaptive": 0.3551787351054079,
+          "worst_case": 0.3551787351054079
+        },
+        "replay_stale": {
+          "static": 0.4630681818181818,
+          "adaptive": 0.43187552565180826,
+          "worst_case": 0.43187552565180826
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "isolation_forest",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.27212625293239495,
+          "adaptive": 0.2501095050372317,
+          "worst_case": 0.2501095050372317
+        },
+        "replay_stale": {
+          "static": 0.4416844556568989,
+          "adaptive": 0.40153659522846746,
+          "worst_case": 0.40153659522846746
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.35761298815269854,
+          "adaptive": 0.33930972658000896,
+          "worst_case": 0.33930972658000896
+        },
+        "replay_stale": {
+          "static": 0.4643495531281033,
+          "adaptive": 0.4325889164598842,
+          "worst_case": 0.4325889164598842
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "isolation_forest",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3144708423326134,
+          "adaptive": 0.30540363159046163,
+          "worst_case": 0.30540363159046163
+        },
+        "replay_stale": {
+          "static": 0.43737807257120564,
+          "adaptive": 0.4037790100636681,
+          "worst_case": 0.4037790100636681
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3843937042784305,
+          "adaptive": 0.3778224904985468,
+          "worst_case": 0.3778224904985468
+        },
+        "replay_stale": {
+          "static": 0.4595404595404595,
+          "adaptive": 0.4289014912833438,
+          "worst_case": 0.4289014912833438
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "isolation_forest",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.27958871144169767,
+          "adaptive": 0.2715994683207798,
+          "worst_case": 0.2715994683207798
+        },
+        "replay_stale": {
+          "static": 0.43687216860350603,
+          "adaptive": 0.39689985723026716,
+          "worst_case": 0.39689985723026716
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3745774171737661,
+          "adaptive": 0.3679417122040073,
+          "worst_case": 0.3679417122040073
+        },
+        "replay_stale": {
+          "static": 0.46308995562726907,
+          "adaptive": 0.43024717218265607,
+          "worst_case": 0.43024717218265607
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "isolation_forest",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.30125345230507755,
+          "adaptive": 0.2860233665080052,
+          "worst_case": 0.2860233665080052
+        },
+        "replay_stale": {
+          "static": 0.4423337856173677,
+          "adaptive": 0.4133092804169172,
+          "worst_case": 0.4133092804169172
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3810577561407391,
+          "adaptive": 0.3688230008984726,
+          "worst_case": 0.3688230008984726
+        },
+        "replay_stale": {
+          "static": 0.4708457711442786,
+          "adaptive": 0.45437769120360877,
+          "worst_case": 0.45437769120360877
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "autoencoder",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.1051513542219862,
+          "adaptive": 0.10380868024800709,
+          "worst_case": 0.10380868024800709
+        },
+        "replay_stale": {
+          "static": 0.21480987324883255,
+          "adaptive": 0.19919246298788695,
+          "worst_case": 0.19919246298788695
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4586864406779661,
+          "adaptive": 0.45849523136700815,
+          "worst_case": 0.45849523136700815
+        },
+        "replay_stale": {
+          "static": 0.48814002944544416,
+          "adaptive": 0.48363636363636364,
+          "worst_case": 0.48363636363636364
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "autoencoder",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.09798681631925886,
+          "adaptive": 0.09730885760114062,
+          "worst_case": 0.09730885760114062
+        },
+        "replay_stale": {
+          "static": 0.21471571906354514,
+          "adaptive": 0.20148247978436656,
+          "worst_case": 0.20148247978436656
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4669260700389105,
+          "adaptive": 0.46654867256637167,
+          "worst_case": 0.46654867256637167
+        },
+        "replay_stale": {
+          "static": 0.4971381847914963,
+          "adaptive": 0.4932231404958678,
+          "worst_case": 0.4932231404958678
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "autoencoder",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.1136123812873725,
+          "adaptive": 0.11328056288478452,
+          "worst_case": 0.11328056288478452
+        },
+        "replay_stale": {
+          "static": 0.22622788159417892,
+          "adaptive": 0.21263122812864524,
+          "worst_case": 0.21263122812864524
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4790461160792565,
+          "adaptive": 0.47903140901912616,
+          "worst_case": 0.47903140901912616
+        },
+        "replay_stale": {
+          "static": 0.504457772734641,
+          "adaptive": 0.5013080444735121,
+          "worst_case": 0.5013080444735121
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "autoencoder",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.0969288123557607,
+          "adaptive": 0.09557647894830343,
+          "worst_case": 0.09557647894830343
+        },
+        "replay_stale": {
+          "static": 0.2216323822163238,
+          "adaptive": 0.21064930729427475,
+          "worst_case": 0.21064930729427475
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.47344354555047485,
+          "adaptive": 0.4728040837880655,
+          "worst_case": 0.4728040837880655
+        },
+        "replay_stale": {
+          "static": 0.49772874756651525,
+          "adaptive": 0.4954128440366973,
+          "worst_case": 0.4954128440366973
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "autoencoder",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.10832889362457823,
+          "adaptive": 0.10765677740273583,
+          "worst_case": 0.10765677740273583
+        },
+        "replay_stale": {
+          "static": 0.2046182369796056,
+          "adaptive": 0.2003716844061497,
+          "worst_case": 0.2003716844061497
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4952347334980586,
+          "adaptive": 0.4945249028611798,
+          "worst_case": 0.4945249028611798
+        },
+        "replay_stale": {
+          "static": 0.5055957867017775,
+          "adaptive": 0.5061993717969913,
+          "worst_case": 0.5055957867017775
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "lof",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.1079031787693205,
+          "adaptive": 0.0009243568017254661,
+          "worst_case": 0.0009243568017254661
+        },
+        "replay_stale": {
+          "static": 0.11587048061565268,
+          "adaptive": 0.05515587529976019,
+          "worst_case": 0.05515587529976019
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3949530516431925,
+          "adaptive": 0.35116804822908815,
+          "worst_case": 0.35116804822908815
+        },
+        "replay_stale": {
+          "static": 0.39899586532782044,
+          "adaptive": 0.37488762361402456,
+          "worst_case": 0.37488762361402456
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "lof",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.10945709281961472,
+          "adaptive": 0.00030873726458783575,
+          "worst_case": 0.00030873726458783575
+        },
+        "replay_stale": {
+          "static": 0.1111111111111111,
+          "adaptive": 0.05085765874210051,
+          "worst_case": 0.05085765874210051
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.40134857812958075,
+          "adaptive": 0.35703525158180177,
+          "worst_case": 0.35703525158180177
+        },
+        "replay_stale": {
+          "static": 0.4056603773584906,
+          "adaptive": 0.3801826073941027,
+          "worst_case": 0.3801826073941027
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "lof",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.11310304620317738,
+          "adaptive": 0.00030892801977139327,
+          "worst_case": 0.00030892801977139327
+        },
+        "replay_stale": {
+          "static": 0.12349615886360342,
+          "adaptive": 0.05644798078366611,
+          "worst_case": 0.05644798078366611
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4145486415425066,
+          "adaptive": 0.36585365853658536,
+          "worst_case": 0.36585365853658536
+        },
+        "replay_stale": {
+          "static": 0.42188879082082964,
+          "adaptive": 0.39365364466397246,
+          "worst_case": 0.39365364466397246
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "lof",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.11264334446218609,
+          "adaptive": 0.00030759766225776686,
+          "worst_case": 0.00030759766225776686
+        },
+        "replay_stale": {
+          "static": 0.11099811128868226,
+          "adaptive": 0.047747747747747746,
+          "worst_case": 0.047747747747747746
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4132303657292729,
+          "adaptive": 0.36363636363636365,
+          "worst_case": 0.36363636363636365
+        },
+        "replay_stale": {
+          "static": 0.40630989237800386,
+          "adaptive": 0.38175018698578905,
+          "worst_case": 0.38175018698578905
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "lof",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.11375507835171213,
+          "adaptive": 0.0,
+          "worst_case": 0.0
+        },
+        "replay_stale": {
+          "static": 0.12138728323699421,
+          "adaptive": 0.053309374064091045,
+          "worst_case": 0.053309374064091045
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.419973641821643,
+          "adaptive": 0.377687565779582,
+          "worst_case": 0.377687565779582
+        },
+        "replay_stale": {
+          "static": 0.42571344513092085,
+          "adaptive": 0.39874458227469733,
+          "worst_case": 0.39874458227469733
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "mahalanobis",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.33367577563180606,
+          "adaptive": 0.3329907502569373,
+          "worst_case": 0.3329907502569373
+        },
+        "replay_stale": {
+          "static": 0.3949546708711076,
+          "adaptive": 0.3651821862348178,
+          "worst_case": 0.3651821862348178
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.37433155080213903,
+          "adaptive": 0.37360677663843067,
+          "worst_case": 0.37360677663843067
+        },
+        "replay_stale": {
+          "static": 0.41834862385321103,
+          "adaptive": 0.3870020964360587,
+          "worst_case": 0.3870020964360587
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "mahalanobis",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.17111685328739593,
+          "adaptive": 0.15949147645189252,
+          "worst_case": 0.15949147645189252
+        },
+        "replay_stale": {
+          "static": 0.3881578947368421,
+          "adaptive": 0.2609170305676856,
+          "worst_case": 0.2609170305676856
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.17275362318840579,
+          "adaptive": 0.16102683780630106,
+          "worst_case": 0.16102683780630106
+        },
+        "replay_stale": {
+          "static": 0.4028556858745538,
+          "adaptive": 0.27832783278327833,
+          "worst_case": 0.27832783278327833
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "mahalanobis",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3228774571309076,
+          "adaptive": 0.32147341984093764,
+          "worst_case": 0.32147341984093764
+        },
+        "replay_stale": {
+          "static": 0.40197433366238894,
+          "adaptive": 0.3650112405477212,
+          "worst_case": 0.3650112405477212
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.3771532184950136,
+          "adaptive": 0.3771532184950136,
+          "worst_case": 0.3771532184950136
+        },
+        "replay_stale": {
+          "static": 0.42921440261865795,
+          "adaptive": 0.39176570458404075,
+          "worst_case": 0.39176570458404075
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "mahalanobis",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.326082452869277,
+          "adaptive": 0.3250414593698176,
+          "worst_case": 0.3250414593698176
+        },
+        "replay_stale": {
+          "static": 0.42117465224111283,
+          "adaptive": 0.3778894472361809,
+          "worst_case": 0.3778894472361809
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.39964317573595004,
+          "adaptive": 0.3985717473778175,
+          "worst_case": 0.3985717473778175
+        },
+        "replay_stale": {
+          "static": 0.4512902580516103,
+          "adaptive": 0.4063412599082186,
+          "worst_case": 0.4063412599082186
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "mahalanobis",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.3376139188069594,
+          "adaptive": 0.33726952558524964,
+          "worst_case": 0.33726952558524964
+        },
+        "replay_stale": {
+          "static": 0.3929140127388535,
+          "adaptive": 0.3770659049173638,
+          "worst_case": 0.3770659049173638
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.37225119020630243,
+          "adaptive": 0.37188208616780044,
+          "worst_case": 0.37188208616780044
+        },
+        "replay_stale": {
+          "static": 0.41306594996898904,
+          "adaptive": 0.3951561504142766,
+          "worst_case": 0.3951561504142766
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "ewma_residual",
+      "seed": 4,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.09439632313947321,
+          "adaptive": 0.09439632313947321,
+          "worst_case": 0.09439632313947321
+        },
+        "replay_stale": {
+          "static": 0.2391375367526952,
+          "adaptive": 0.2391375367526952,
+          "worst_case": 0.2391375367526952
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.46461044749509717,
+          "adaptive": 0.46461044749509717,
+          "worst_case": 0.46461044749509717
+        },
+        "replay_stale": {
+          "static": 0.5262072521051727,
+          "adaptive": 0.5262072521051727,
+          "worst_case": 0.5262072521051727
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "ewma_residual",
+      "seed": 5,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.09701887458105486,
+          "adaptive": 0.09701887458105486,
+          "worst_case": 0.09701887458105486
+        },
+        "replay_stale": {
+          "static": 0.23436988543371523,
+          "adaptive": 0.23436988543371523,
+          "worst_case": 0.23436988543371523
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4718460441910192,
+          "adaptive": 0.4718460441910192,
+          "worst_case": 0.4718460441910192
+        },
+        "replay_stale": {
+          "static": 0.5278592375366569,
+          "adaptive": 0.5278592375366569,
+          "worst_case": 0.5278592375366569
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "ewma_residual",
+      "seed": 6,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.08815719596388741,
+          "adaptive": 0.08815719596388741,
+          "worst_case": 0.08815719596388741
+        },
+        "replay_stale": {
+          "static": 0.2306684141546527,
+          "adaptive": 0.2306684141546527,
+          "worst_case": 0.2306684141546527
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4727532606753618,
+          "adaptive": 0.4727532606753618,
+          "worst_case": 0.4727532606753618
+        },
+        "replay_stale": {
+          "static": 0.5306122448979592,
+          "adaptive": 0.5306122448979592,
+          "worst_case": 0.5306122448979592
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "ewma_residual",
+      "seed": 7,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.09728586535072259,
+          "adaptive": 0.09728586535072259,
+          "worst_case": 0.09728586535072259
+        },
+        "replay_stale": {
+          "static": 0.22958346999016072,
+          "adaptive": 0.22958346999016072,
+          "worst_case": 0.22958346999016072
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.48140900195694714,
+          "adaptive": 0.48140900195694714,
+          "worst_case": 0.48140900195694714
+        },
+        "replay_stale": {
+          "static": 0.5344619105199516,
+          "adaptive": 0.5344619105199516,
+          "worst_case": 0.5344619105199516
+        }
+      }
+    },
+    {
+      "task": "ordering",
+      "stream": "ngsim-6",
+      "model": "ewma_residual",
+      "seed": 8,
+      "ideal": {
+        "congestion_spoof": {
+          "static": 0.1019690576652602,
+          "adaptive": 0.1019690576652602,
+          "worst_case": 0.1019690576652602
+        },
+        "replay_stale": {
+          "static": 0.24341034819394727,
+          "adaptive": 0.24341034819394727,
+          "worst_case": 0.24341034819394727
+        }
+      },
+      "hrllc": {
+        "congestion_spoof": {
+          "static": 0.4948306595365419,
+          "adaptive": 0.4948306595365419,
+          "worst_case": 0.4948306595365419
+        },
+        "replay_stale": {
+          "static": 0.5532574974146846,
+          "adaptive": 0.5532574974146846,
+          "worst_case": 0.5532574974146846
+        }
+      }
+    }
+  ]
+}
