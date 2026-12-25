@@ -12,7 +12,9 @@ int crypto_aead_encrypt(unsigned char* c, unsigned long long* clen, const unsign
                         const unsigned char* npub, const unsigned char* k);
 }
 
-const uint8_t DEVICE_KEY[16] = {0x5B, 0x58, 0xC9, 0xFD, 0x8E, 0xDE, 0xB8, 0xC9, 0x9B, 0x0D, 0x06, 0x05, 0xA9, 0x68, 0x71, 0x30};
+// PLACEHOLDER. The key used on the bench in version 1.2.0 was published by mistake and is revoked.
+// Choose a new random 16-byte key, keep it out of version control, and enter the same key in configs/bench_node_keys.json.
+const uint8_t DEVICE_KEY[16] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 uint8_t sessionKey[16];
 uint32_t session = 0, counter = 0;
 bool keyed = true;

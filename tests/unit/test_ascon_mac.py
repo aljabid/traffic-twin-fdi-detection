@@ -13,7 +13,7 @@ KAT = [
     ("303132333435363738393A3B3C3D3E3F", None),
     ("303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F", "EFC3E78B02AD9A80A6F0548C5B0BB5BA"),
 ]
-DEVICE_KEY = bytes.fromhex("5b58c9fd8edeb8c99b0d0605a9687130")
+DEVICE_KEY = bytes(range(0xA0, 0xB0))
 
 
 @pytest.mark.parametrize(("ad", "expected"), [k for k in KAT if k[1]])
@@ -31,8 +31,8 @@ def signed(body: str, key: bytes = DEVICE_KEY) -> str:
     return body + "," + tag(key, counter_nonce(int(parts[-2]), int(parts[-1])), body.encode()).hex().upper()
 
 
-def test_board_line_verifies() -> None:
-    line = "T,A1,8560,1760000008,242.0,0.118,0.000,0,1,68,028A5D10068EBF80D6E05D47F9C89F6D"
+def test_signed_line_verifies() -> None:
+    line = signed("T,A1,8560,1760000008,242.0,0.118,0.000,0,1,68")
     body, _, received = line.rpartition(",")
     assert verify(DEVICE_KEY, counter_nonce(1, 68), body.encode(), bytes.fromhex(received))
 

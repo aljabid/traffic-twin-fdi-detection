@@ -260,11 +260,13 @@ spoof, 2 clear-road spoof, 4 identity spoof; durations in seconds):
 To reproduce the Showcase's model exactly, train on
 results/hardware/recording_occ.csv instead of a new recording.
 
+Security note: the bench device key used for the live runs of version 1.2.0 was committed to this repository and archived on Zenodo by mistake. That key is revoked and must not be reused; the sketch now holds a placeholder. The recorded logs stay valid as records of the runs, but their message tags can no longer be taken as proof of origin.
+
 Bench node with message tags (version 1.2.0). firmware/sensor_node_mac is the
 same node with an Ascon-AEAD128 tag, a boot counter in EEPROM and a message
 counter on every line; the ascon-c code it needs is in its src/ascon folder.
 Copy configs/bench_node_keys.example.json to configs/bench_node_keys.json and
-enter DEVICE_KEY of the sketch (a bench test key) as the key of A1; B1 is a
+enter the key you put in DEVICE_KEY of the sketch as the key of A1 (create your own random 16-byte key; the sketch holds a zero placeholder); B1 is a
 registered neighbour with any other key. Then:
 
     python -m smart_city_security.hardware.serial_bridge fit --csv results/hardware/recording_occ.csv --clock millis --model model.pkl
